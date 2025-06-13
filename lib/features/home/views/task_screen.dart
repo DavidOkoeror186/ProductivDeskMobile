@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:productiv_mobile/features/home/views/assigned_by_me.dart';
 import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
+import 'package:productiv_mobile/widget/horizontal_date_picker.dart';
 
 class TaskScreen extends StatefulWidget {
   const TaskScreen({super.key});
@@ -14,85 +19,183 @@ class TaskScreen extends StatefulWidget {
 }
 
 class _TaskScreenState extends State<TaskScreen> {
+  String formattedDate = '';
+  Timer? _timer;
+  @override
+  void initState() {
+    super.initState();
+    _updateDate();
+    _timer = Timer.periodic(const Duration(minutes: 1), (timer) {
+      _updateDate();
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _timer?.cancel();
+  }
+
+  void _updateDate() {
+    final DateTime now = DateTime.now();
+    final newFormattedDate = DateFormat('MMMM, yyyy').format(now);
+    if (mounted && newFormattedDate != formattedDate) {
+      setState(() {
+        formattedDate = newFormattedDate;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return Scaffold(
       body: SafeArea(
-          child: ListView(
-        children: [
-          SizedBox(height: 20.h),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                InkWell(
-                  onTap: () {},
-                  child: SizedBox(
-                    width: 170.w,
-                    height: 60.h,
-                   
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Icon(
-                        CupertinoIcons.calendar_today,
-                        color: dark ? AppColors.primaryDark : AppColors.primary,
-                      ),
-                      
-                      Text(
-                        'May, 2025',
-                        style: Theme.of(context)
-                            .primaryTextTheme
-                            .headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.bold),
-                      )
-                    ],
-                  ),
-                  )
-                ),
-                InkWell(
-                  onTap: () {
-                    Get.toNamed(AppRouter.addTask);
-                    
-                  },
-                  child: Container(
-                      width: 130.w,
-                      height: 40.h,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color:
-                              dark ? AppColors.primaryDark : AppColors.primary),
-                      child: Center(
+        child: SizedBox(
+          height: double.infinity,
+          width: double.infinity,
+          child: Column(
+            children: [
+              SizedBox(height: 20.h),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    InkWell(
+                      onTap: () {},
+                      child: SizedBox(
+                        width: 170.w,
+                        height: 60.h,
                         child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            Icon(CupertinoIcons.add,
-                                color: dark
-                                    ? AppColors.backgroundDark
-                                    : AppColors.backgroundLight),
+                            Icon(
+                              CupertinoIcons.calendar_today,
+                              color: dark
+                                  ? AppColors.primaryDark
+                                  : AppColors.primary,
+                            ),
                             Text(
-                              'Add Task',
+                              formattedDate.isEmpty
+                                  ? DateFormat('MMMM, yyyy')
+                                      .format(DateTime.now())
+                                  : formattedDate,
                               style: Theme.of(context)
                                   .primaryTextTheme
-                                  .titleMedium
-                                  ?.copyWith(
+                                  .headlineSmall
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                    InkWell(
+                      onTap: () {
+                        Get.toNamed(AppRouter.addTask);
+                      },
+                      child: Container(
+                        width: 130.w,
+                        height: 40.h,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color:
+                              dark ? AppColors.primaryDark : AppColors.primary,
+                        ),
+                        child: Center(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Icon(
+                                CupertinoIcons.add,
+                                color: dark
+                                    ? AppColors.backgroundDark
+                                    : AppColors.backgroundLight,
+                              ),
+                              Text(
+                                'Add Task',
+                                style: Theme.of(context)
+                                    .primaryTextTheme
+                                    .titleMedium
+                                    ?.copyWith(
                                       fontSize: 20,
                                       color: dark
                                           ? AppColors.backgroundDark
-                                          : AppColors.backgroundLight),
-                            ),
-                          ],
+                                          : AppColors.backgroundLight,
+                                    ),
+                              ),
+                            ],
+                          ),
                         ),
-                      )),
-                )
-              ],
-            ),
-          )
-        ],
-      )),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              HorizontalDatePicker(initialDate: DateTime.now()),
+              Expanded(
+                child: Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: DefaultTabController(
+                          length: 2,
+                          child: Column(
+                            children: [
+                              TabBar(
+                                dividerColor: Colors.transparent,
+                                labelColor: dark
+                                    ? AppColors.primaryDark
+                                    : AppColors.primary,
+                                unselectedLabelColor: dark
+                                    ? AppColors.greyDark
+                                    : AppColors.greyLight,
+                                indicatorPadding:
+                                    EdgeInsets.only(left: 50.w, right: 50.w),
+                                indicatorColor: dark
+                                    ? AppColors.primaryDark
+                                    : AppColors.primary,
+                                tabs: [
+                                  Tab(
+                                    child: Text(
+                                      'Assigned to Me',
+                                      style: TextStyle(fontSize: 18.sp),
+                                    ),
+                                  ),
+                                  Tab(
+                                    child: Text(
+                                      'Created by Me',
+                                      style: TextStyle(fontSize: 18.sp),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              // KEY FIX: Wrap TabBarView with Expanded
+                              const Expanded(
+                                child: TabBarView(
+                                  children: [
+                                    AssignedByMePage(),
+                                    Center(
+                                      child: Text('No task created yet'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -10,7 +9,6 @@ import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
-import 'package:productiv_mobile/widget/image_widgets.dart';
 import 'package:productiv_mobile/widget/textbutton.dart';
 
 class Logout extends StatelessWidget {
@@ -101,9 +99,10 @@ class Logout extends StatelessWidget {
                                     child: Center(
                                       child: Container(
                                         width: 350.w,
-                                        height: 180.h,
+                                        height: 200.h,
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(30),
+                                            borderRadius:
+                                                BorderRadius.circular(30),
                                             color: dark
                                                 ? AppColors.backgroundDark
                                                 : AppColors.backgroundLight,
@@ -117,9 +116,11 @@ class Logout extends StatelessWidget {
                                             ]),
                                         child: SingleChildScrollView(
                                           child: Padding(
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 20.w,
-                                                vertical: 10.h),
+                                            padding: EdgeInsets.only(
+                                                left: 20.w,
+                                                right: 20.w,
+                                                top:30.h,
+                                                bottom: 30.h),
                                             child: Column(
                                               children: [
                                                 Text('Logging out?',
@@ -127,7 +128,8 @@ class Logout extends StatelessWidget {
                                                         .primaryTextTheme
                                                         .titleLarge
                                                         ?.copyWith(
-                                                          fontWeight: FontWeight.w600,
+                                                          fontWeight:
+                                                              FontWeight.w600,
                                                           color: dark
                                                               ? AppColors
                                                                   .primaryDark

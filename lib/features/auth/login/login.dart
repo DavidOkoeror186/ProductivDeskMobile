@@ -69,7 +69,7 @@ class LoginPage extends StatelessWidget {
                    Textformfield(
                     icon: Icon(
                       LucideIcons.mail,
-                      color:dark ? AppColors.black : AppColors.white
+                      color:dark ? AppColors.backgroundDark : AppColors.backgroundLight
                     ),
                     hint: 'Email',
                   ),
@@ -77,7 +77,7 @@ class LoginPage extends StatelessWidget {
                    Textformfield(
                     icon: Icon(
                       CupertinoIcons.lock_fill,
-                      color: dark ? AppColors.black : AppColors.white,
+                      color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
                     ),
                     hint: 'Password',
                   ),
@@ -118,7 +118,7 @@ class LoginPage extends StatelessWidget {
                       AppTextButton(
                           title: 'Sign Up',
                           onPressed: () {
-                            Get.toNamed(AppRouter.signup);
+                            Get.toNamed(AppRouter.signup1);
                           }),
                     ],
                   )

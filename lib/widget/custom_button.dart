@@ -11,41 +11,49 @@ class ActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
-    return InkWell(
-        onTap: onTap,
-        child: Container(
+    return Material(
+      color: dark ? AppColors.primaryDark : AppColors.primary,
+      borderRadius: BorderRadius.circular(10.r),
+      child: Ink(
           width: double.infinity,
           height: 60.h,
           decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: dark ? AppColors.primaryDark : AppColors.primary),
-          child: Center(
-              child: Text(title!,
-                  style: Theme.of(context)
-                      .primaryTextTheme
-                      .titleLarge
-                      ?.copyWith(
-                          color: dark ? AppColors.black : AppColors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w400))),
-        ));
+            // color: dark ? AppColors.primaryDark : AppColors.primary,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: InkWell(
+            splashFactory: InkRipple.splashFactory,
+            splashColor: dark
+                ? AppColors.greyDark.withOpacity(0.5)
+                : AppColors.greyLight.withOpacity(0.5),
+            onTap: onTap,
+            child: Center(
+                child: Text(title!,
+                    style: Theme.of(context)
+                        .primaryTextTheme
+                        .titleLarge
+                        ?.copyWith(
+                            color: dark ? AppColors.black : AppColors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w400))),
+          )),
+    );
   }
 }
-
 
 class CustomIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Icon? icon;
   final double? height;
   final double? width;
-  const CustomIconButton({super.key, this.onPressed, this.icon, this.height, this.width});
+  const CustomIconButton(
+      {super.key, this.onPressed, this.icon, this.height, this.width});
 
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-        
+        behavior: HitTestBehavior.opaque,
         onTap: onPressed,
         child: Container(
           width: width ?? 60.w,

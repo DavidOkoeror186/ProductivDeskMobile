@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
 import 'package:productiv_mobile/features/home/views/homescreen.dart';
-import 'package:productiv_mobile/features/home/views/me_page.dart';
+import 'package:productiv_mobile/features/home/views/notification/notitfication.dart';
+import 'package:productiv_mobile/features/home/views/profile/me_page.dart';
 import 'package:productiv_mobile/features/home/views/task_screen.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
@@ -21,7 +22,7 @@ class _NavbarState extends State<Navbar> {
     const Homescreen(),
     const Center(child: Text('Groups')),
     const TaskScreen(),
-    const Center(child: Text('Notification')),
+    const NotitficationPage(),
     const MePage(),
   ];
 
@@ -55,8 +56,10 @@ class _NavbarState extends State<Navbar> {
                     elevation: 8,
                     destinations: [
                       NavigationDestination(
-                        icon: Icon( navController.selectedIndex.value == 0 ?
-                          Iconsax.home5: Iconsax.home_1,
+                        icon: Icon(
+                          navController.selectedIndex.value == 0
+                              ? Iconsax.home5
+                              : Iconsax.home_1,
                           size:
                               navController.selectedIndex.value == 0 ? 35 : 30,
                           color: navController.selectedIndex.value == 0
@@ -70,8 +73,10 @@ class _NavbarState extends State<Navbar> {
                         label: 'Home',
                       ),
                       NavigationDestination(
-                        icon: Icon( navController.selectedIndex.value == 1 ?
-                          Iconsax.people5 : Iconsax.people,
+                        icon: Icon(
+                          navController.selectedIndex.value == 1
+                              ? Iconsax.people5
+                              : Iconsax.people,
                           size:
                               navController.selectedIndex.value == 1 ? 35 : 30,
                           color: navController.selectedIndex.value == 1
@@ -85,8 +90,10 @@ class _NavbarState extends State<Navbar> {
                         label: 'Groups',
                       ),
                       NavigationDestination(
-                        icon: Icon( navController.selectedIndex.value == 2 ?
-                          Iconsax.task_square : Iconsax.task,
+                        icon: Icon(
+                          navController.selectedIndex.value == 2
+                              ? Iconsax.task_square
+                              : Iconsax.task,
                           size:
                               navController.selectedIndex.value == 2 ? 35 : 30,
                           color: navController.selectedIndex.value == 2
@@ -100,8 +107,10 @@ class _NavbarState extends State<Navbar> {
                         label: 'Tasks',
                       ),
                       NavigationDestination(
-                        icon: Icon( navController.selectedIndex.value == 3 ?
-                          Iconsax.notification1: Iconsax.notification,
+                        icon: Icon(
+                          navController.selectedIndex.value == 3
+                              ? Icons.notifications
+                              : Iconsax.notification,
                           size:
                               navController.selectedIndex.value == 3 ? 35 : 30,
                           color: navController.selectedIndex.value == 3
@@ -112,18 +121,20 @@ class _NavbarState extends State<Navbar> {
                                   ? AppColors.secondaryDark
                                   : AppColors.secondary,
                         ),
-                        label: 'Notification',
+                        label: 'Notifications',
                       ),
                       NavigationDestination(
-                        icon: Icon( navController.selectedIndex.value == 4 ?
-                          CupertinoIcons.person_fill: Iconsax.user,
+                        icon: Icon(
+                          navController.selectedIndex.value == 4
+                              ? CupertinoIcons.person_fill
+                              : Iconsax.user,
                           size:
                               navController.selectedIndex.value == 4 ? 35 : 30,
                           color: navController.selectedIndex.value == 4
                               ? dark
                                   ? AppColors.primaryDark
                                   : AppColors.primary
-                              : dark-
+                              : dark
                                   ? AppColors.secondaryDark
                                   : AppColors.secondary,
                         ),

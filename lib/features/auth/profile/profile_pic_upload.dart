@@ -31,6 +31,7 @@ class ProfilePicUploadPage extends StatelessWidget {
           actions: [
             AppTextButton(
                 title: 'Skip',
+                
                 onPressed: () {
                   Get.toNamed(AppRouter.navbar);
                 })

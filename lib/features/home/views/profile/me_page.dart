@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -7,7 +6,6 @@ import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
-import 'package:productiv_mobile/widget/image_widgets.dart';
 
 class MePage extends StatelessWidget {
   const MePage({super.key});
@@ -34,7 +32,6 @@ class MePage extends StatelessWidget {
           SizedBox(
             height: MediaQuery.of(context).size.height,
             child: Stack(
-              
               children: [
                 Positioned(
                   top: 20.h,
@@ -50,28 +47,40 @@ class MePage extends StatelessWidget {
                         ),
                         child: Padding(
                           padding: EdgeInsets.symmetric(
-                            vertical: 40.h,
-                            horizontal: 30.w),
+                              vertical: 40.h, horizontal: 30.w),
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(height: 270.h),
-                              MePageContent(icon: Iconsax.user, title: 'My Profile', onPressed: (){
-                                Get.toNamed(AppRouter.profilePage);
-                              }),
-                             SizedBox(height: 30.h),
-                              MePageContent(icon: Iconsax.chart_1, title: 'Statistics', onPressed: () {},),
-                             SizedBox(height: 30.h),
-                              MePageContent(icon: Iconsax.setting_2, title: 'Settings', onPressed: () {}),
-                             SizedBox(height: 30.h),
-                              MePageContent(icon: Iconsax.logout, title: 'Logout', onPressed: () {
-                                Get.toNamed(AppRouter.logout);
-                              },),
-                             SizedBox(height: 30.h),
-                             
-                             
-                            ]
-                          ),
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(height: 270.h),
+                                MePageContent(
+                                    icon: Iconsax.user,
+                                    title: 'My Profile',
+                                    onPressed: () {
+                                      Get.toNamed(AppRouter.profilePage);
+                                    }),
+                                SizedBox(height: 30.h),
+                                MePageContent(
+                                  icon: Iconsax.chart_1,
+                                  title: 'Statistics',
+                                  onPressed: () {},
+                                ),
+                                SizedBox(height: 30.h),
+                                MePageContent(
+                                    icon: Iconsax.setting_2,
+                                    title: 'Settings',
+                                    onPressed: () {
+                                      Get.toNamed(AppRouter.settings);
+                                    }),
+                                SizedBox(height: 30.h),
+                                MePageContent(
+                                  icon: Iconsax.logout,
+                                  title: 'Logout',
+                                  onPressed: () {
+                                    Get.toNamed(AppRouter.logout);
+                                  },
+                                ),
+                                SizedBox(height: 30.h),
+                              ]),
                         )),
                   ),
                 ),
@@ -235,33 +244,52 @@ class ProfileContent extends StatelessWidget {
   }
 }
 
-
-
 class MePageContent extends StatelessWidget {
   final IconData icon;
   final String title;
   final VoidCallback onPressed;
-  const MePageContent({super.key, required this.icon, required this.title, required this.onPressed});
+  const MePageContent(
+      {super.key,
+      required this.icon,
+      required this.title,
+      required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
-    return  GestureDetector(
-      behavior: HitTestBehavior.opaque,
-                                onTap: onPressed,
-                                child: SizedBox(
-                                  width: MediaQuery.of(context).size.width,
-                                  height: 50.h,
-                                  
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Icon(icon,size: 36, color: dark ? AppColors.primaryDark : AppColors.primary,),
-                                      SizedBox(width: 20.w),
-                                      Text(title, style: Theme.of(context).primaryTextTheme.titleMedium,)
-                                    ],
-                                  ),
-                                ),
-                              );
+    return Material(
+      borderRadius: BorderRadius.circular(10.r),
+      color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+      child: Ink(
+        width: MediaQuery.of(context).size.width,
+        height: 60.h,
+        decoration: BoxDecoration(
+          // color: dark ? AppColors.greyDark : AppColors.greyLight,
+          borderRadius: BorderRadius.circular(10.r)),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(10.r),
+          splashFactory: InkRipple.splashFactory,
+          splashColor: dark ? AppColors.greyDark.withOpacity(0.5) : AppColors.greyDark.withOpacity(0.5),
+          // behavior: HitTestBehavior.opaque,
+          onTap: onPressed,
+
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Icon(
+                icon,
+                size: 36,
+                color: dark ? AppColors.primaryDark : AppColors.primary,
+              ),
+              SizedBox(width: 20.w),
+              Text(
+                title,
+                style: Theme.of(context).primaryTextTheme.titleMedium,
+              )
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

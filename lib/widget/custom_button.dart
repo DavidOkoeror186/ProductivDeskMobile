@@ -6,7 +6,9 @@ import 'package:productiv_mobile/utils/helpers.dart';
 class ActionButton extends StatelessWidget {
   final String? title;
   final VoidCallback? onTap;
-  const ActionButton({super.key, this.title, this.onTap});
+  final bool isLoading;
+  const ActionButton(
+      {super.key, this.title, this.onTap, this.isLoading = false});
 
   @override
   Widget build(BuildContext context) {
@@ -22,21 +24,26 @@ class ActionButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
           child: InkWell(
-            splashFactory: InkRipple.splashFactory,
-            splashColor: dark
-                ? AppColors.greyDark.withOpacity(0.5)
-                : AppColors.greyLight.withOpacity(0.5),
-            onTap: onTap,
-            child: Center(
-                child: Text(title!,
-                    style: Theme.of(context)
-                        .primaryTextTheme
-                        .titleLarge
-                        ?.copyWith(
-                            color: dark ? AppColors.black : AppColors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w400))),
-          )),
+              splashFactory: InkRipple.splashFactory,
+              splashColor: dark
+                  ? AppColors.greyDark.withOpacity(0.5)
+                  : AppColors.greyLight.withOpacity(0.5),
+              onTap: onTap,
+              child: Center(
+                  child: isLoading
+                      ? CircularProgressIndicator(
+                          color: dark
+                              ? AppColors.secondaryDark
+                              : AppColors.secondary)
+                      : Text(title!,
+                          style: Theme.of(context)
+                              .primaryTextTheme
+                              .titleLarge
+                              ?.copyWith(
+                                  color:
+                                      dark ? AppColors.black : AppColors.white,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w400))))),
     );
   }
 }

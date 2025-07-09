@@ -154,7 +154,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                     ? AppColors.greyDark
                                     : AppColors.greyLight,
                                 indicatorPadding:
-                                    EdgeInsets.only(left: 50.w, right: 50.w),
+                                    EdgeInsets.only(left: 30.w, right: 30.w),
                                 indicatorColor: dark
                                     ? AppColors.primaryDark
                                     : AppColors.primary,
@@ -177,7 +177,7 @@ class _TaskScreenState extends State<TaskScreen> {
                               const Expanded(
                                 child: TabBarView(
                                   children: [
-                                    AssignedByMePage(),
+                                    AssignedToMePage(),
                                     Center(
                                       child: Text('No task created yet'),
                                     ),

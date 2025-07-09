@@ -1,4 +1,7 @@
+import 'dart:async';
 
+import 'package:email_validator/email_validator.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,8 +17,76 @@ import 'package:productiv_mobile/widget/textbutton.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 import 'package:productiv_mobile/widget/third_party_button.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final _formKey = GlobalKey<FormState>();
+
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  bool isLoading = false;
+  bool obscureText = false;
+
+  String? _validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'please enter your email address';
+    }
+    if (!EmailValidator.validate(value)) {
+      return 'Enter a valid email address';
+    }
+    return null;
+  }
+
+  String? _validatePassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter your password';
+    }
+    if (value.length < 6) {
+      return 'password must be longer than 6 characters';
+    }
+    return null;
+  }
+
+  void handleLogin() {
+    if (_formKey.currentState!.validate()) {
+      setState(() {
+        isLoading = true;
+        // Future.delayed(const Duration(seconds: 3));
+        // isLoading = false;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> loginUserWithEmailAndPassword() async {
+    try {
+      final userCredential = await FirebaseAuth.instance
+          .signInWithEmailAndPassword(
+              email: _emailController.text.trim(),
+              password: _passwordController.text.trim());
+      if (!mounted) return;
+      AppSnackbar.show(context, 'Login Successful');
+      Get.to(AppRouter.navbar,
+          transition: Transition.fadeIn,
+          duration: const Duration(milliseconds: 2000));
+
+      print(userCredential);
+    } on FirebaseAuthException catch (e) {
+      AppSnackbar.show(context, "$e");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +95,13 @@ class LoginPage extends StatelessWidget {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarBrightness: dark ? Brightness.dark : Brightness.light,
-        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark));
+        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+        systemNavigationBarColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        systemNavigationBarDividerColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        systemNavigationBarIconBrightness:
+            dark ? Brightness.light : Brightness.dark));
 
     return Scaffold(
         body: SafeArea(
@@ -66,33 +143,61 @@ class LoginPage extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 25.h),
-                   Textformfield(
-                    icon: Icon(
-                      LucideIcons.mail,
-                      color:dark ? AppColors.backgroundDark : AppColors.backgroundLight
+                  Form(
+                    key: _formKey,
+                    child: Column(
+                      children: [
+                        Textformfield(
+                          validator: _validateEmail,
+                          icon: Icon(LucideIcons.mail,
+                              color: dark
+                                  ? AppColors.backgroundDark
+                                  : AppColors.backgroundLight),
+                          hint: 'Email',
+                          controller: _emailController,
+                          keyboardType: TextInputType.emailAddress,
+                        ),
+                        SizedBox(height: 30.h),
+                        Textformfield(
+                          obscureText: false,
+                          onIconPressed: () {
+                            setState(() {
+                              obscureText = !obscureText;
+                            });
+                          },
+                          sIcon: Icon(switch (obscureText) {
+                            true => Icons.visibility_off,
+                            false => Icons.remove_red_eye,
+                          }),
+                          // validator: _validatePassword,
+                          icon: Icon(
+                            CupertinoIcons.lock_fill,
+                            color: dark
+                                ? AppColors.backgroundDark
+                                : AppColors.backgroundLight,
+                          ),
+                          hint: 'Password',
+                          controller: _passwordController,
+                          keyboardType: TextInputType.text,
+                        ),
+                        SizedBox(height: 3.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            AppTextButton(
+                                title: 'Forgot Password?', onPressed: () {}),
+                          ],
+                        ),
+                        SizedBox(height: 30.h),
+                        ActionButton(
+                            //  isLodaing: isLoading,
+                            title: 'Login',
+                            onTap: () async {
+                              await loginUserWithEmailAndPassword();
+                            }),
+                      ],
                     ),
-                    hint: 'Email',
                   ),
-                  SizedBox(height: 30.h),
-                   Textformfield(
-                    icon: Icon(
-                      CupertinoIcons.lock_fill,
-                      color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
-                    ),
-                    hint: 'Password',
-                  ),
-                  SizedBox(height: 3.h),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      AppTextButton(
-                          title: 'Forgot Password?', onPressed: () {}),
-                    ],
-                  ),
-                  SizedBox(height: 30.h),
-                   ActionButton(title: 'Login', onTap: (){
-                    Get.toNamed(AppRouter.profilePicUpload);
-                  }),
                   SizedBox(height: 30.h),
                   Text('- Or Login with -',
                       style: Theme.of(context).primaryTextTheme.titleSmall),

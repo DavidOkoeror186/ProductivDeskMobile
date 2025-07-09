@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:productiv_mobile/features/auth/profile/profile_pic_upload.dart';
+import 'package:productiv_mobile/features/home/profile/profile_pic_upload.dart';
 import 'package:productiv_mobile/features/auth/sign%20up/signup_page_2.dart';
 import 'package:productiv_mobile/features/home/views/add_contributors.dart';
 import 'package:productiv_mobile/features/home/views/add_task.dart';
@@ -11,10 +11,10 @@ import 'package:productiv_mobile/features/home/views/navbar.dart';
 import 'package:productiv_mobile/features/auth/login/login.dart';
 import 'package:productiv_mobile/features/auth/onboarding/splashscreen.dart';
 import 'package:productiv_mobile/features/auth/sign%20up/signup1.dart';
-import 'package:productiv_mobile/features/home/views/profile/profile.dart';
-import 'package:productiv_mobile/features/home/views/profile/security.dart';
-import 'package:productiv_mobile/features/home/views/profile/settings.dart';
 import 'package:productiv_mobile/features/home/views/task_screen.dart';
+import 'package:productiv_mobile/features/profile/profile.dart';
+import 'package:productiv_mobile/features/profile/security.dart';
+import 'package:productiv_mobile/features/profile/settings.dart';
 
 class AppRouter {
   static const root = '/splash';

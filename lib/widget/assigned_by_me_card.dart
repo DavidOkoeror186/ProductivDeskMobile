@@ -166,8 +166,9 @@ class _AssignedByMeCardState extends State<AssignedByMeCard> {
                           'User Experience (UX) is the essence of digital interaction, covering everything from screens and touchpoints to sounds and lights. Its evolution, from graphical interfaces to a multidisciplinary field, shapes modern best practices and defines a dedicated profession.',
                           style: Theme.of(context)
                               .primaryTextTheme
-                              .titleMedium
+                              .titleSmall
                               ?.copyWith(fontWeight: FontWeight.w300),
+                              overflow: TextOverflow.clip,
                         )
                       ],
                     )),

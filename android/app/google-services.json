@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "485937017747",
+    "project_id": "productivdesk",
+    "storage_bucket": "productivdesk.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:485937017747:android:3f456ae63a164080a66e66",
+        "android_client_info": {
+          "package_name": "dev.davidokoeror.productivdesk"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "485937017747-as4g8a5cl09pqb7j4m2u21hfkunkbu8v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "dev.davidokoeror.productivdesk",
+            "certificate_hash": "f11409449d8a32e5e5ac6b0794f8582c21d31ff8"
+          }
+        },
+        {
+          "client_id": "485937017747-fp7dabr6hto8e6pmbt1om0v1ktgde1ep.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAniteKUBN5eRgkeR3jo2VC1-KEvTLDfcY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "485937017747-fp7dabr6hto8e6pmbt1om0v1ktgde1ep.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "485937017747-rp7edusg8qhs2phj26hfcduspdgh0nc3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.productivMobile"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

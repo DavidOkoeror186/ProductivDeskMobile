@@ -188,8 +188,8 @@ class AddTask extends StatelessWidget {
                                             .titleLarge!
                                             .copyWith(
                                                 color: dark
-                                                    ? AppColors.white
-                                                    : AppColors.black),
+                                                    ? AppColors.backgroundLight
+                                                    : AppColors.backgroundDark),
                                         cancelStyle: Theme.of(context)
                                             .primaryTextTheme
                                             .titleMedium!
@@ -213,8 +213,11 @@ class AddTask extends StatelessWidget {
                                   width: 170.w,
                                   height: 50.h,
                                   decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(color: Colors.grey)),
+                                      borderRadius: BorderRadius.circular(10.r),
+                                      border: Border.all(
+                                          color: dark
+                                              ? AppColors.greyDark
+                                              : AppColors.greyLight)),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceEvenly,
@@ -322,7 +325,8 @@ class AddTask extends StatelessWidget {
                             'Once a month',
                             'Once a year',
                             'Others'
-                          ], title: 'Select an Interval', 
+                          ],
+                          title: 'Select an Interval',
                         ),
                       ),
                       SizedBox(height: 30.h),

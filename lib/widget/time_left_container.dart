@@ -12,8 +12,8 @@ class TimeLeftContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return Container(
-                width: 127.w,
-                height: 120.w,
+                width: 108.w,
+                height: 107.w,
                 decoration: BoxDecoration(
                   color: dark ? AppColors.primaryDark : AppColors.primary,
                   borderRadius: BorderRadius.circular(30.r)

@@ -46,7 +46,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return Container(
-      height: 160.h,
+      height: 170.h,
       padding: EdgeInsets.symmetric(vertical: 12.h),
       child: ListView.builder(
           scrollDirection: Axis.horizontal,

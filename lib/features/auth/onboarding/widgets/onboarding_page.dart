@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:productiv_mobile/theme/appcolors.dart';
+import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/image_widgets.dart';
 
 class OnboardingPage extends StatelessWidget {
@@ -14,29 +16,34 @@ class OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dark = HelperFunctions.isDarkMode(context);
     return Padding(
-      padding: const EdgeInsets.all(40),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
       child: Column(
         children: [
-          const SizedBox(height: 100),
+          SizedBox(height: 50.h),
           ImageWidgets(
               asset: image,
-              width: MediaQuery.of(context).size.width * 0.8,
-              height: MediaQuery.of(context).size.height * 0.4,
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height * 0.6,
               fit: BoxFit.contain),
-          const SizedBox(height: 100),
+          SizedBox(height: 40.h),
           Text(
             title,
-            style: Theme.of(context)
-                .primaryTextTheme
-                .headlineSmall
-                ?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(context).primaryTextTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+                color: dark
+                    ? AppColors.backgroundLight
+                    : AppColors.backgroundDark),
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 20.h),
           Text(
             subTitle,
-            style: Theme.of(context).primaryTextTheme.titleMedium,
+            style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
+                color: dark
+                    ? AppColors.backgroundLight
+                    : AppColors.backgroundDark),
             textAlign: TextAlign.center,
           )
         ],

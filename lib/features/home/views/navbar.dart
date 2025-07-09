@@ -1,12 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
 import 'package:productiv_mobile/features/home/views/homescreen.dart';
-import 'package:productiv_mobile/features/home/views/notification/notitfication.dart';
-import 'package:productiv_mobile/features/home/views/profile/me_page.dart';
 import 'package:productiv_mobile/features/home/views/task_screen.dart';
+import 'package:productiv_mobile/features/notification/notitfication.dart';
+import 'package:productiv_mobile/features/profile/me_page.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 
@@ -30,10 +32,21 @@ class _NavbarState extends State<Navbar> {
   Widget build(BuildContext context) {
     final navController = Get.put(NavbarController());
     final dark = HelperFunctions.isDarkMode(context);
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+        systemNavigationBarColor: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        systemNavigationBarDividerColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        systemNavigationBarIconBrightness:
+            dark ? Brightness.light : Brightness.dark));
     return Obx(() => Scaffold(
           body: appScreens[navController.selectedIndex.value],
           bottomNavigationBar: Container(
+            height: 60.h,
               decoration: BoxDecoration(
+                
                   border: Border(
                       top: BorderSide(
                           color: dark
@@ -61,7 +74,7 @@ class _NavbarState extends State<Navbar> {
                               ? Iconsax.home5
                               : Iconsax.home_1,
                           size:
-                              navController.selectedIndex.value == 0 ? 35 : 30,
+                              navController.selectedIndex.value == 0 ? 30 : 25,
                           color: navController.selectedIndex.value == 0
                               ? dark
                                   ? AppColors.primaryDark
@@ -78,7 +91,7 @@ class _NavbarState extends State<Navbar> {
                               ? Iconsax.people5
                               : Iconsax.people,
                           size:
-                              navController.selectedIndex.value == 1 ? 35 : 30,
+                              navController.selectedIndex.value == 1 ? 30 : 25,
                           color: navController.selectedIndex.value == 1
                               ? dark
                                   ? AppColors.primaryDark
@@ -95,7 +108,7 @@ class _NavbarState extends State<Navbar> {
                               ? Iconsax.task_square
                               : Iconsax.task,
                           size:
-                              navController.selectedIndex.value == 2 ? 35 : 30,
+                              navController.selectedIndex.value == 2 ? 30 : 25,
                           color: navController.selectedIndex.value == 2
                               ? dark
                                   ? AppColors.primaryDark
@@ -112,7 +125,7 @@ class _NavbarState extends State<Navbar> {
                               ? Icons.notifications
                               : Iconsax.notification,
                           size:
-                              navController.selectedIndex.value == 3 ? 35 : 30,
+                              navController.selectedIndex.value == 3 ? 30 : 25,
                           color: navController.selectedIndex.value == 3
                               ? dark
                                   ? AppColors.primaryDark
@@ -129,7 +142,7 @@ class _NavbarState extends State<Navbar> {
                               ? CupertinoIcons.person_fill
                               : Iconsax.user,
                           size:
-                              navController.selectedIndex.value == 4 ? 35 : 30,
+                              navController.selectedIndex.value == 4 ? 30 : 25,
                           color: navController.selectedIndex.value == 4
                               ? dark
                                   ? AppColors.primaryDark

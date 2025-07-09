@@ -7,11 +7,13 @@ import 'package:productiv_mobile/utils/helpers.dart';
 class CustomDropdown extends StatefulWidget {
   final List<String> items;
   final String title;
-  
+  final double? width;
+
   const CustomDropdown({
     super.key,
     required this.items,
     required this.title,
+    this.width,
   });
 
   @override
@@ -56,8 +58,8 @@ class _CustomDropdownState extends State<CustomDropdown> {
     }
 
     return Container(
-      width: 180.w,
-      height: 71.h,
+      width: widget.width ?? 180.w,
+      height: 60.h,
       decoration: BoxDecoration(
         color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
         borderRadius: BorderRadius.circular(10.r),
@@ -70,12 +72,12 @@ class _CustomDropdownState extends State<CustomDropdown> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.only(left: 10.w, top: 5.h),
+            padding: EdgeInsets.only(left: 10.w, top: 8.h),
             child: Text(
               widget.title,
               style: Theme.of(context).primaryTextTheme.labelMedium?.copyWith(
-                color: dark ? AppColors.greyLight : AppColors.greyDark,
-              ),
+                    color: dark ? AppColors.greyLight : AppColors.greyDark,
+                  ),
             ),
           ),
           Expanded(
@@ -83,7 +85,9 @@ class _CustomDropdownState extends State<CustomDropdown> {
               child: DropdownButton2<String>(
                 dropdownStyleData: DropdownStyleData(
                   decoration: BoxDecoration(
-                    color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+                    color: dark
+                        ? AppColors.backgroundDark
+                        : AppColors.backgroundLight,
                     borderRadius: BorderRadius.circular(10.r),
                   ),
                 ),
@@ -93,7 +97,9 @@ class _CustomDropdownState extends State<CustomDropdown> {
                 iconStyleData: IconStyleData(
                   icon: Icon(
                     Icons.arrow_drop_down,
-                    color: dark ? AppColors.backgroundLight : AppColors.backgroundDark,
+                    color: dark
+                        ? AppColors.backgroundLight
+                        : AppColors.backgroundDark,
                   ),
                 ),
                 value: selectedValue,

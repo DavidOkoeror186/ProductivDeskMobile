@@ -20,7 +20,9 @@ class OnboardingController extends GetxController {
 
   void nextPage() {
     if (currentPageIndex.value == 2) {
-      Get.to(() => const LoginPage());
+      Get.to(() => const LoginPage(),
+          transition: Transition.rightToLeftWithFade,
+          duration: const Duration(milliseconds: 800));
     } else {
       int page = currentPageIndex.value + 1;
       pageController.animateToPage(page,

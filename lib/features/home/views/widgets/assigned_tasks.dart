@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
+import 'package:productiv_mobile/utils/helpers.dart';
 
 class AssignedTasks extends StatelessWidget {
   final String bgImage;
@@ -16,101 +17,114 @@ class AssignedTasks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onPressed,
-      child: Container(
+    final dark = HelperFunctions.isDarkMode(context);
+    return Material(
+      borderRadius: BorderRadius.circular(20.r),
+      child: Ink(
         width: 140.w,
         height: 188.h,
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(20.r),
             image:
                 DecorationImage(image: AssetImage(bgImage), fit: BoxFit.cover)
             // color: dark ? AppColors.primaryDark : AppColors.primary,
             ),
-        child: Stack(children: [
-          Positioned(
-              top: 15.h,
-              right: 10.h,
-              child: Container(
-                width: 70.w,
-                height: 20.h,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30),
-                    color: AppColors.white),
-                child: Center(
-                  child: Text(
-                    '$daysLeft left',
-                    style: Theme.of(context)
-                        .primaryTextTheme
-                        .titleSmall
-                        ?.copyWith(color: AppColors.primaryDark),
+        child: InkWell(
+          splashColor: dark
+              ? AppColors.greyDark.withOpacity(0.5)
+              : AppColors.greyLight.withOpacity(0.5),
+          onTap: onPressed,
+          child: Stack(children: [
+            Positioned(
+                top: 10.h,
+                right: 10.w,
+                child: Container(
+                  width: 70.w,
+                  height: 20.h,
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10.r),
+                      color: AppColors.white),
+                  child: Center(
+                    child: Text(
+                      '$daysLeft left',
+                      style: Theme.of(context)
+                          .primaryTextTheme
+                          .titleSmall
+                          ?.copyWith(color: AppColors.primaryDark),
+                    ),
                   ),
-                ),
-              )),
-          Positioned(
-              top: 50.h,
-              left: 8.w,
+                )),
+            Positioned(
+                top: 50.h,
+                left: 8.w,
+                child: Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: 120.w,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            taskName,
+                            style: Theme.of(context)
+                                .primaryTextTheme
+                                .titleMedium
+                                ?.copyWith(
+                                    color: AppColors.white,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w900),
+                            textAlign: TextAlign.center,
+                          ),
+                          SizedBox(height: 30.h),
+                        ],
+                      ),
+                    ))),
+            Positioned(
+              bottom: 10.h,
               child: Padding(
-                  padding: const EdgeInsets.only(right: 8.0),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: 120.w,
+                padding: EdgeInsets.symmetric(horizontal: 5.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Progress',
+                        style: Theme.of(context)
+                            .primaryTextTheme
+                            .labelLarge
+                            ?.copyWith(color: AppColors.white)),
+                    SizedBox(
+                      height: 5.h,
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          taskName,
-                          style: Theme.of(context)
-                              .primaryTextTheme
-                              .titleMedium
-                              ?.copyWith(
-                                  color: AppColors.white,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w900),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 30),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Progress',
-                                style: Theme.of(context)
-                                    .primaryTextTheme
-                                    .labelMedium
-                                    ?.copyWith(color: AppColors.white)),
-                            SizedBox(
-                              width: 120.w,
-                              height: 20.h,
-                              child: SliderTheme(
-                                  data: SliderTheme.of(context).copyWith(
-                                      thumbShape: SliderComponentShape.noThumb),
-                                  child: Slider(
-                                    value: 50,
-                                    onChanged: (value) {},
-                                    min: 0,
-                                    max: 100,
-                                    activeColor: AppColors.white,
-                                    inactiveColor:
-                                        AppColors.white.withOpacity(0.2),
-                                  )),
-                            ),
-                            Row(
-                              children: [
-                                const SizedBox(width: 90),
-                                Text('50%',
-                                    style: Theme.of(context)
-                                        .primaryTextTheme
-                                        .labelMedium
-                                        ?.copyWith(color: AppColors.white)),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
+                    SizedBox(
+                        width: 120.w,
+                        height: 5.h,
+                        child: LinearProgressIndicator(
+                          borderRadius: BorderRadius.circular(20.r),
+                          value: 0.5,
+                          backgroundColor:
+                              AppColors.backgroundLight.withOpacity(0.2),
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                              AppColors.white),
+                        )),
+                        SizedBox(height: 5.h),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 50.w),
+                      child: Text(
+                        '50%',
+                        style: Theme.of(context)
+                            .primaryTextTheme
+                            .labelMedium
+                            ?.copyWith(color: AppColors.white),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
-                  ))),
-        ]),
+                  ],
+                ),
+              ),
+            )
+          ]),
+        ),
       ),
     );
   }

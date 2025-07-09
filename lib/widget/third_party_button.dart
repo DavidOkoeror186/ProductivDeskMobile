@@ -15,13 +15,13 @@ class ThirdPartyButton extends StatelessWidget {
       onTap: (){},
       borderRadius: BorderRadius.circular(10),
       child: Container(
-        width: 60.w,
-        height: 60.h,
+        width: 50.w,
+        height: 50.h,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: dark? AppColors.greyDark :AppColors.greyLight)),
         
-              child: Center(child: ImageWidgets(asset: asset,width: 40.w, height: 40.h,),),
+              child: Center(child: ImageWidgets(asset: asset,width: 30.w, height: 30.h,),),
         ),
       
     );

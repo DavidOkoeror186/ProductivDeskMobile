@@ -1,7 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:productiv_mobile/theme/appcolors.dart';
 
-class HelperFunctions{
-  static bool isDarkMode(BuildContext context){
+class HelperFunctions {
+  static bool isDarkMode(BuildContext context) {
     return Theme.of(context).brightness == Brightness.dark;
+  }
+}
+
+class AppSnackbar {
+  static void show(BuildContext context, String message) {
+    final dark = HelperFunctions.isDarkMode(context);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(
+      message,
+      style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
+        color: dark ? AppColors.backgroundDark : AppColors.backgroundLight
+      ),
+    ),
+    
+    dismissDirection: DismissDirection.horizontal,
+    behavior: SnackBarBehavior.floating,
+    duration: const Duration(seconds: 7),
+    backgroundColor: dark ? AppColors.backgroundLight : AppColors.backgroundDark,
+
+    ));
   }
 }

@@ -36,6 +36,8 @@ class AppColors {
 
   // === Optional Extra ===
   static const Color info = Color(0xFF2196F3);
+  static const Color warmRed = Color(0xFFD63C3C);
+  static const Color lightRed = Color(0xFFFF6B6B);
   
   static const Color black = Color(0xFF000000);
   static const Color white = Color(0xFFFFFFFF);

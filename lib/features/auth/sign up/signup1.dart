@@ -1,4 +1,7 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
+import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart'
+    as picker;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -8,20 +11,49 @@ import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:flutter/services.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
+import 'package:productiv_mobile/widget/customdropdown.dart';
 import 'package:productiv_mobile/widget/textbutton.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 import 'package:productiv_mobile/widget/third_party_button.dart';
 
-class SignUpPage1 extends StatelessWidget {
+class SignUpPage1 extends StatefulWidget {
   const SignUpPage1({super.key});
 
   @override
+  State<SignUpPage1> createState() => _SignUpPage1State();
+}
+
+class _SignUpPage1State extends State<SignUpPage1> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _lastNameController = TextEditingController();
+  final _firstNameController = TextEditingController();
+
+
+  @override
+  void dispose() {
+    // Clean up controllers
+    _emailController.dispose();
+    _firstNameController.dispose();
+    
+    super.dispose();
+  }
+  @override
   Widget build(BuildContext context) {
+    List<String> gender = ['Male', 'Female', 'Rather not say'];
+
     final dark = HelperFunctions.isDarkMode(context);
 
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+ SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark));
+        statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+        systemNavigationBarColor: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        systemNavigationBarDividerColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        systemNavigationBarIconBrightness:
+            dark ? Brightness.light : Brightness.dark));
+
     return Scaffold(
         body: SafeArea(
       child: Padding(
@@ -84,30 +116,109 @@ class SignUpPage1 extends StatelessWidget {
           SizedBox(height: 20.h),
           Column(
             children: [
-              Textformfield(
-                icon: Icon(LucideIcons.idCard,
-                    color: dark ? AppColors.black : AppColors.white),
-                hint: 'First Name',
-              ),
+             
               SizedBox(
                 height: 20.h,
               ),
-              Textformfield(
-                  icon: Icon(LucideIcons.idCard,
-                      color: dark ? AppColors.black : AppColors.white),
-                  hint: 'Last Name'),
-              SizedBox(
-                height: 20.h,
-              ),
-              Textformfield(
-                  icon: Icon(LucideIcons.user,
-                      color: dark ? AppColors.black : AppColors.white),
-                  hint: 'username'),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Material(
+                  color: dark
+                      ? AppColors.backgroundDark
+                      : AppColors.backgroundLight,
+                  borderRadius: BorderRadius.circular(10.r),
+                  child: Ink(
+                    width: 160.w,
+                    height: 60.h,
+                    decoration: BoxDecoration(
+                        border: Border.all(
+                            color: dark
+                                ? AppColors.greyDark
+                                : AppColors.greyLight),
+                        borderRadius: BorderRadius.circular(10.r)),
+                    child: InkWell(
+                      onTap: () {
+                        picker.DatePicker.showDatePicker(
+                          context,
+                          minTime: DateTime(1950, 01, 01),
+                          maxTime: DateTime(2030, 12, 31),
+                          currentTime: DateTime.now(),
+                          theme: picker.DatePickerTheme(
+                            cancelStyle: Theme.of(context)
+                                .primaryTextTheme
+                                .titleMedium!
+                                .copyWith(
+                                    color: dark
+                                        ? AppColors.secondaryDark
+                                        : AppColors.secondary),
+                            doneStyle: Theme.of(context)
+                                .primaryTextTheme
+                                .titleMedium!
+                                .copyWith(
+                                    color: dark
+                                        ? AppColors.primaryDark
+                                        : AppColors.primary),
+                            backgroundColor: dark
+                                ? AppColors.backgroundDark
+                                : AppColors.backgroundLight,
+                            itemStyle: Theme.of(context)
+                                .primaryTextTheme
+                                .titleLarge!
+                                .copyWith(
+                                    color: dark
+                                        ? AppColors.backgroundLight
+                                        : AppColors.backgroundDark),
+                          ),
+                        );
+                      },
+                      splashColor: dark
+                          ? AppColors.greyDark.withOpacity(0.5)
+                          : AppColors.greyLight.withOpacity(0.5),
+                      splashFactory: InkRipple.splashFactory,
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                            left: 10.w, right: 40.w, top: 8.h, bottom: 5.h),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Date of Birth',
+                                style: Theme.of(context)
+                                    .primaryTextTheme
+                                    .labelMedium
+                                    ?.copyWith(
+                                        color: dark
+                                            ? AppColors.greyDark
+                                            : AppColors.greyLight)),
+                            SizedBox(height: 5.h),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Icon(CupertinoIcons.calendar_today,
+                                    color: dark
+                                        ? AppColors.primaryDark
+                                        : AppColors.primary),
+                                Text('May-01-2025',
+                                    style: Theme.of(context)
+                                        .primaryTextTheme
+                                        .labelMedium)
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                CustomDropdown(items: gender, title: 'Gender')
+              ]), 
               SizedBox(height: 20.h),
               Textformfield(
-                  icon: Icon(LucideIcons.mail,
-                      color: dark ? AppColors.black : AppColors.white),
-                  hint: 'Email'),
+                keyboardType: TextInputType.emailAddress,
+                icon: Icon(LucideIcons.mail,
+                    color: dark ? AppColors.black : AppColors.white),
+                hint: 'Address',
+                controller: _emailController,
+                
+              ),
               SizedBox(height: 20.h),
               ActionButton(
                 title: 'Continue',

@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,8 +12,25 @@ import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/textbutton.dart';
 
-class Logout extends StatelessWidget {
+class Logout extends StatefulWidget {
   const Logout({super.key});
+
+  @override
+  State<Logout> createState() => _LogoutState();
+}
+
+class _LogoutState extends State<Logout> {
+  Future<void> logoutUserWithEmailAndPassword() async {
+    try {
+      await FirebaseAuth.instance.signOut();
+
+      if (!mounted) return;
+      AppSnackbar.show(context, 'Logout successful!');
+      Get.toNamed(AppRouter.login);
+    } on FirebaseAuthException catch (e) {
+      AppSnackbar.show(context, e.message ?? 'Error occurred');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +137,7 @@ class Logout extends StatelessWidget {
                                             padding: EdgeInsets.only(
                                                 left: 20.w,
                                                 right: 20.w,
-                                                top:30.h,
+                                                top: 30.h,
                                                 bottom: 30.h),
                                             child: Column(
                                               children: [
@@ -141,9 +159,8 @@ class Logout extends StatelessWidget {
                                                 SizedBox(height: 20.h),
                                                 ActionButton(
                                                   title: 'Logout',
-                                                  onTap: () {
-                                                    Get.toNamed(
-                                                        AppRouter.login);
+                                                  onTap: () async {
+                                                    await logoutUserWithEmailAndPassword();
                                                   },
                                                 ),
                                                 SizedBox(height: 10.h),
@@ -163,8 +180,15 @@ class Logout extends StatelessWidget {
                         ],
                       )),
                 ),
-                Positioned(top: 55.h, left: 17.w, child: const ProfileCard()),
-                Positioned(top: 5.h, left: 90.w, child: const ProfileContent()),
+                Positioned(top: 50.h, left: 17.5.w, child: const ProfileCard()),
+                Positioned(
+                  top: 0.h,
+                  left: 128.w,
+                  child: const CircleAvatar(
+                    radius: 70,
+                    backgroundImage: AssetImage(noUser),
+                  ),
+                )
               ],
             ),
           ),
@@ -211,22 +235,22 @@ class ProfileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return Container(
-      width: 400.w,
-      height: 250.h,
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20.r),
-          color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
-          boxShadow: [
-            BoxShadow(
-                color: AppColors.black.withOpacity(0.5),
-                blurRadius: 3,
-                offset: const Offset(5, 9)),
-            BoxShadow(
-                color: AppColors.black.withOpacity(0.5),
-                blurRadius: 3,
-                offset: const Offset(-5, 3))
-          ]),
-    );
+        width: 340.w,
+        height: 250.h,
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(30.r),
+            color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+            boxShadow: [
+              BoxShadow(
+                  color: AppColors.black.withOpacity(0.5),
+                  blurRadius: 3,
+                  offset: const Offset(5, 6)),
+              BoxShadow(
+                  color: AppColors.black.withOpacity(0.5),
+                  blurRadius: 3,
+                  offset: const Offset(-5, 3))
+            ]),
+        child: const Center(child: ProfileContent()));
   }
 }
 
@@ -238,12 +262,8 @@ class ProfileContent extends StatelessWidget {
     final dark = HelperFunctions.isDarkMode(context);
     return Column(
       children: [
-        const CircleAvatar(
-          radius: 60,
-          backgroundImage: AssetImage(noUser),
-        ),
         SizedBox(
-          height: 20.h,
+          height: 100.h,
         ),
         Text(
           'Chukwurah Praise',
@@ -289,7 +309,6 @@ class ProfileContent extends StatelessWidget {
             Container(
               height: 20.h,
               width: 1.w,
-              margin: EdgeInsets.only(left: 20.w, right: 20.w),
               decoration: BoxDecoration(
                   color: dark
                       ? AppColors.primaryDark.withOpacity(0.8)

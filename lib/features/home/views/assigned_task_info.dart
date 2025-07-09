@@ -188,7 +188,8 @@ class AssignedTaskInfo extends StatelessWidget {
                             ),
                           ),
                           Positioned(
-                              right: 200.w,
+                            top: 5.h,
+                              right: 160.w,
                               child: Text('80%',
                                   style: Theme.of(context)
                                       .primaryTextTheme

@@ -24,7 +24,7 @@ class NotificationContainer extends StatelessWidget {
       ),
       secondaryBackground: Container(
         decoration: BoxDecoration(
-          color: dark ? AppColors.secondaryDark : AppColors.secondary,
+          color: dark ? AppColors.primaryDark : AppColors.primary,
           borderRadius: BorderRadius.circular(10.r),
         
         ),
@@ -36,7 +36,7 @@ class NotificationContainer extends StatelessWidget {
       key: Key(1.toString()),
       child: Container(
           width: double.infinity,
-          height: 70.h,
+          height: 100.h,
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.r),
               // border: Border.all(color: dark ? AppColors.backgroundLight : AppColors.backgroundDark ),
@@ -80,15 +80,20 @@ class NotificationContainer extends StatelessWidget {
                         SizedBox(
                           height: 3.h,
                         ),
-                        Text(
-                          '"Please, update the repository before 6pm today,pokfjivkr kdmvkfkv iksdv mifv  viev merv kfv iwvf iv iev iev ie thank you and God bless you"',
-                          style: Theme.of(context)
-                              .primaryTextTheme
-                              .labelSmall
-                              ?.copyWith(fontWeight: FontWeight.w300),
-                          textAlign: TextAlign.left,
-                          maxLines: null,
-                          overflow: TextOverflow.visible,
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              '"Please, update the repository before 6pm today,pokfjivkr"',
+                              style: Theme.of(context)
+                                  .primaryTextTheme
+                                  .labelSmall
+                                  ?.copyWith(fontWeight: FontWeight.w300),
+                              textAlign: TextAlign.left,
+                              maxLines: null,
+                              overflow: TextOverflow.visible,
+                            ),
+                          ),
                         ),
                       ],
                     ),

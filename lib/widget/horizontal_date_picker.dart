@@ -72,32 +72,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
                         width: 70.w,
                         margin: EdgeInsets.symmetric(horizontal: 5.w),
                         decoration: BoxDecoration(
-                            boxShadow: [
-                              BoxShadow(
-                                  color: dark
-                                      ? AppColors.primaryDark.withOpacity(0.2)
-                                      : AppColors.primary.withOpacity(0.2),
-                                  blurRadius: 0.5,
-                                  offset: const Offset(0, 3)),
-                              BoxShadow(
-                                  color: dark
-                                      ? AppColors.primaryDark.withOpacity(0.2)
-                                      : AppColors.primary.withOpacity(0.2),
-                                  blurRadius: 0.5,
-                                  offset: const Offset(3, 0)),
-                              BoxShadow(
-                                  color: dark
-                                      ? AppColors.primaryDark.withOpacity(0.2)
-                                      : AppColors.primary.withOpacity(0.2),
-                                  blurRadius: 0.5,
-                                  offset: const Offset(-3, 0)),
-                              BoxShadow(
-                                  color: dark
-                                      ? AppColors.primaryDark.withOpacity(0.2)
-                                      : AppColors.primary.withOpacity(0.2),
-                                  blurRadius: 0.5,
-                                  offset: const Offset(0, -3))
-                            ],
+                          
                             borderRadius: BorderRadius.circular(20.r),
                             color: dark
                                 ? AppColors.primaryDark
@@ -113,6 +88,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
                                       .primaryTextTheme
                                       .titleLarge
                                       ?.copyWith(
+                                        fontSize: 18.sp,
                                           fontWeight: FontWeight.bold,
                                           color: dark
                                               ? AppColors.backgroundDark
@@ -122,7 +98,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
                                 date.day.toString(),
                                 style: Theme.of(context)
                                     .primaryTextTheme
-                                    .displaySmall
+                                    .headlineLarge
                                     ?.copyWith(
                                         fontWeight: FontWeight.w600,
                                         color: dark
@@ -147,8 +123,8 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
                                     ? AppColors.primaryDark
                                     : AppColors.primary
                                 : dark
-                                    ? AppColors.primaryDark.withOpacity(0.1)
-                                    : AppColors.primary.withOpacity(0.1)),
+                                    ? AppColors.backgroundDark
+                                    : AppColors.backgroundLight),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8.0, vertical: 8.0),

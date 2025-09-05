@@ -28,6 +28,7 @@ class MainApp extends StatelessWidget {
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           initialRoute: '/',
+          
           home: StreamBuilder(
               stream: FirebaseAuth.instance.authStateChanges(),
               builder: (context, snapshot) {
@@ -35,7 +36,7 @@ class MainApp extends StatelessWidget {
                   return Center(
                     child: CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(
-                          dark ? AppColors.secondaryDark : AppColors.secondary),
+                          dark ? AppColors.primaryDark : AppColors.primary),
                     ),
                   );
                 }
@@ -44,6 +45,7 @@ class MainApp extends StatelessWidget {
                 }
                 return const Navbar();
               }),
+          
           getPages: AppRouter.routes,
         );
       },

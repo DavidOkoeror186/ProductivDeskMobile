@@ -11,18 +11,16 @@ class AppSnackbar {
   static void show(BuildContext context, String message) {
     final dark = HelperFunctions.isDarkMode(context);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-      message,
-      style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
-        color: dark ? AppColors.backgroundDark : AppColors.backgroundLight
-      ),
-    ),
-    
-    dismissDirection: DismissDirection.horizontal,
-    behavior: SnackBarBehavior.floating,
-    duration: const Duration(seconds: 7),
-    backgroundColor: dark ? AppColors.backgroundLight : AppColors.backgroundDark,
-
+      content: Text(message,
+          style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
+                color:
+                    dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+              )),
+      dismissDirection: DismissDirection.horizontal,
+      behavior: SnackBarBehavior.floating,
+      duration: const Duration(milliseconds: 1000),
+      backgroundColor:
+          dark ? AppColors.backgroundLight : AppColors.backgroundDark,
     ));
   }
 }

@@ -358,14 +358,13 @@ class _SignUpPage2State extends State<SignUpPage2> {
               Text('- Or Register with -',
                   style: Theme.of(context).primaryTextTheme.titleSmall),
               SizedBox(height: 30.h),
-              Row(
+              Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  const ThirdPartyButton(asset: google),
-                  const SizedBox(height: 10),
-                  ThirdPartyButton(asset: dark ? xDark : xLight),
-                  const SizedBox(height: 10),
-                  const ThirdPartyButton(asset: facebook),
+                  const ThirdPartyButton(asset: google, title: 'Google',),
+                   SizedBox(height: 10.h),
+                  
+                  const ThirdPartyButton(asset: facebook, title: 'Facebook',),
                 ],
               ),
               SizedBox(height: 10.h),

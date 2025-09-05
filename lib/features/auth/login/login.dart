@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:productiv_mobile/router/get.router.dart';
+import 'package:productiv_mobile/features/home/views/navbar.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
@@ -72,17 +72,16 @@ class _LoginPageState extends State<LoginPage> {
 
   Future<void> loginUserWithEmailAndPassword() async {
     try {
-      final userCredential = await FirebaseAuth.instance
-          .signInWithEmailAndPassword(
-              email: _emailController.text.trim(),
-              password: _passwordController.text.trim());
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+          email: _emailController.text.trim(),
+          password: _passwordController.text.trim());
       if (!mounted) return;
-      AppSnackbar.show(context, 'Login Successful');
-      Get.to(AppRouter.navbar,
+      AppSnackbar.show(context, 'Login Successful ✅');
+      Get.to(const Navbar(),
           transition: Transition.fadeIn,
           duration: const Duration(milliseconds: 2000));
 
-      print(userCredential);
+      // print(userCredential);
     } on FirebaseAuthException catch (e) {
       AppSnackbar.show(context, "$e");
     }
@@ -199,17 +198,15 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                   SizedBox(height: 30.h),
-                  Text('- Or Login with -',
+                  Text('- Or -',
                       style: Theme.of(context).primaryTextTheme.titleSmall),
                   SizedBox(height: 30.h),
-                  Row(
+                  Column(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      const ThirdPartyButton(asset: google),
-                      const SizedBox(height: 10),
-                      ThirdPartyButton(asset: dark ? xDark : xLight),
-                      const SizedBox(height: 10),
-                      const ThirdPartyButton(asset: facebook),
+                      const ThirdPartyButton(asset: google, title: 'Google'),
+                      SizedBox(height: 10.h),
+                      const ThirdPartyButton(asset: facebook, title: 'Facebook'),
                     ],
                   ),
                   SizedBox(height: 20.h),
@@ -223,7 +220,7 @@ class _LoginPageState extends State<LoginPage> {
                       AppTextButton(
                           title: 'Sign Up',
                           onPressed: () {
-                            Get.toNamed(AppRouter.signup1);
+                            //Get.toNamed(AppRouter.signup1);
                           }),
                     ],
                   )

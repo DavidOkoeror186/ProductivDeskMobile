@@ -3,7 +3,9 @@ import 'package:productiv_mobile/theme/appcolors.dart';
 
 class AppbarTheme {
   static const AppBarTheme lightAppBarTheme = AppBarTheme(
-    backgroundColor: AppColors.primary,
+    elevation: 0,
+    scrolledUnderElevation: 0,
+    backgroundColor: AppColors.backgroundLight,
     centerTitle: true,
     titleTextStyle: TextStyle(
       fontFamily: 'Poppins-Medium',
@@ -16,12 +18,9 @@ class AppbarTheme {
       color: AppColors.white,
       size: 24,
     )
-    
   );
-
-
   static const AppBarTheme darkAppBarTheme = AppBarTheme(
-    backgroundColor: AppColors.primaryDark,
+    backgroundColor: AppColors.backgroundDark,
     centerTitle: true,
     titleTextStyle: TextStyle(
       fontFamily: 'Poppins-Medium',

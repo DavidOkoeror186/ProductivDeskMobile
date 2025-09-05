@@ -1,4 +1,8 @@
 import 'package:get/get.dart';
+import 'package:productiv_mobile/features/group/add_group.dart';
+import 'package:productiv_mobile/features/group/add_members.dart';
+import 'package:productiv_mobile/features/group/group_details.dart';
+import 'package:productiv_mobile/features/group/group_settings.dart';
 import 'package:productiv_mobile/features/home/profile/profile_pic_upload.dart';
 import 'package:productiv_mobile/features/auth/sign%20up/signup_page_2.dart';
 import 'package:productiv_mobile/features/home/views/add_contributors.dart';
@@ -11,10 +15,11 @@ import 'package:productiv_mobile/features/home/views/navbar.dart';
 import 'package:productiv_mobile/features/auth/login/login.dart';
 import 'package:productiv_mobile/features/auth/onboarding/splashscreen.dart';
 import 'package:productiv_mobile/features/auth/sign%20up/signup1.dart';
-import 'package:productiv_mobile/features/home/views/task_screen.dart';
-import 'package:productiv_mobile/features/profile/profile.dart';
-import 'package:productiv_mobile/features/profile/security.dart';
-import 'package:productiv_mobile/features/profile/settings.dart';
+import 'package:productiv_mobile/features/home/task_screen/admin/admin_task_screen.dart';
+import 'package:productiv_mobile/features/auth/profile/profile.dart';
+import 'package:productiv_mobile/features/auth/profile/security.dart';
+import 'package:productiv_mobile/features/auth/profile/settings.dart';
+import 'package:productiv_mobile/features/notification/notitfication.dart';
 
 class AppRouter {
   static const root = '/splash';
@@ -26,7 +31,7 @@ class AppRouter {
   static const onboarding = '/onboarding';
   static const addTask = '/addTask';
   static const editTask = '/editTask';
-  static const taskScreen = '/taskscreen';
+  static const admintaskScreen = '/admintaskscreen';
   static const addTodo = '/addtodo';
   static const profilePage = '/profilePage';
   static const logout = '/logout';
@@ -34,6 +39,12 @@ class AppRouter {
   static const security = '/security';
   static const assignedTaskInfo = '/assignedTaskInfo';
   static const addContributors = '/addContributors';
+  static const notifications = '/notifications';
+  static const addGroup = '/addGroup';
+  static const addMembers = '/addMembers';
+  static const groupDetails = '/groupDetails';
+  static const groupSettings = '/groupsettings';
+
   static final routes = <GetPage>[
     GetPage(name: root, page: () => const SplashScreenPage()),
     GetPage(name: login, page: () => const LoginPage()),
@@ -42,7 +53,7 @@ class AppRouter {
     GetPage(name: profilePicUpload, page: () => const ProfilePicUploadPage()),
     GetPage(name: navbar, page: () => const Navbar()),
     GetPage(name: addTask, page: ()=> const AddTask()),
-    GetPage(name: taskScreen, page: ()=> const TaskScreen()),
+    GetPage(name: admintaskScreen, page: ()=> const AdminTaskScreen()),
     GetPage(name: addTodo, page: ()=> const AddTodo()),
     GetPage(name: profilePage, page : ()=> const ProfilePage()),
     GetPage(name: logout, page: ()=> const Logout()),
@@ -51,5 +62,10 @@ class AppRouter {
     GetPage(name: assignedTaskInfo, page: ()=> const AssignedTaskInfo()),
     GetPage(name: editTask , page: () => const EditTask()),
     GetPage(name: addContributors, page: ()=> const AddContributorsPage()),
+    GetPage(name: notifications, page: () => const NotificationPage()),
+    GetPage(name: addGroup,page: ()=> const AddGroupPage()),
+    GetPage(name: addMembers, page: ()=> const AddMembersPage()),
+    GetPage(name: groupDetails, page: ()=> const GroupDetails()),
+    GetPage(name: groupSettings, page: ()=> const GroupSettingsPage()),
   ];
 }

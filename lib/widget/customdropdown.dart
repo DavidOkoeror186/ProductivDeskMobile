@@ -6,14 +6,17 @@ import 'package:productiv_mobile/utils/helpers.dart';
 
 class CustomDropdown extends StatefulWidget {
   final List<String> items;
-  final String title;
+  final String? title;
   final double? width;
+
+  final bool topTitle;
 
   const CustomDropdown({
     super.key,
     required this.items,
-    required this.title,
+    this.title,
     this.width,
+    this.topTitle = false,
   });
 
   @override
@@ -39,11 +42,11 @@ class _CustomDropdownState extends State<CustomDropdown> {
     // Add safety check - return error widget if items is empty
     if (widget.items.isEmpty) {
       return Container(
-        width: 180.w,
+        width: widget.width ?? 180.w,
         height: 71.h,
         decoration: BoxDecoration(
           color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
-          borderRadius: BorderRadius.circular(10.r),
+          borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
             color: dark ? AppColors.greyLight : AppColors.greyDark,
           ),
@@ -59,10 +62,10 @@ class _CustomDropdownState extends State<CustomDropdown> {
 
     return Container(
       width: widget.width ?? 180.w,
-      height: 60.h,
+      height: 55.h,
       decoration: BoxDecoration(
         color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
           color: dark ? AppColors.greyLight : AppColors.greyDark,
         ),
@@ -71,15 +74,21 @@ class _CustomDropdownState extends State<CustomDropdown> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.only(left: 10.w, top: 8.h),
-            child: Text(
-              widget.title,
-              style: Theme.of(context).primaryTextTheme.labelMedium?.copyWith(
-                    color: dark ? AppColors.greyLight : AppColors.greyDark,
+          widget.topTitle
+              ? Padding(
+                  padding: EdgeInsets.only(left: 10.w, top: 8.h),
+                  child: Text(
+                    widget.title ?? '',
+                    style: Theme.of(context)
+                        .primaryTextTheme
+                        .labelMedium
+                        ?.copyWith(
+                          color:
+                              dark ? AppColors.greyLight : AppColors.greyDark,
+                        ),
                   ),
-            ),
-          ),
+                )
+              : const Padding(padding: EdgeInsets.zero),
           Expanded(
             child: DropdownButtonHideUnderline(
               child: DropdownButton2<String>(

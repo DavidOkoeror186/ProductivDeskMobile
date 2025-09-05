@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:productiv_mobile/features/auth/controllers/onboarding_controller.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
+import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/image_widgets.dart';
 
 class OnboardingPage extends StatelessWidget {
@@ -17,17 +20,18 @@ class OnboardingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
+    final controller = Get.put(OnboardingController());
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       child: Column(
         children: [
-          SizedBox(height: 50.h),
+          SizedBox(height: 10.h),
           ImageWidgets(
               asset: image,
               width: MediaQuery.of(context).size.width,
               height: MediaQuery.of(context).size.height * 0.6,
               fit: BoxFit.contain),
-          SizedBox(height: 40.h),
+          SizedBox(height: 20.h),
           Text(
             title,
             style: Theme.of(context).primaryTextTheme.headlineSmall?.copyWith(
@@ -37,7 +41,7 @@ class OnboardingPage extends StatelessWidget {
                     : AppColors.backgroundDark),
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 10.h),
           Text(
             subTitle,
             style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
@@ -45,7 +49,14 @@ class OnboardingPage extends StatelessWidget {
                     ? AppColors.backgroundLight
                     : AppColors.backgroundDark),
             textAlign: TextAlign.center,
-          )
+          ),
+          SizedBox(height: 70.h),
+          ActionButton(
+              title: 'Continue',
+              onTap: () {
+                controller.nextPage();
+              },
+            )
         ],
       ),
     );

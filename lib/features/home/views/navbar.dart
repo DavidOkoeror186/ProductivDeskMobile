@@ -5,26 +5,27 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
+import 'package:productiv_mobile/features/group/groups_page.dart';
 import 'package:productiv_mobile/features/home/views/homescreen.dart';
-import 'package:productiv_mobile/features/home/views/task_screen.dart';
-import 'package:productiv_mobile/features/notification/notitfication.dart';
-import 'package:productiv_mobile/features/profile/me_page.dart';
+import 'package:productiv_mobile/features/home/task_screen/admin/admin_task_screen.dart';
+import 'package:productiv_mobile/features/auth/profile/me_page.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 
 class Navbar extends StatefulWidget {
-  const Navbar({super.key});
+  final bool isDetails;
+  const Navbar({super.key,  this.isDetails = false});
 
   @override
   State<Navbar> createState() => _NavbarState();
 }
 
 class _NavbarState extends State<Navbar> {
+
   final appScreens = [
     const Homescreen(),
-    const Center(child: Text('Groups')),
-    const TaskScreen(),
-    const NotitficationPage(),
+    const GroupsPage(),
+    const AdminTaskScreen(),
     const MePage(),
   ];
 
@@ -44,9 +45,8 @@ class _NavbarState extends State<Navbar> {
     return Obx(() => Scaffold(
           body: appScreens[navController.selectedIndex.value],
           bottomNavigationBar: Container(
-            height: 60.h,
+            height: 60.h, 
               decoration: BoxDecoration(
-                
                   border: Border(
                       top: BorderSide(
                           color: dark
@@ -81,7 +81,7 @@ class _NavbarState extends State<Navbar> {
                                   : AppColors.primary
                               : dark
                                   ? AppColors.secondaryDark
-                                  : AppColors.secondary,
+                                  : AppColors.backgroundDark,
                         ),
                         label: 'Home',
                       ),
@@ -98,7 +98,7 @@ class _NavbarState extends State<Navbar> {
                                   : AppColors.primary
                               : dark
                                   ? AppColors.secondaryDark
-                                  : AppColors.secondary,
+                                  : AppColors.backgroundDark,
                         ),
                         label: 'Groups',
                       ),
@@ -115,27 +115,27 @@ class _NavbarState extends State<Navbar> {
                                   : AppColors.primary
                               : dark
                                   ? AppColors.secondaryDark
-                                  : AppColors.secondary,
+                                  : AppColors.backgroundDark,
                         ),
                         label: 'Tasks',
                       ),
-                      NavigationDestination(
-                        icon: Icon(
-                          navController.selectedIndex.value == 3
-                              ? Icons.notifications
-                              : Iconsax.notification,
-                          size:
-                              navController.selectedIndex.value == 3 ? 30 : 25,
-                          color: navController.selectedIndex.value == 3
-                              ? dark
-                                  ? AppColors.primaryDark
-                                  : AppColors.primary
-                              : dark
-                                  ? AppColors.secondaryDark
-                                  : AppColors.secondary,
-                        ),
-                        label: 'Notifications',
-                      ),
+                      // NavigationDestination(
+                      //   icon: Icon(
+                      //     navController.selectedIndex.value == 3
+                      //         ? Icons.notifications
+                      //         : Iconsax.notification,
+                      //     size:
+                      //         navController.selectedIndex.value == 3 ? 30 : 25,
+                      //     color: navController.selectedIndex.value == 3
+                      //         ? dark
+                      //             ? AppColors.primaryDark
+                      //             : AppColors.primary
+                      //         : dark
+                      //             ? AppColors.secondaryDark
+                      //             : AppColors.secondary,
+                      //   ),
+                      //   label: 'Notifications',
+                      // ),
                       NavigationDestination(
                         icon: Icon(
                           navController.selectedIndex.value == 4
@@ -149,7 +149,7 @@ class _NavbarState extends State<Navbar> {
                                   : AppColors.primary
                               : dark
                                   ? AppColors.secondaryDark
-                                  : AppColors.secondary,
+                                  : AppColors.backgroundDark,
                         ),
                         label: 'Me',
                       ),

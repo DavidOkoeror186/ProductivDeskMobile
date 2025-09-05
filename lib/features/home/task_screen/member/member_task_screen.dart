@@ -5,20 +5,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:productiv_mobile/features/home/views/assigned_by_me.dart';
+import 'package:productiv_mobile/features/home/views/assignedtomepage.dart';
 import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/horizontal_date_picker.dart';
 
-class TaskScreen extends StatefulWidget {
-  const TaskScreen({super.key});
+class MemberTaskScreen extends StatefulWidget {
+  const MemberTaskScreen({super.key});
 
   @override
-  State<TaskScreen> createState() => _TaskScreenState();
+  State<MemberTaskScreen> createState() => _MemberTaskScreenState();
 }
 
-class _TaskScreenState extends State<TaskScreen> {
+class _MemberTaskScreenState extends State<MemberTaskScreen> {
   String formattedDate = '';
   Timer? _timer;
   @override
@@ -69,7 +69,7 @@ class _TaskScreenState extends State<TaskScreen> {
                         height: 60.h,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Icon(
                               CupertinoIcons.calendar_today,
@@ -77,6 +77,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                   ? AppColors.primaryDark
                                   : AppColors.primary,
                             ),
+                            SizedBox(width: 10.w),
                             Text(
                               formattedDate.isEmpty
                                   ? DateFormat('MMMM, yyyy')
@@ -173,7 +174,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                   ),
                                 ],
                               ),
-                              // KEY FIX: Wrap TabBarView with Expanded
+                             
                               const Expanded(
                                 child: TabBarView(
                                   children: [

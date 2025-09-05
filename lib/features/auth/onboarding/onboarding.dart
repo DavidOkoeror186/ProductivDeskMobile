@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/auth/controllers/onboarding_controller.dart';
 import 'package:productiv_mobile/features/auth/onboarding/widgets/onboarding_page.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
-import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/textbutton.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -49,7 +47,7 @@ class Onboarding extends StatelessWidget {
             OnboardingPage(
               title: 'Get Started with ProductivDesk',
               subTitle:
-                  "Let's get started! Create your first task, set reminders, and experience the power of productivity.",
+                  "Let's get started! Create your first task, and experience the power of productivity.",
               image: dark ? page3Dark : page3Light,
             )
           ],
@@ -58,6 +56,8 @@ class Onboarding extends StatelessWidget {
           top: 50.h,
           right: 20.w,
           child: AppTextButton(
+            darkColor: AppColors.primaryDark,
+            lightColor: AppColors.primary,
             title: 'Skip',
             onPressed: () {
               controller.skipPage();
@@ -65,8 +65,8 @@ class Onboarding extends StatelessWidget {
           ),
         ),
         Positioned(
-            top: 70.h,
-            left: 20.w,
+            bottom: 130.h,
+            left: 165.w,
             child: SmoothPageIndicator(
               controller: controller.pageController,
               count: 3,
@@ -82,18 +82,15 @@ class Onboarding extends StatelessWidget {
                 spacing: 5.0,
               ),
             )),
-        Positioned(
-            bottom: 50.h,
-            right: 20.w,
-            child: CustomIconButton(
-              icon: Icon(LucideIcons.arrowRight,
-                  color: dark
-                      ? AppColors.backgroundDark
-                      : AppColors.backgroundLight),
-              onPressed: () {
-                controller.nextPage();
-              },
-            ))
+        // Positioned(
+        //     bottom: 10.h,
+        //     // right: 20.w,
+        //     child: ActionButton(
+        //       title: 'Continue',
+        //       onTap: () {
+        //         controller.nextPage();
+        //       },
+        //     ))
       ],
     ));
   }

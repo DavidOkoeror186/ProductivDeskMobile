@@ -66,7 +66,7 @@ class MePage extends StatelessWidget {
                                 ),
                                 SizedBox(height: 20.h),
                                 MePageContent(
-                                    icon: Iconsax.setting_2,
+                                    icon: Iconsax.setting,
                                     title: 'Settings',
                                     onPressed: () {
                                       Get.toNamed(AppRouter.settings);

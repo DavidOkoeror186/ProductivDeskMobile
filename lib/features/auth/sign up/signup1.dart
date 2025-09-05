@@ -4,6 +4,7 @@ import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart'
     as picker;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
@@ -28,27 +29,30 @@ class _SignUpPage1State extends State<SignUpPage1> {
   final _emailController = TextEditingController();
   final _lastNameController = TextEditingController();
   final _firstNameController = TextEditingController();
-
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
 
   @override
   void dispose() {
     // Clean up controllers
     _emailController.dispose();
     _firstNameController.dispose();
-    
+
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     List<String> gender = ['Male', 'Female', 'Rather not say'];
 
     final dark = HelperFunctions.isDarkMode(context);
 
- SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarBrightness: dark ? Brightness.dark : Brightness.light,
         statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
-        systemNavigationBarColor: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        systemNavigationBarColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight,
         systemNavigationBarDividerColor:
             dark ? AppColors.backgroundDark : AppColors.backgroundLight,
         systemNavigationBarIconBrightness:
@@ -99,14 +103,14 @@ class _SignUpPage1State extends State<SignUpPage1> {
                                   ? AppColors.primaryDark
                                   : AppColors.primary)),
                   SizedBox(
-                    height: 18.h,
+                    height: 10.h,
                   ),
                   Text('Task Management App',
                       style: Theme.of(context)
                           .primaryTextTheme
                           .titleMedium
                           ?.copyWith(fontWeight: FontWeight.w400)),
-                  SizedBox(height: 30.h),
+                  SizedBox(height: 20.h),
                   Text('Create your account',
                       style: Theme.of(context).primaryTextTheme.titleMedium)
                 ])),
@@ -114,146 +118,207 @@ class _SignUpPage1State extends State<SignUpPage1> {
             ),
           ),
           SizedBox(height: 20.h),
-          Column(
-            children: [
-             
-              SizedBox(
-                height: 20.h,
-              ),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Material(
-                  color: dark
-                      ? AppColors.backgroundDark
-                      : AppColors.backgroundLight,
-                  borderRadius: BorderRadius.circular(10.r),
-                  child: Ink(
-                    width: 160.w,
-                    height: 60.h,
-                    decoration: BoxDecoration(
-                        border: Border.all(
-                            color: dark
-                                ? AppColors.greyDark
-                                : AppColors.greyLight),
-                        borderRadius: BorderRadius.circular(10.r)),
-                    child: InkWell(
-                      onTap: () {
-                        picker.DatePicker.showDatePicker(
-                          context,
-                          minTime: DateTime(1950, 01, 01),
-                          maxTime: DateTime(2030, 12, 31),
-                          currentTime: DateTime.now(),
-                          theme: picker.DatePickerTheme(
-                            cancelStyle: Theme.of(context)
-                                .primaryTextTheme
-                                .titleMedium!
-                                .copyWith(
-                                    color: dark
-                                        ? AppColors.secondaryDark
-                                        : AppColors.secondary),
-                            doneStyle: Theme.of(context)
-                                .primaryTextTheme
-                                .titleMedium!
-                                .copyWith(
-                                    color: dark
-                                        ? AppColors.primaryDark
-                                        : AppColors.primary),
-                            backgroundColor: dark
-                                ? AppColors.backgroundDark
-                                : AppColors.backgroundLight,
-                            itemStyle: Theme.of(context)
-                                .primaryTextTheme
-                                .titleLarge!
-                                .copyWith(
-                                    color: dark
-                                        ? AppColors.backgroundLight
-                                        : AppColors.backgroundDark),
-                          ),
-                        );
-                      },
-                      splashColor: dark
-                          ? AppColors.greyDark.withOpacity(0.5)
-                          : AppColors.greyLight.withOpacity(0.5),
-                      splashFactory: InkRipple.splashFactory,
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                            left: 10.w, right: 40.w, top: 8.h, bottom: 5.h),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Date of Birth',
-                                style: Theme.of(context)
-                                    .primaryTextTheme
-                                    .labelMedium
-                                    ?.copyWith(
-                                        color: dark
-                                            ? AppColors.greyDark
-                                            : AppColors.greyLight)),
-                            SizedBox(height: 5.h),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Icon(CupertinoIcons.calendar_today,
-                                    color: dark
-                                        ? AppColors.primaryDark
-                                        : AppColors.primary),
-                                Text('May-01-2025',
-                                    style: Theme.of(context)
-                                        .primaryTextTheme
-                                        .labelMedium)
-                              ],
+          Form(
+            key: _formKey,
+            child: Column(
+              children: [
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(
+                          width: 160.w,
+                          height: 55.h,
+                          child: Textformfield(
+                            icon: Icon(
+                              LucideIcons.idCard,
+                              color: dark
+                                  ? AppColors.backgroundDark
+                                  : AppColors.backgroundLight,
                             ),
-                          ],
+                            sIcon: const Icon(Iconsax.add),
+                            hint: 'First Name',
+                            controller: _firstNameController,
+                          )),
+                      SizedBox(
+                          width: 180.w,
+                          height: 55.h,
+                          child: Textformfield(
+                            icon: Icon(
+                              LucideIcons.idCard,
+                              color: dark
+                                  ? AppColors.backgroundDark
+                                  : AppColors.backgroundLight,
+                            ),
+                            hint: 'Last Name',
+                            controller: _lastNameController,
+                          )),
+                    ]),
+                SizedBox(
+                  height: 20.h,
+                ),
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Material(
+                        color: dark
+                            ? AppColors.backgroundDark
+                            : AppColors.backgroundLight,
+                        borderRadius: BorderRadius.circular(10.r),
+                        child: Ink(
+                          width: 160.w,
+                          height: 55.h,
+                          decoration: BoxDecoration(
+                              border: Border.all(
+                                  color: dark
+                                      ? AppColors.greyDark
+                                      : AppColors.greyLight),
+                              borderRadius: BorderRadius.circular(10.r)),
+                          child: InkWell(
+                            onTap: () {
+                              picker.DatePicker.showDatePicker(
+                                context,
+                                minTime: DateTime(1950, 01, 01),
+                                maxTime: DateTime(2030, 12, 31),
+                                currentTime: DateTime.now(),
+                                theme: picker.DatePickerTheme(
+                                  cancelStyle: Theme.of(context)
+                                      .primaryTextTheme
+                                      .titleMedium!
+                                      .copyWith(
+                                          color: dark
+                                              ? AppColors.secondaryDark
+                                              : AppColors.secondary),
+                                  doneStyle: Theme.of(context)
+                                      .primaryTextTheme
+                                      .titleMedium!
+                                      .copyWith(
+                                          color: dark
+                                              ? AppColors.primaryDark
+                                              : AppColors.primary),
+                                  backgroundColor: dark
+                                      ? AppColors.backgroundDark
+                                      : AppColors.backgroundLight,
+                                  itemStyle: Theme.of(context)
+                                      .primaryTextTheme
+                                      .titleLarge!
+                                      .copyWith(
+                                          color: dark
+                                              ? AppColors.backgroundLight
+                                              : AppColors.backgroundDark),
+                                ),
+                              );
+                            },
+                            splashColor: dark
+                                ? AppColors.greyDark.withOpacity(0.5)
+                                : AppColors.greyLight.withOpacity(0.5),
+                            splashFactory: InkRipple.splashFactory,
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                  left: 10.w,
+                                  right: 40.w,
+                                  top: 8.h,
+                                  bottom: 5.h),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Date of Birth',
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                              color: dark
+                                                  ? AppColors.greyDark
+                                                  : AppColors.greyLight)),
+                                  SizedBox(height: 3.h),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Icon(CupertinoIcons.calendar_today,
+                                          color: dark
+                                              ? AppColors.primaryDark
+                                              : AppColors.primary),
+                                      Text('May-01-2025',
+                                          style: Theme.of(context)
+                                              .primaryTextTheme
+                                              .labelMedium)
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
+                      CustomDropdown(
+                        items: gender,
+                        title: 'Gender',
+                      )
+                    ]),
+                SizedBox(height: 20.h),
+                Textformfield(
+                  keyboardType: TextInputType.emailAddress,
+                  icon: Icon(LucideIcons.mail,
+                      color: dark ? AppColors.black : AppColors.white),
+                  hint: 'Email Address',
+                  controller: _emailController,
                 ),
-                CustomDropdown(items: gender, title: 'Gender')
-              ]), 
-              SizedBox(height: 20.h),
-              Textformfield(
-                keyboardType: TextInputType.emailAddress,
-                icon: Icon(LucideIcons.mail,
-                    color: dark ? AppColors.black : AppColors.white),
-                hint: 'Address',
-                controller: _emailController,
-                
-              ),
-              SizedBox(height: 20.h),
-              ActionButton(
-                title: 'Continue',
-                onTap: () => Get.toNamed(AppRouter.signup2),
-              ),
-              SizedBox(height: 20.h),
-              Text('- Or Register with -',
-                  style: Theme.of(context).primaryTextTheme.titleSmall),
-              SizedBox(height: 30.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  const ThirdPartyButton(asset: google),
-                  const SizedBox(height: 10),
-                  ThirdPartyButton(asset: dark ? xDark : xLight),
-                  const SizedBox(height: 10),
-                  const ThirdPartyButton(asset: facebook),
-                ],
-              ),
-              SizedBox(height: 10.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Already have an account?",
-                    style: Theme.of(context).primaryTextTheme.labelLarge,
-                  ),
-                  AppTextButton(
-                      title: 'Login',
-                      onPressed: () {
-                        Get.toNamed(AppRouter.login);
-                      }),
-                ],
-              )
-            ],
+                SizedBox(height: 20.h),
+                Textformfield(
+                  keyboardType: TextInputType.text,
+                  icon: Icon(LucideIcons.mail,
+                      color: dark ? AppColors.black : AppColors.white),
+                  hint: 'Password',
+                  controller: _passwordController,
+                ),
+                SizedBox(height: 20.h),
+                Textformfield(
+                  keyboardType: TextInputType.text,
+                  icon: Icon(LucideIcons.mail,
+                      color: dark ? AppColors.black : AppColors.white),
+                  hint: 'Confirm Password',
+                  controller: _passwordController,
+                ),
+                SizedBox(height: 20.h),
+                ActionButton(
+                  title: 'Continue',
+                  onTap: () => Get.toNamed(AppRouter.profilePicUpload),
+                ),
+                SizedBox(height: 20.h),
+                Text('- Or Register with -',
+                    style: Theme.of(context).primaryTextTheme.titleSmall),
+                SizedBox(height: 30.h),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    const ThirdPartyButton(
+                      asset: google,
+                      title: 'Google',
+                    ),
+                    SizedBox(height: 10.h),
+                    const ThirdPartyButton(
+                      asset: facebook,
+                      title: 'Facebook',
+                    ),
+                  ],
+                ),
+                SizedBox(height: 10.h),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Already have an account?",
+                      style: Theme.of(context).primaryTextTheme.labelLarge,
+                    ),
+                    AppTextButton(
+                        title: 'Login',
+                        onPressed: () {
+                          Get.toNamed(AppRouter.login);
+                        }),
+                  ],
+                )
+              ],
+            ),
           )
         ])),
       ),

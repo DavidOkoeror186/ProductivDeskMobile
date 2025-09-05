@@ -29,91 +29,90 @@ class Textformfield extends StatelessWidget {
       this.keyboardType,
       this.validate,
       this.fieldType,
-      this.validator,  this.width1});
+      this.validator,
+      this.width1});
 
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
-    return Container( 
+    return Container(
       width: double.infinity,
-      height: 60.h,
+      height: 55.h,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(20.r),
         // border: Border.all(color: Colors.red, width: 2)
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Container(
           width: width1 ?? 60.w,
           height: double.infinity,
           decoration: BoxDecoration(
             color: dark ? AppColors.primaryDark : AppColors.primary,
             border: Border.all(
-                color: dark ? AppColors.primaryDark : AppColors.primary, width: 2),
-            borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(10), bottomLeft: Radius.circular(10)),
+                color: dark ? AppColors.primaryDark : AppColors.primary,
+                width: 2),
+            borderRadius:  BorderRadius.only(
+                topLeft: Radius.circular(20.r), bottomLeft: Radius.circular(20.r)),
           ),
           child: Center(child: icon),
         ),
         Expanded(
             child: Container(
-              height: double.infinity,
-                            decoration: BoxDecoration(
+                height: double.infinity,
+                decoration: BoxDecoration(
                     color: Colors.transparent,
                     border: Border(
                       top: BorderSide(
-                          color: dark ? AppColors.greyDark : AppColors.greyLight),
+                          color:
+                              dark ? AppColors.greyDark : AppColors.greyLight),
                       right: BorderSide(
-                          color: dark ? AppColors.greyDark : AppColors.greyLight),
+                          color:
+                              dark ? AppColors.greyDark : AppColors.greyLight),
                       bottom: BorderSide(
-                          color: dark ? AppColors.greyDark : AppColors.greyLight),
+                          color:
+                              dark ? AppColors.greyDark : AppColors.greyLight),
                     ),
-                    borderRadius: const BorderRadius.only(
-                        topRight: Radius.circular(10),
-                        bottomRight: Radius.circular(10))),
+                    borderRadius:  BorderRadius.only(
+                        topRight: Radius.circular(20.r),
+                        bottomRight: Radius.circular(20.r))),
                 child: TextFormField(
                   obscureText: obscureText,
                   keyboardType: keyboardType ?? TextInputType.text,
                   controller: controller,
                   textAlignVertical: TextAlignVertical.center,
                   decoration: InputDecoration(
-                      suffixIcon: Material(
-                        color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
-                        borderRadius: BorderRadius.circular(10.r),
-                        child: Ink(
-                          width: 20.w,
-                          height: 20.h,
-                         
-                          child: InkWell(
+                    suffixIcon: Material(
+                      color: dark
+                          ? AppColors.backgroundDark
+                          : AppColors.backgroundLight,
+                      borderRadius: BorderRadius.circular(20.r),
+                      child: Ink(
+                        width: 10.w,
+                        height: 20.h,
+                        child: InkWell(
                             onTap: onIconPressed,
-                            borderRadius: BorderRadius.circular(10.r),
+                            borderRadius: BorderRadius.circular(20.r),
                             splashColor: dark
                                 ? AppColors.greyDark.withOpacity(0.5)
                                 : AppColors.greyLight.withOpacity(0.5),
                             splashFactory: InkRipple.splashFactory,
-                            child: Container(
-                              width: 48.w,
-                              height: 48.h,
-                              alignment: Alignment.center,
-                              child: sIcon,
-                            ),
-                          ),
-                        ),
+                            child: sIcon),
                       ),
-                      contentPadding:  EdgeInsets.symmetric(horizontal: 16.w, vertical: 0),
-                      hintText: hint,
-                      hintStyle: Theme.of(context)
-                          .primaryTextTheme 
-                          .labelMedium
-                          ?.copyWith(fontWeight: FontWeight.w400),
-                      border: InputBorder.none,
-                       
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  errorBorder: InputBorder.none,
-                  focusedErrorBorder: InputBorder.none,
-                  isDense: true, ),
+                    ),
+                    contentPadding:
+                        EdgeInsets.only(left: 10.w, top: 0, bottom: 0),
+                    hintText: hint,
+                    hintStyle: Theme.of(context)
+                        .primaryTextTheme
+                        .labelMedium
+                        ?.copyWith(fontWeight: FontWeight.w400),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    focusedErrorBorder: InputBorder.none,
+                    isDense: true,
+                  ),
                 )))
       ]),
     );
@@ -129,6 +128,10 @@ class CustomTextField extends StatelessWidget {
   final Color? borderColor;
   final TextInputType? keyboardType;
   final TextEditingController? controller;
+  final Icon? prefixIcon;
+  final bool iconPresent;
+  final Color? color;
+
   const CustomTextField(
       {super.key,
       required this.hint,
@@ -137,8 +140,9 @@ class CustomTextField extends StatelessWidget {
       this.controller,
       this.borderColor,
       this.keyboardType,
-      this.width, 
-      this.borderRadius});
+      this.width,
+      this.borderRadius,
+      this.prefixIcon,  this.iconPresent = false, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -147,22 +151,47 @@ class CustomTextField extends StatelessWidget {
         height: height ?? 60.h,
         width: width ?? double.infinity,
         decoration: BoxDecoration(
-            color: Colors.transparent,
+            color: color ?? Colors.transparent,
             border: Border.all(
                 color: borderColor ??
                     (dark ? AppColors.greyDark : AppColors.greyLight)),
-            borderRadius: borderRadius ?? BorderRadius.circular(10.r)),
+            borderRadius: borderRadius ?? BorderRadius.circular(30.r)),
         child: TextField(
           maxLines: maxLines ?? 1,
           keyboardType: TextInputType.text,
           textAlignVertical: TextAlignVertical.center,
           decoration: InputDecoration(
-              contentPadding: const EdgeInsets.all(16),
+              contentPadding:  EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+              prefixIcon: iconPresent ? Material(
+                borderRadius: BorderRadius.circular(50.r),
+                color: Colors.transparent,
+                child: Ink(
+                  width: 30.w,
+                  height: 30.h,
+                  decoration: BoxDecoration(
+                    borderRadius: borderRadius ?? BorderRadius.circular(50.r),
+                    color: Colors.transparent,
+                  ),
+                  child: InkWell(
+                    radius: 20.r,
+                    onTap: () {},
+                    splashColor: dark
+                        ? AppColors.greyDark.withOpacity(0.5)
+                        : AppColors.greyLight.withOpacity(0.5),
+                    splashFactory: InkRipple.splashFactory,
+                    child: prefixIcon,
+                  ),
+                ),
+              ) : Container(
+                width: 1.w,
+              ),
               hintText: hint,
               hintStyle: Theme.of(context)
                   .primaryTextTheme
-                  .labelMedium
-                  ?.copyWith(fontWeight: FontWeight.w300),
+                  .titleMedium
+                  ?.copyWith(color: dark
+                  ? AppColors.backgroundLight.withOpacity(0.5)
+                  : AppColors.backgroundDark.withOpacity(0.5)),
               border: InputBorder.none),
         ));
   }

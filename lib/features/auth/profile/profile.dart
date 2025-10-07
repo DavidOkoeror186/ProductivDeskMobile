@@ -246,7 +246,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        navController.updateIndex(4);
+                        navController.updateIndex(3);
                         Get.back();
                       },
                       child: Icon(CupertinoIcons.arrow_left,

@@ -6,25 +6,124 @@ import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart'
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
+import 'package:productiv_mobile/model/task_model.dart';
+import 'package:productiv_mobile/provider/task_notifiier.dart';
+import 'package:productiv_mobile/provider/todo_notifier.dart';
 import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/customdropdown.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:productiv_mobile/widget/todo_tile.dart';
+import 'package:uuid/uuid.dart';
 
-class AddTask extends StatelessWidget {
+class AddTask extends ConsumerStatefulWidget {
   const AddTask({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final navController = Get.put(NavbarController());
+  ConsumerState<AddTask> createState() => _AddTaskState();
+}
+
+class _AddTaskState extends ConsumerState<AddTask> {
+  Color? selectedColor;
+  DateTime? startDate;
+  DateTime? endDate;
+  final titleController = TextEditingController();
+  final descriptionController = TextEditingController();
+  final uuid = const Uuid();
+  final navController = Get.put(NavbarController());
+
+  String _formatDate(DateTime? date) {
+    if (date == null) return 'Select Date';
+    const months = [
+      '',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
+    return '${months[date.month]}-${date.day.toString().padLeft(2, '0')}-${date.year}';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    startDate = DateTime.now();
+    endDate = DateTime.now().add(const Duration(days: 1));
+  }
+
+  void _selectStartDate() {
+    picker.DatePicker.showDatePicker(context,
+        currentTime: startDate ?? DateTime.now(),
+        minTime: DateTime.now().subtract(const Duration(days: 365)),
+        maxTime: DateTime.now().add(const Duration(days: 365 * 2)),
+        theme: _getThemeForDatePicker(), onConfirm: (DateTime selectedDate) {
+      setState(() {
+        startDate = selectedDate;
+        if (endDate != null && endDate!.isBefore(selectedDate)) {
+          endDate = selectedDate.add(const Duration(days: 1));
+        }
+      });
+    });
+  }
+
+  void _selectEndDate() {
+    picker.DatePicker.showDatePicker(context,
+        currentTime: endDate ?? DateTime.now().add(const Duration(days: 1)),
+        minTime: startDate ?? DateTime.now(),
+        maxTime: DateTime.now().add(const Duration(days: 365 * 2)),
+        theme: _getThemeForDatePicker(), onConfirm: (DateTime selectedDate) {
+      setState(() {
+        endDate = selectedDate;
+      });
+    });
+  }
+
+  picker.DatePickerTheme _getThemeForDatePicker() {
     final dark = HelperFunctions.isDarkMode(context);
-     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    return picker.DatePickerTheme(
+        itemStyle: Theme.of(context)
+            .primaryTextTheme
+            .titleLarge!
+            .copyWith(color: dark ? AppColors.white : AppColors.black),
+        cancelStyle: Theme.of(context).primaryTextTheme.titleMedium!.copyWith(
+            color: dark ? AppColors.secondaryDark : AppColors.secondary),
+        doneStyle: Theme.of(context)
+            .primaryTextTheme
+            .titleMedium!
+            .copyWith(color: dark ? AppColors.primaryDark : AppColors.primary),
+        backgroundColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight);
+  }
+
+  @override
+  void dispose() {
+    titleController.dispose();
+    descriptionController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final todoNotifier = ref.watch(todoNotifierProvider);
+    final dark = HelperFunctions.isDarkMode(context);
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarBrightness: dark ? Brightness.dark : Brightness.light,
         statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
-        systemNavigationBarColor: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        systemNavigationBarColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight,
         systemNavigationBarDividerColor:
             dark ? AppColors.backgroundDark : AppColors.backgroundLight,
         systemNavigationBarIconBrightness:
@@ -97,7 +196,9 @@ class AddTask extends StatelessWidget {
                                 : AppColors.backgroundDark,
                           ),
                 ),
-                SizedBox(width: 30.w,)
+                SizedBox(
+                  width: 30.w,
+                )
               ]),
               SizedBox(height: 20.h),
               Expanded(
@@ -147,37 +248,7 @@ class AddTask extends StatelessWidget {
                                       : AppColors.greyLight.withOpacity(0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
-                                    picker.DatePicker.showDatePicker(
-                                      context,
-                                      currentTime: DateTime.now(),
-                                      minTime: DateTime(1990, 01, 01),
-                                      maxTime: DateTime(2030, 12, 31),
-                                      theme: picker.DatePickerTheme(
-                                          itemStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleLarge!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.white
-                                                      : AppColors.black),
-                                          cancelStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleMedium!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.secondaryDark
-                                                      : AppColors.secondary),
-                                          doneStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleMedium!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.primaryDark
-                                                      : AppColors.primary),
-                                          backgroundColor: dark
-                                              ? AppColors.backgroundDark
-                                              : AppColors.backgroundLight),
-                                    );
+                                    _selectStartDate();
                                   },
                                   child: Row(
                                     mainAxisAlignment:
@@ -187,7 +258,7 @@ class AddTask extends StatelessWidget {
                                           color: dark
                                               ? AppColors.primaryDark
                                               : AppColors.primary),
-                                      Text('May-01-2025',
+                                      Text(_formatDate(startDate),
                                           style: Theme.of(context)
                                               .primaryTextTheme
                                               .labelMedium)
@@ -237,37 +308,7 @@ class AddTask extends StatelessWidget {
                                       : AppColors.greyLight.withOpacity(0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
-                                    picker.DatePicker.showDatePicker(
-                                      context,
-                                      currentTime: DateTime.now(),
-                                      minTime: DateTime(1990, 01, 01),
-                                      maxTime: DateTime(2030, 12, 31),
-                                      theme: picker.DatePickerTheme(
-                                          itemStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleLarge!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.white
-                                                      : AppColors.black),
-                                          cancelStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleMedium!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.secondaryDark
-                                                      : AppColors.secondary),
-                                          doneStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleMedium!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.primaryDark
-                                                      : AppColors.primary),
-                                          backgroundColor: dark
-                                              ? AppColors.backgroundDark
-                                              : AppColors.backgroundLight),
-                                    );
+                                    _selectEndDate();
                                   },
                                   child: Row(
                                     mainAxisAlignment:
@@ -277,7 +318,7 @@ class AddTask extends StatelessWidget {
                                           color: dark
                                               ? AppColors.primaryDark
                                               : AppColors.primary),
-                                      Text('May-01-2025',
+                                      Text(_formatDate(endDate),
                                           style: Theme.of(context)
                                               .primaryTextTheme
                                               .labelMedium)
@@ -304,9 +345,10 @@ class AddTask extends StatelessWidget {
                               fontWeight: FontWeight.w500),
                     ),
                     SizedBox(height: 10.h),
-                     CustomTextField(
-                      borderRadius: BorderRadius.circular(20.r),
-                      hint: 'Enter Task Title'),
+                    CustomTextField(
+                        controller: titleController,
+                        borderRadius: BorderRadius.circular(20.r),
+                        hint: 'Enter Task Title'),
                     SizedBox(height: 30.h),
                     Text(
                       'Description',
@@ -322,7 +364,8 @@ class AddTask extends StatelessWidget {
                     ),
                     SizedBox(height: 10.h),
                     CustomTextField(
-                       borderRadius: BorderRadius.circular(20.r),
+                        controller: descriptionController,
+                        borderRadius: BorderRadius.circular(20.r),
                         hint: 'Enter task desctiption',
                         maxLines: 15,
                         height: 200.h),
@@ -348,7 +391,7 @@ class AddTask extends StatelessWidget {
                         },
                         icon: Icon(
                           CupertinoIcons.add,
-                          color: dark 
+                          color: dark
                               ? AppColors.backgroundDark
                               : AppColors.backgroundLight,
                         ),
@@ -356,7 +399,18 @@ class AddTask extends StatelessWidget {
                         width: 40.w,
                       ),
                     ),
-                    SizedBox(height: 50.h),
+                    SizedBox(height: 10.h),
+                    Column(
+                      children: todoNotifier.map((todo) {
+                      return Column(
+                        children: [
+                          TodoTile(todoTitle: todo.todoName!),
+                          SizedBox(height: 10.h)
+                        ],
+                      );
+                    }).toList(),
+                    ),
+                    SizedBox(height: 70.h),
                     Text(
                       'Repeat',
                       style: Theme.of(context)
@@ -429,7 +483,7 @@ class AddTask extends StatelessWidget {
                     ),
                     SizedBox(height: 10.h),
                     SizedBox(
-                      height: 270.h,
+                      height: 350.h,
                       child: GridView.count(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
@@ -437,14 +491,25 @@ class AddTask extends StatelessWidget {
                         crossAxisSpacing: 20,
                         mainAxisSpacing: 20,
                         children: List.generate(18, (index) {
-                          final color = colors[index];
+                          final Color color = colors[index];
                           return GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              setState(() {
+                                selectedColor = color;
+                              });
+                            },
                             child: Container(
                               width: 10.w,
                               height: 10.h,
                               decoration: BoxDecoration(
                                   color: color,
+                                  border: selectedColor == color
+                                      ? Border.all(
+                                          color: dark
+                                              ? AppColors.primaryDark
+                                              : AppColors.primary,
+                                          width: 3.w)
+                                      : null,
                                   borderRadius: BorderRadius.circular(20.r)),
                             ),
                           );
@@ -453,7 +518,32 @@ class AddTask extends StatelessWidget {
                     ),
                     SizedBox(height: 30.h),
                     ActionButton(
-                      onTap: () {},
+                      onTap: () {
+                        if (titleController.text.isEmpty) {
+                          AppSnackbar.show(context, "Please add a title");
+                          return;
+                        }
+                        if (descriptionController.text.isEmpty) {
+                          AppSnackbar.show(context,
+                              "Please add a short descritption of your task");
+                          return;
+                        }
+
+                        ref.read(taskNotifierProvider.notifier).addTask(
+                            TaskModel(
+                                id: uuid.v7(),
+                                title: titleController.text.trim(),
+                                description: descriptionController.text.trim(),
+                                color: selectedColor ??
+                                    (dark
+                                        ? AppColors.backgroundLight
+                                        : AppColors.backgroundDark),
+                                startDate: startDate!,
+                                endDate: endDate!,
+                                todoCount: todoNotifier.length));
+                        AppSnackbar.show(context, "Task created successfully");
+                        Get.back();
+                      },
                       title: 'Create Task',
                     ),
                     SizedBox(height: 20.h),

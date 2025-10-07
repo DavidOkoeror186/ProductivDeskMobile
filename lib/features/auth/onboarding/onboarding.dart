@@ -65,8 +65,8 @@ class Onboarding extends StatelessWidget {
           ),
         ),
         Positioned(
-            bottom: 130.h,
-            left: 165.w,
+            top: 60.h,
+            left: 20.w,
             child: SmoothPageIndicator(
               controller: controller.pageController,
               count: 3,

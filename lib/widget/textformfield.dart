@@ -157,6 +157,7 @@ class CustomTextField extends StatelessWidget {
                     (dark ? AppColors.greyDark : AppColors.greyLight)),
             borderRadius: borderRadius ?? BorderRadius.circular(30.r)),
         child: TextField(
+          controller: controller,
           maxLines: maxLines ?? 1,
           keyboardType: TextInputType.text,
           textAlignVertical: TextAlignVertical.center,

@@ -5,8 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
-import 'package:productiv_mobile/features/group/all_tasks.dart';
+import 'package:productiv_mobile/features/home/task_screen/all_tasks.dart';
 import 'package:productiv_mobile/features/group/group_settings.dart';
+import 'package:productiv_mobile/features/group/view_members.dart';
 import 'package:productiv_mobile/features/home/views/assignedtomepage.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
@@ -175,7 +176,12 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                                     color: Colors.transparent),
                                 child: InkWell(
                                     borderRadius: BorderRadius.circular(20.r),
-                                    onTap: () {},
+                                    onTap: () {
+                                      Get.to(() => const ViewMembers(),
+                                          transition: Transition.rightToLeftWithFade,
+                                          duration:
+                                              const Duration(milliseconds: 1000));
+                                    },
                                     splashColor: dark
                                         ? AppColors.greyDark.withOpacity(0.2)
                                         : AppColors.greyLight.withOpacity(0.2),

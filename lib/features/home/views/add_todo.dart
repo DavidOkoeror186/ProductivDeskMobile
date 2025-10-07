@@ -1,14 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:productiv_mobile/features/home/views/add_task.dart';
+import 'package:productiv_mobile/model/task_model.dart';
+import 'package:productiv_mobile/provider/todo_notifier.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
+import 'package:uuid/uuid.dart';
 
-class AddTodo extends StatelessWidget {
+class AddTodo extends ConsumerStatefulWidget {
   const AddTodo({super.key});
+
+  @override
+  ConsumerState<AddTodo> createState() => _AddTodoState();
+}
+
+class _AddTodoState extends ConsumerState<AddTodo> {
+    final uuid = const Uuid();
+    final todoNameController = TextEditingController();
+
+    @override
+    void dispose(){
+      todoNameController.dispose();
+      super.dispose();
+    }
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +71,7 @@ class AddTodo extends StatelessWidget {
                               children: [
                                 SizedBox(height: 20.h),
                                 CustomTextField(
+                                  controller: todoNameController,
                                     hint: 'Enter Todo...',
                                     borderColor: dark
                                         ? AppColors.primaryDark
@@ -61,12 +80,26 @@ class AddTodo extends StatelessWidget {
                                 ActionButton(
                                   title: 'Add Todo',
                                   onTap: () {
-                                    Get.back();
+                                    try{
+                                      if(todoNameController.text.isEmpty){
+                                        AppSnackbar.show(context, "Please add a title");
+                                        return;
+                                      }
+                                      ref.read(todoNotifierProvider.notifier).addTodo(
+                                        TodoModel(id: uuid.v7(), todoName: todoNameController.text.trim())
+                                      );
+                                      Get.back();
+                                    } catch (e){
+                                        AppSnackbar.show(context, "Error adding todo : $e");
+                                    }
+                                    
                                   },
                                 ),
                                 SizedBox(height: 20.h),
                                 ActionButton(
-                                  color: dark ? AppColors.greyDark.withOpacity(0.4): AppColors.greyLight.withOpacity(0.4),
+                                    color: dark
+                                        ? AppColors.greyDark.withOpacity(0.4)
+                                        : AppColors.greyLight.withOpacity(0.4),
                                     title: 'Cancel',
                                     onTap: () {
                                       Get.back();

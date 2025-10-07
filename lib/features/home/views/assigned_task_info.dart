@@ -48,21 +48,12 @@ class AssignedTaskInfo extends StatelessWidget {
                             Get.back();
                         
                           },
-                          child: Container(
-                            width: 40.w,
-                            height: 40.h,
-                            decoration: BoxDecoration(
-                                color: dark
-                                    ? AppColors.primaryDark
-                                    : AppColors.primary,
-                                borderRadius: BorderRadius.circular(15.r)),
-                            child: Icon(
+                          child: Icon(
                               Icons.keyboard_arrow_down,
                               color: dark
-                                  ? AppColors.backgroundDark
-                                  : AppColors.backgroundLight,
+                                  ? AppColors.backgroundLight
+                                  : AppColors.backgroundDark,
                             ),
-                          ),
                         )
                       ],
                     ),
@@ -188,7 +179,7 @@ class AssignedTaskInfo extends StatelessWidget {
                             ),
                           ),
                           Positioned(
-                            top: 5.h,
+                            top: 0.h,
                               right: 160.w,
                               child: Text('80%',
                                   style: Theme.of(context)

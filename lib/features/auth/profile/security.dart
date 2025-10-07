@@ -23,7 +23,7 @@ class _SecurityPageState extends State<SecurityPage> {
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return Scaffold(
-      backgroundColor: dark ? AppColors.primaryDark : AppColors.primary,
+      backgroundColor: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
       body: SafeArea(
         child: Column(
           children: [
@@ -37,17 +37,10 @@ class _SecurityPageState extends State<SecurityPage> {
                     onTap: () {
                       Get.back();
                     },
-                    child: Container(
-                        width: 40.w,
-                        height: 40.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.backgroundLight,
-                          borderRadius: BorderRadius.circular(15.r),
-                        ),
-                        child: Icon(CupertinoIcons.arrow_left,
+                    child: Icon(CupertinoIcons.arrow_left,
                             color: dark
                                 ? AppColors.primaryDark
-                                : AppColors.primary)),
+                                : AppColors.primary)
                   ),
                   Text(
                     'Security',
@@ -56,8 +49,8 @@ class _SecurityPageState extends State<SecurityPage> {
                         .titleLarge
                         ?.copyWith(
                             color: dark
-                                ? AppColors.backgroundDark
-                                : AppColors.backgroundLight),
+                                ? AppColors.primaryDark
+                                : AppColors.primary),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(
@@ -68,18 +61,7 @@ class _SecurityPageState extends State<SecurityPage> {
             ),
             SizedBox(height: 40.h),
             Expanded(
-              child: Container(
-                width: MediaQuery.of(context).size.width,
-                height: double.infinity,
-                decoration: BoxDecoration(
-                  color: dark
-                      ? AppColors.backgroundDark
-                      : AppColors.backgroundLight,
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(50.r),
-                      topRight: Radius.circular(50.r)),
-                ),
-                child: Padding(
+              child: Padding(
                   padding: EdgeInsets.only(
                       bottom: 30.h, left: 30.w, right: 30.w, top: 100.h),
                   child: Column(
@@ -128,7 +110,7 @@ class _SecurityPageState extends State<SecurityPage> {
                     ],
                   ),
                 ),
-              ),
+              
             )
           ],
         ),

@@ -17,6 +17,7 @@ class _TodoTileState extends State<TodoTile> {
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return InkWell(
+      radius: 60.r,
       onTap: (){
         setState(() {
           isSelected = !isSelected;
@@ -24,10 +25,10 @@ class _TodoTileState extends State<TodoTile> {
       },
 child: Container(
         width: double.infinity,
-        height: 50.h,
+        height: 70.h,
         decoration: BoxDecoration(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(10.r),
+          borderRadius: BorderRadius.circular(30.r),
           border: Border.all(
             color: dark
                 ? AppColors.primaryDark.withOpacity(0.3)

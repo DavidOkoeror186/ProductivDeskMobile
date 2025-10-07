@@ -17,7 +17,7 @@ class SettingsPage extends StatelessWidget {
     final navController = Get.put(NavbarController());
     final dark = HelperFunctions.isDarkMode(context);
     return Scaffold(
-      backgroundColor: dark ? AppColors.primaryDark : AppColors.primary,
+      backgroundColor: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
       body: SafeArea(
         child: Column(
           children: [
@@ -29,20 +29,13 @@ class SettingsPage extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      navController.updateIndex(4);
+                      navController.updateIndex(3);
                       Get.back();
                     },
-                    child: Container(
-                        width: 40.w,
-                        height: 40.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.backgroundLight,
-                          borderRadius: BorderRadius.circular(15.r),
-                        ),
-                        child: Icon(CupertinoIcons.arrow_left,
+                    child: Icon(CupertinoIcons.arrow_left,
                             color: dark
-                                ? AppColors.primaryDark
-                                : AppColors.primary)),
+                                ? AppColors.backgroundLight
+                                : AppColors.backgroundDark)
                   ),
                   Text(
                     'Settings',
@@ -51,8 +44,8 @@ class SettingsPage extends StatelessWidget {
                         .titleLarge
                         ?.copyWith(
                             color: dark
-                                ? AppColors.backgroundDark
-                                : AppColors.backgroundLight),
+                                ? AppColors.backgroundLight
+                                : AppColors.backgroundDark),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(

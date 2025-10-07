@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:productiv_mobile/features/group/add_group.dart';
-import 'package:productiv_mobile/features/group/member.dart';
+import 'package:productiv_mobile/features/group/admin_page.dart';
+import 'package:productiv_mobile/features/group/member_space.dart';
+import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
-import 'package:productiv_mobile/widget/custom_button.dart';
 
 class GroupsPage extends StatefulWidget {
   const GroupsPage({super.key});
@@ -56,7 +56,9 @@ class _GroupsPageState extends State<GroupsPage> with TickerProviderStateMixin {
                               : AppColors.greyLight.withOpacity(0.5),
                           splashFactory: InkSparkle.splashFactory,
                           borderRadius: BorderRadius.circular(50.r),
-                          onTap: () {},
+                          onTap: () {
+                            Get.toNamed(AppRouter.addGroup);
+                          },
                           child: Center(
                             child: Icon(
                               Iconsax.add,
@@ -89,48 +91,11 @@ class _GroupsPageState extends State<GroupsPage> with TickerProviderStateMixin {
                   ],
                 ),
 
-                Expanded(
+                const Expanded(
                   child: TabBarView(
                     children: [
-                      const MemberPage(),
-                      Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              "Uhmm, looks like you've not created any group yet!",
-                              style: Theme.of(context)
-                                  .primaryTextTheme
-                                  .titleLarge
-                                  ?.copyWith(
-                                      color: dark
-                                          ? AppColors.backgroundLight
-                                              .withOpacity(0.3)
-                                          : AppColors.backgroundDark
-                                              .withOpacity(0.3)),
-                              textAlign: TextAlign.center,
-                            ),
-                            SizedBox(height: 20.h),
-                            Align(
-                              alignment: Alignment.center,
-                              child: CustomIconButton(
-                                icon: Icon(Iconsax.add,
-                                    color: dark
-                                        ? AppColors.backgroundDark
-                                        : AppColors.backgroundLight),
-                                width: 50.w,
-                                height: 50.h,
-                                onPressed: () {
-                                  Get.to(() => const AddGroupPage(),
-                                      transition: Transition.downToUp,
-                                      duration:
-                                          const Duration(milliseconds: 500));
-                                },
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
+                       MemberPage(),
+                       AdminPage(),
                     ],
                   ),
                 )

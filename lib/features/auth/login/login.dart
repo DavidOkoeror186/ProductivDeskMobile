@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:email_validator/email_validator.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -9,6 +8,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/home/views/navbar.dart';
+import 'package:productiv_mobile/model/user.dart';
+import 'package:productiv_mobile/router/get.router.dart';
+import 'package:productiv_mobile/services/auth_services.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
@@ -70,22 +72,22 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  Future<void> loginUserWithEmailAndPassword() async {
-    try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: _emailController.text.trim(),
-          password: _passwordController.text.trim());
-      if (!mounted) return;
-      AppSnackbar.show(context, 'Login Successful ✅');
-      Get.to(const Navbar(),
-          transition: Transition.fadeIn,
-          duration: const Duration(milliseconds: 2000));
+  // Future<void> loginUserWithEmailAndPassword() async {
+  //   try {
+  //     await FirebaseAuth.instance.signInWithEmailAndPassword(
+  //         email: _emailController.text.trim(),
+  //         password: _passwordController.text.trim());
+  //     if (!mounted) return;
+  //     AppSnackbar.show(context, 'Login Successful ✅');
+  //     Get.to(const Navbar(),
+  //         transition: Transition.fadeIn,
+  //         duration: const Duration(milliseconds: 2000));
 
-      // print(userCredential);
-    } on FirebaseAuthException catch (e) {
-      AppSnackbar.show(context, "$e");
-    }
-  }
+  //     // print(userCredential);
+  //   } on FirebaseAuthException catch (e) {
+  //     AppSnackbar.show(context, "$e");
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -192,8 +194,37 @@ class _LoginPageState extends State<LoginPage> {
                             //  isLodaing: isLoading,
                             title: 'Login',
                             onTap: () async {
-                              await loginUserWithEmailAndPassword();
-                            }),
+                             try {
+                                setState(() {
+                                  isLoading = true;
+                                });
+                                AuthServices authService = AuthServices();
+                                AuthUser? user =
+                                    await authService.signInWithEmailAndPassword(
+                                        _emailController.text.trim(),
+                                        _passwordController.text.trim());
+                                if (user != null) {
+                                  if (!mounted) return;
+                                  AppSnackbar.show(
+                                      context, 'Login Successful ✅');
+                                  Get.to(const Navbar(),
+                                      transition: Transition.fadeIn,
+                                      duration:
+                                          const Duration(milliseconds: 2000));
+                                } else {
+                                  if (!mounted) return;
+                                  AppSnackbar.show(
+                                      context, 'Login Failed ❌');
+                                }
+                              } on FirebaseAuthException catch (e) {
+                                AppSnackbar.show(context, "Error: $e");
+                              } finally {
+                                setState(() {
+                                  isLoading = false;
+                                });
+                              }
+                            },
+                        ),
                       ],
                     ),
                   ),
@@ -206,7 +237,8 @@ class _LoginPageState extends State<LoginPage> {
                     children: [
                       const ThirdPartyButton(asset: google, title: 'Google'),
                       SizedBox(height: 10.h),
-                      const ThirdPartyButton(asset: facebook, title: 'Facebook'),
+                      const ThirdPartyButton(
+                          asset: facebook, title: 'Facebook'),
                     ],
                   ),
                   SizedBox(height: 20.h),
@@ -220,7 +252,7 @@ class _LoginPageState extends State<LoginPage> {
                       AppTextButton(
                           title: 'Sign Up',
                           onPressed: () {
-                            //Get.toNamed(AppRouter.signup1);
+                            Get.toNamed(AppRouter.signup1);
                           }),
                     ],
                   )

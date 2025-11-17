@@ -1,17 +1,58 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
+import 'package:productiv_mobile/model/task_model.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/contributor_tile.dart';
 import 'package:productiv_mobile/widget/time_left_container.dart';
 import 'package:productiv_mobile/widget/todo_tile.dart';
 
-class AssignedTaskInfo extends StatelessWidget {
-  
-  const AssignedTaskInfo({super.key});
-  
+class AssignedTaskInfo extends StatefulWidget {
+  final String taskTitle;
+  final String taskDescription;
+  final DateTime? startDate;
+  final DateTime? endDate;
+  final List<TodoModel>? todoList;
+
+  const AssignedTaskInfo({
+    super.key,
+    required this.taskTitle,
+    required this.taskDescription,
+    required this.startDate,
+    required this.endDate,
+    required this.todoList,
+  });
+
+  @override
+  State<AssignedTaskInfo> createState() => _AssignedTaskInfoState();
+}
+
+class _AssignedTaskInfoState extends State<AssignedTaskInfo> {
+  String _formatDate(DateTime date) {
+    const months = [
+      "",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "June",
+      "July",
+      "Aug",
+      "Sept",
+      "Oct",
+      "Nov",
+      "Dec"
+    ];
+    return "${date.day} ${months[date.month]} ${date.year}";
+  }
+
+  // int getMonthDayHourDifference(DateTime start, DateTime end){
+  //   final totalDays = end.difference(start).inDays;qz
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -30,37 +71,37 @@ class AssignedTaskInfo extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          'Edit Worksheet',
-                          style: Theme.of(context)
-                              .primaryTextTheme
-                              .headlineLarge
-                              ?.copyWith(
-                                  color: dark
-                                      ? AppColors.primaryDark
-                                      : AppColors.primary,
-                                  fontWeight: FontWeight.bold),
-                        ),
+                        AutoSizeText(
+                          minFontSize: 10,
+                          maxFontSize: 28,
+                            widget.taskTitle,
+                            style: Theme.of(context)
+                                .primaryTextTheme
+                                .headlineLarge
+                                ?.copyWith(
+                                    color: dark
+                                        ? AppColors.primaryDark
+                                        : AppColors.primary,
+                                    fontWeight: FontWeight.bold),
+                          ),
                         SizedBox(width: 30.w),
                         GestureDetector(
-                          onTap: (){
-                            navController.updateIndex(0);
+                          onTap: () {
                             Get.back();
-                        
                           },
                           child: Icon(
-                              Icons.keyboard_arrow_down,
-                              color: dark
-                                  ? AppColors.backgroundLight
-                                  : AppColors.backgroundDark,
-                            ),
+                            Icons.keyboard_arrow_down,
+                            color: dark
+                                ? AppColors.backgroundLight
+                                : AppColors.backgroundDark,
+                          ),
                         )
                       ],
                     ),
                   ])),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(left: 15.w, bottom: 15.h,right: 15.w),
+              padding: EdgeInsets.only(left: 15.w, bottom: 15.h, right: 15.w),
               child: ListView(
                 children: [
                   Row(
@@ -77,7 +118,7 @@ class AssignedTaskInfo extends StatelessWidget {
                                 ?.copyWith(fontSize: 20.sp),
                           ),
                           // SizedBox(height: 5.h),
-                          Text('20 Feb 2025',
+                          Text(_formatDate(widget.startDate!),
                               style: Theme.of(context)
                                   .primaryTextTheme
                                   .titleMedium
@@ -95,7 +136,7 @@ class AssignedTaskInfo extends StatelessWidget {
                                 ?.copyWith(fontSize: 20.sp),
                           ),
                           // SizedBox(height: 5.h),
-                          Text('20 Mar 2025',
+                          Text(_formatDate(widget.endDate!),
                               style: Theme.of(context)
                                   .primaryTextTheme
                                   .titleMedium
@@ -107,7 +148,9 @@ class AssignedTaskInfo extends StatelessWidget {
                   SizedBox(height: 20.h),
                   Row(
                     children: [
-                      const TimeLeftContainer(period: 'month', value: 0),
+                     const TimeLeftContainer(
+                          period: 'month',
+                          value: 8),
                       Container(
                         width: 10.w,
                         height: 3.h,
@@ -136,12 +179,15 @@ class AssignedTaskInfo extends StatelessWidget {
                           ?.copyWith(
                             fontSize: 20.sp,
                           )),
-                  Text(
-                      'User Experience (UX) is the essence of digital interaction, covering everything from screens and touchpoints to sounds and lights. Its evolution, from graphical interfaces to a multidisciplinary field, shapes modern best practices and defines a dedicated profession.',
-                      style: Theme.of(context)
-                          .primaryTextTheme
-                          .titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w400)),
+                  Expanded(
+                    child: AutoSizeText(
+                        textAlign: TextAlign.start,
+                        widget.taskDescription,
+                        style: Theme.of(context)
+                            .primaryTextTheme
+                            .titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w400)),
+                  ),
                   SizedBox(
                     height: 20.h,
                   ),
@@ -179,7 +225,7 @@ class AssignedTaskInfo extends StatelessWidget {
                             ),
                           ),
                           Positioned(
-                            top: 0.h,
+                              top: 0.h,
                               right: 160.w,
                               child: Text('80%',
                                   style: Theme.of(context)
@@ -192,32 +238,27 @@ class AssignedTaskInfo extends StatelessWidget {
                         ],
                       ),
                       SizedBox(height: 20.h),
-                      Text('To do List', style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
-                        fontSize: 20.sp)
-                      ),
+                      Text('To do List',
+                          style: Theme.of(context)
+                              .primaryTextTheme
+                              .titleMedium
+                              ?.copyWith(fontSize: 20.sp)),
                       SizedBox(height: 10.h),
-                      const TodoTile(todoTitle: 'Design the UI'),
-                      SizedBox(height: 10.h),
-                      const TodoTile(todoTitle: 'Develop the Backend'),
-                      SizedBox(height: 10.h),
-                      const TodoTile(todoTitle: 'Design the UI'),
-                      SizedBox(height: 10.h),
-                      const TodoTile(todoTitle: 'Develop the Backend'),
-                      SizedBox(height: 10.h),
-                      const TodoTile(todoTitle: 'Design the UI'),
-                      SizedBox(height: 10.h),
-                      const TodoTile(todoTitle: 'Develop the Backend'),
-                      SizedBox(height: 10.h),
-                      const TodoTile(todoTitle: 'Design the UI'),
-                      SizedBox(height: 10.h),
-                      const TodoTile(todoTitle: 'Develop the Backend'),
-                      SizedBox(height: 20.h),
-                      Text('Contributors', style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
-                        fontSize: 20.sp)
-                      ),
+                      ...widget.todoList!.map((todo) {
+                        return Column(
+                          children: [
+                            TodoTile(todoTitle: todo.todoName!, todoId: todo.id!,),
+                            SizedBox(height: 20.h)
+                          ],
+                        );
+                      }),
+                      Text('Contributors',
+                          style: Theme.of(context)
+                              .primaryTextTheme
+                              .titleMedium
+                              ?.copyWith(fontSize: 20.sp)),
                       SizedBox(height: 10.h),
                       const ContributorTile(),
-
                     ],
                   )
                 ],

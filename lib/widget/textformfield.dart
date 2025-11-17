@@ -15,6 +15,7 @@ class Textformfield extends StatelessWidget {
   final bool obscureText;
   final bool? validate;
   final Icon? sIcon;
+  final bool sIconPresent;
   final VoidCallback? onIconPressed;
   final String? Function(String? value)? validator;
   const Textformfield(
@@ -25,6 +26,7 @@ class Textformfield extends StatelessWidget {
       this.sIcon,
       this.icon,
       this.hint,
+      this.sIconPresent = false,
       required this.controller,
       this.keyboardType,
       this.validate,
@@ -51,8 +53,9 @@ class Textformfield extends StatelessWidget {
             border: Border.all(
                 color: dark ? AppColors.primaryDark : AppColors.primary,
                 width: 2),
-            borderRadius:  BorderRadius.only(
-                topLeft: Radius.circular(20.r), bottomLeft: Radius.circular(20.r)),
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20.r),
+                bottomLeft: Radius.circular(20.r)),
           ),
           child: Center(child: icon),
         ),
@@ -72,7 +75,7 @@ class Textformfield extends StatelessWidget {
                           color:
                               dark ? AppColors.greyDark : AppColors.greyLight),
                     ),
-                    borderRadius:  BorderRadius.only(
+                    borderRadius: BorderRadius.only(
                         topRight: Radius.circular(20.r),
                         bottomRight: Radius.circular(20.r))),
                 child: TextFormField(
@@ -81,24 +84,29 @@ class Textformfield extends StatelessWidget {
                   controller: controller,
                   textAlignVertical: TextAlignVertical.center,
                   decoration: InputDecoration(
-                    suffixIcon: Material(
-                      color: dark
-                          ? AppColors.backgroundDark
-                          : AppColors.backgroundLight,
-                      borderRadius: BorderRadius.circular(20.r),
-                      child: Ink(
-                        width: 10.w,
-                        height: 20.h,
-                        child: InkWell(
-                            onTap: onIconPressed,
+                    suffixIcon: sIconPresent
+                        ? Material(
+                            color: dark
+                                ? AppColors.checkboxGreen
+                                : AppColors.backgroundLight,
                             borderRadius: BorderRadius.circular(20.r),
-                            splashColor: dark
-                                ? AppColors.greyDark.withOpacity(0.5)
-                                : AppColors.greyLight.withOpacity(0.5),
-                            splashFactory: InkRipple.splashFactory,
-                            child: sIcon),
-                      ),
-                    ),
+                            child: Ink(
+                              width: 10.w,
+                              height: 20.h,
+                              child: InkWell(
+                                  onTap: onIconPressed,
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  splashColor: dark
+                                      ? AppColors.greyDark.withOpacity(0.5)
+                                      : AppColors.greyLight.withOpacity(0.5),
+                                  splashFactory: InkRipple.splashFactory,
+                                  child: sIcon),
+                            ),
+                          )
+                        : SizedBox(
+                          width: 1.w,
+                           
+                        ),
                     contentPadding:
                         EdgeInsets.only(left: 10.w, top: 0, bottom: 0),
                     hintText: hint,
@@ -142,7 +150,9 @@ class CustomTextField extends StatelessWidget {
       this.keyboardType,
       this.width,
       this.borderRadius,
-      this.prefixIcon,  this.iconPresent = false, this.color});
+      this.prefixIcon,
+      this.iconPresent = false,
+      this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -162,37 +172,42 @@ class CustomTextField extends StatelessWidget {
           keyboardType: TextInputType.text,
           textAlignVertical: TextAlignVertical.center,
           decoration: InputDecoration(
-              contentPadding:  EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-              prefixIcon: iconPresent ? Material(
-                borderRadius: BorderRadius.circular(50.r),
-                color: Colors.transparent,
-                child: Ink(
-                  width: 30.w,
-                  height: 30.h,
-                  decoration: BoxDecoration(
-                    borderRadius: borderRadius ?? BorderRadius.circular(50.r),
-                    color: Colors.transparent,
-                  ),
-                  child: InkWell(
-                    radius: 20.r,
-                    onTap: () {},
-                    splashColor: dark
-                        ? AppColors.greyDark.withOpacity(0.5)
-                        : AppColors.greyLight.withOpacity(0.5),
-                    splashFactory: InkRipple.splashFactory,
-                    child: prefixIcon,
-                  ),
-                ),
-              ) : Container(
-                width: 1.w,
-              ),
+              contentPadding:
+                  EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+              prefixIcon: iconPresent
+                  ? Material(
+                      borderRadius: BorderRadius.circular(50.r),
+                      color: Colors.transparent,
+                      child: Ink(
+                        width: 30.w,
+                        height: 30.h,
+                        decoration: BoxDecoration(
+                          borderRadius:
+                              borderRadius ?? BorderRadius.circular(50.r),
+                          color: Colors.transparent,
+                        ),
+                        child: InkWell(
+                          radius: 20.r,
+                          onTap: () {},
+                          splashColor: dark
+                              ? AppColors.greyDark.withOpacity(0.5)
+                              : AppColors.greyLight.withOpacity(0.5),
+                          splashFactory: InkRipple.splashFactory,
+                          child: prefixIcon,
+                        ),
+                      ),
+                    )
+                  : Container(
+                      width: 1.w,
+                    ),
               hintText: hint,
               hintStyle: Theme.of(context)
                   .primaryTextTheme
                   .titleMedium
-                  ?.copyWith(color: dark
-                  ? AppColors.backgroundLight.withOpacity(0.5)
-                  : AppColors.backgroundDark.withOpacity(0.5)),
+                  ?.copyWith(
+                      color: dark
+                          ? AppColors.backgroundLight.withOpacity(0.5)
+                          : AppColors.backgroundDark.withOpacity(0.5)),
               border: InputBorder.none),
         ));
   }

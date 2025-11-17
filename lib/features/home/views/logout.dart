@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:productiv_mobile/router/get.router.dart';
+import 'package:productiv_mobile/services/auth_services.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
@@ -160,7 +161,8 @@ class _LogoutState extends State<Logout> {
                                                 ActionButton(
                                                   title: 'Logout',
                                                   onTap: () async {
-                                                    await logoutUserWithEmailAndPassword();
+                                                    await AuthServices()
+                                                        .signOut();
                                                   },
                                                 ),
                                                 SizedBox(height: 10.h),

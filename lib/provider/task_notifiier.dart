@@ -1,3 +1,4 @@
+import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:productiv_mobile/model/task_model.dart';
@@ -14,18 +15,28 @@ class TaskNotifier extends Notifier<List<TaskModel>> {
     }
   }
 
-  void removeTask(TaskModel task){
+  void removeTask(TaskModel task) {
     state = [...state]..remove(task);
   }
 
-  void deleteAllTask(){
+  void deleteAllTask() {
+    state = [];
+  }
+
+  void updateAll(
+      String taskId,
+      String title,
+      String description,
+      Color color,
+      DateTime startDate,
+      DateTime endDate,
+      int todoCount,
+      List<TodoModel> todoList) {
     state = [];
   }
 }
 
-
-
-final taskNotifierProvider = NotifierProvider<TaskNotifier, List<TaskModel>>(() {
+final taskNotifierProvider =
+    NotifierProvider<TaskNotifier, List<TaskModel>>(() {
   return TaskNotifier();
 });
-

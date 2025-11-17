@@ -17,18 +17,12 @@ class _ContributorTileState extends State<ContributorTile> {
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
-    return InkWell(
-      onTap: (){
-        setState(() {
-          isSelected = !isSelected;
-        });
-      },
-child: Container(
+    return Container(
         width: double.infinity,
         height: 70.h,
         decoration: BoxDecoration(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(10.r),
+          borderRadius: BorderRadius.circular(30.r),
           border: Border.all(
             color: dark
                 ? AppColors.primaryDark.withOpacity(0.3)
@@ -44,14 +38,23 @@ child: Container(
                   foregroundImage: const AssetImage(noUser),
                   radius: 30.r,
                 ),
-                Icon(
-                 
-                 isSelected ? Icons.notifications_active : Icons.notifications,
-                  color: dark ? AppColors.primaryDark : AppColors.primary,
-                  size: 28.sp,
+                InkWell(
+                  borderRadius: BorderRadius.circular(30.r),
+                  splashFactory: InkRipple.splashFactory,
+                  radius: 60.r,
+                  onTap: (){
+                    setState((){
+                      isSelected = !isSelected;
+                    });
+                  },
+                  child: Icon(
+                   
+                   isSelected ? Icons.notifications_active : Icons.notifications,
+                    color: dark ? AppColors.primaryDark : AppColors.primary,
+                    size: 28.sp,
+                  ),
                 ),
               ],
-            )))
-    );
+            )));
   }
 }

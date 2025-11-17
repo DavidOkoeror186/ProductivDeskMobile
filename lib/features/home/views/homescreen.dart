@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -56,6 +57,8 @@ class _HomescreenState extends State<Homescreen> {
 
   @override
   Widget build(BuildContext context) {
+    User? user = FirebaseAuth.instance.currentUser;
+    String firstName = user?.displayName ?? "User";
     final dark = HelperFunctions.isDarkMode(context);
     final navController = Get.put(NavbarController());
     return Scaffold(
@@ -143,7 +146,7 @@ class _HomescreenState extends State<Homescreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Welcome, Zara',
+                'Welcome, $firstName',
                 style: Theme.of(context).primaryTextTheme.titleLarge?.copyWith(
                     color: dark
                         ? AppColors.backgroundLight.withOpacity(0.3)
@@ -179,10 +182,9 @@ class _HomescreenState extends State<Homescreen> {
           ),
         ),
         Container(
-          height: 30.h,
-          clipBehavior: Clip.none,
-          child: const DeadlineContainer()
-        ),
+            height: 30.h,
+            clipBehavior: Clip.none,
+            child: const DeadlineContainer()),
         Container(
           clipBehavior: Clip.none,
           height: 300.h,
@@ -290,10 +292,13 @@ class _HomescreenState extends State<Homescreen> {
                 alignment: Alignment.center,
                 child: Text(
                   "No completed task, yet!",
-                  style: Theme.of(context).primaryTextTheme.titleLarge?.copyWith(
-                      color: dark
-                          ? AppColors.backgroundLight.withOpacity(0.3)
-                          : AppColors.backgroundDark.withOpacity(0.3)),
+                  style: Theme.of(context)
+                      .primaryTextTheme
+                      .titleLarge
+                      ?.copyWith(
+                          color: dark
+                              ? AppColors.backgroundLight.withOpacity(0.3)
+                              : AppColors.backgroundDark.withOpacity(0.3)),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -306,7 +311,7 @@ class _HomescreenState extends State<Homescreen> {
                       color: dark
                           ? AppColors.backgroundDark
                           : AppColors.backgroundLight,
-                    ), 
+                    ),
                     width: 50.w,
                     height: 50.h,
                     onPressed: () {

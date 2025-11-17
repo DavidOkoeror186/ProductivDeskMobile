@@ -5,6 +5,7 @@ import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart'
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
+import 'package:productiv_mobile/model/task_model.dart';
 import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
@@ -12,8 +13,61 @@ import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/customdropdown.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 
-class EditTask extends StatelessWidget {
-  const EditTask({super.key});
+class EditTask extends StatefulWidget {
+  final String taskId;
+  final String tasktitle;
+  final String taskDescription;
+  final List<TodoModel> todoList;
+  final Color taskColor;
+  final DateTime? startDate;
+  final DateTime? endDate;
+  const EditTask(
+      {super.key,
+      required this.taskId,
+      required this.tasktitle,
+      required this.taskDescription,
+      required this.todoList,
+      required this.startDate,
+      required this.endDate,
+      required this.taskColor});
+
+  @override
+  State<EditTask> createState() => _EditTaskState();
+}
+
+class _EditTaskState extends State<EditTask> {
+  DateTime? startDate;
+  DateTime? endDate;
+  DateTime? selecedDate;
+  Color? selectedColor;
+  String _formatDate(DateTime date) {
+    var months = [
+      '',
+      'Jan',
+      'Feb',
+      'Mar',
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sept",
+      "Oct",
+      "Nov",
+      "Dec"
+    ];
+    return "${months[date.month]}-${date.day.toString().padLeft(2, "0")}-${date.year}";
+  }
+
+  void _selectStartDate() {
+    picker.DatePicker.showDatePicker(context,
+        currentTime: widget.startDate ?? DateTime.now(),
+        maxTime: DateTime.now().add(const Duration(days: (365))),
+        minTime: DateTime.now().subtract(const Duration(days: 365 * 2)),
+        onConfirm: (DateTime selectedDate){
+
+        });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +246,7 @@ class EditTask extends StatelessWidget {
                                           color: dark
                                               ? AppColors.primaryDark
                                               : AppColors.primary),
-                                      Text('May-01-2025',
+                                      Text(_formatDate(widget.startDate!),
                                           style: Theme.of(context)
                                               .primaryTextTheme
                                               .labelMedium)
@@ -282,7 +336,7 @@ class EditTask extends StatelessWidget {
                                           color: dark
                                               ? AppColors.primaryDark
                                               : AppColors.primary),
-                                      Text('May-01-2025',
+                                      Text(_formatDate(widget.endDate!),
                                           style: Theme.of(context)
                                               .primaryTextTheme
                                               .labelMedium)
@@ -450,7 +504,7 @@ class EditTask extends StatelessWidget {
                               height: 10.h,
                               decoration: BoxDecoration(
                                   color: color,
-                                  borderRadius: BorderRadius.circular(20.r)),
+                                  borderRadius: BorderRadius.circular(30.r)),
                             ),
                           );
                         }),

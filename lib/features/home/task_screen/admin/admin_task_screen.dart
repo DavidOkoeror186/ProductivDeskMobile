@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -15,7 +17,18 @@ import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/horizontal_date_picker.dart';
 
 class AdminTaskScreen extends StatefulWidget {
-  const AdminTaskScreen({super.key});
+  final String groupName;
+  final File? groupIcon;
+  final int members;
+  final Color?color;
+  
+  const AdminTaskScreen(
+      {super.key,
+      required this.groupName,
+      this.groupIcon,
+      required this.members,
+      required this.color
+      });
 
   @override
   State<AdminTaskScreen> createState() => _AdminTaskScreenState();
@@ -67,35 +80,35 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        InkWell(
-                          onTap: () {},
-                          child: SizedBox(
-                            width: 200.w,
-                            height: 60.h,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                CircleAvatar(
-                                  radius: 20.r,
-                                  backgroundImage: const AssetImage(noUser),
-                                ),
-                                SizedBox(width: 10.w),
-                                Text(
-                                  "Wiz STEAM",
-                                  style: Theme.of(context)
-                                      .primaryTextTheme
-                                      .headlineMedium
-                                      ?.copyWith(
-                                          color: dark
-                                              ? AppColors.primaryDark
-                                              : AppColors.primary),
-                                ),
-                              ],
-                            ),
-                          ),
+                        SizedBox(
+                          width: 200.w,
+                          child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  CircleAvatar(
+                                    radius: 20.r,
+                                    backgroundImage: widget.groupIcon != null
+                                        ? FileImage(widget.groupIcon!)
+                                        : const AssetImage(noUser)
+                                            as ImageProvider,
+                                  ),
+                                  SizedBox(width: 10.w),
+                                  Expanded( 
+                                    child: AutoSizeText(
+                                      maxLines: 1,
+                                      widget.groupName,
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .headlineMedium
+                                          ?.copyWith(
+                                              color: widget.color!),
+                                    ),
+                                  ),
+                                ],
+                              ),
                         ),
-                        PopupMenuButton<String>(
+                            PopupMenuButton<String>(
                           borderRadius: BorderRadius.circular(30.r),
                           color: dark
                               ? AppColors.backgroundDark
@@ -133,17 +146,15 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                                     children: [
                                       _getIconType(context, "Delete group"),
                                       SizedBox(width: 20.w),
-                                      Text(
-                                        'Delete group',
-                                        style: Theme.of(context)
-                                            .primaryTextTheme
-                                            .titleMedium
-                                            ?.copyWith(
-                                                color: dark
-                                                    ? AppColors.warmRed
-                                                    : AppColors.warmRed
-                                                        .withOpacity(0.8))),
-                                      
+                                      Text('Delete group',
+                                          style: Theme.of(context)
+                                              .primaryTextTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                  color: dark
+                                                      ? AppColors.warmRed
+                                                      : AppColors.warmRed
+                                                          .withOpacity(0.8))),
                                     ],
                                   )),
                             ];
@@ -151,9 +162,10 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                           onSelected: (value) {
                             switch (value) {
                               case "Group settings":
-                                Get.to(()=>const GroupSettingsPage(),
+                                Get.to(() => const GroupSettingsPage(),
                                     transition: Transition.downToUp,
-                                    duration: const Duration(milliseconds: 400));
+                                    duration:
+                                        const Duration(milliseconds: 400));
                               case "Delete group":
                             }
                           },
@@ -178,9 +190,10 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                                     borderRadius: BorderRadius.circular(20.r),
                                     onTap: () {
                                       Get.to(() => const ViewMembers(),
-                                          transition: Transition.rightToLeftWithFade,
-                                          duration:
-                                              const Duration(milliseconds: 1000));
+                                          transition:
+                                              Transition.rightToLeftWithFade,
+                                          duration: const Duration(
+                                              milliseconds: 1000));
                                     },
                                     splashColor: dark
                                         ? AppColors.greyDark.withOpacity(0.2)
@@ -193,7 +206,7 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                                           const Icon(Iconsax.people5),
                                           SizedBox(width: 20.w),
                                           Text(
-                                            '20',
+                                            widget.members.toString(),
                                             style: Theme.of(context)
                                                 .primaryTextTheme
                                                 .titleMedium,
@@ -211,7 +224,7 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                   ],
                 ),
               ),
-              HorizontalDatePicker(initialDate: DateTime.now()),
+              HorizontalDatePicker(initialDate: DateTime.now(), color: widget.color!,),
               Expanded(
                 child: Padding(
                   padding:
@@ -225,17 +238,13 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                             children: [
                               TabBar(
                                 dividerColor: Colors.transparent,
-                                labelColor: dark
-                                    ? AppColors.primaryDark
-                                    : AppColors.primary,
+                                labelColor: widget.color,
                                 unselectedLabelColor: dark
                                     ? AppColors.greyDark
                                     : AppColors.greyLight,
                                 indicatorPadding:
                                     EdgeInsets.only(left: 20.w, right: 20.w),
-                                indicatorColor: dark
-                                    ? AppColors.primaryDark
-                                    : AppColors.primary,
+                                indicatorColor: widget.color,
                                 tabs: [
                                   Tab(
                                     child: FittedBox(

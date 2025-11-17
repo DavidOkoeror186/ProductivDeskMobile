@@ -8,7 +8,7 @@ class CustomDropdown extends StatefulWidget {
   final List<String> items;
   final String? title;
   final double? width;
-
+  final Function(String)? onChanged;
   final bool topTitle;
 
   const CustomDropdown({
@@ -16,6 +16,7 @@ class CustomDropdown extends StatefulWidget {
     required this.items,
     this.title,
     this.width,
+    this.onChanged,
     this.topTitle = false,
   });
 
@@ -76,12 +77,12 @@ class _CustomDropdownState extends State<CustomDropdown> {
         children: [
           widget.topTitle
               ? Padding(
-                  padding: EdgeInsets.only(left: 10.w, top: 8.h),
+                  padding: EdgeInsets.only(left: 10.w, top: 3.h, bottom: 5.h),
                   child: Text(
                     widget.title ?? '',
                     style: Theme.of(context)
                         .primaryTextTheme
-                        .labelMedium
+                        .labelSmall
                         ?.copyWith(
                           color:
                               dark ? AppColors.greyLight : AppColors.greyDark,
@@ -119,7 +120,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
                     value: value,
                     child: Text(
                       value,
-                      style: Theme.of(context).primaryTextTheme.titleMedium,
+                      style: Theme.of(context).primaryTextTheme.labelMedium,
                     ),
                   );
                 }).toList(),
@@ -129,10 +130,14 @@ class _CustomDropdownState extends State<CustomDropdown> {
                       selectedValue = newValue;
                     });
                   }
+                  if (widget.onChanged != null) {
+                    widget.onChanged!(newValue!);
+                  }
                 },
               ),
             ),
           ),
+          SizedBox(height: 8.h),
         ],
       ),
     );

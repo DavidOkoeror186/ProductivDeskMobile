@@ -1,17 +1,109 @@
+import 'dart:io';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:productiv_mobile/model/profile_model.dart';
+import 'package:productiv_mobile/provider/profile_notifier.dart';
 import 'package:productiv_mobile/router/get.router.dart';
+import 'package:productiv_mobile/services/auth_services.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/textbutton.dart';
+import 'package:uuid/uuid.dart';
 
-class ProfilePicUploadPage extends StatelessWidget {
-  const ProfilePicUploadPage({super.key});
+class ProfilePicUploadPage extends ConsumerStatefulWidget {
+  final String firstName;
+  final String lastName;
+  final DateTime doB;
+  final String gender;
+  final String emailAddress;
+  final String password;
+  final String confirmPassword;
+  final File? profilePhoto;
+
+  const ProfilePicUploadPage({
+    super.key,
+    required this.firstName,
+    required this.lastName,
+    required this.doB,
+    required this.gender,
+    required this.emailAddress,
+    required this.password,
+    required this.confirmPassword,
+    this.profilePhoto,
+    required String id,
+  });
+
+  @override
+  ConsumerState<ProfilePicUploadPage> createState() =>
+      _ProfilePicUploadPageState();
+}
+
+class _ProfilePicUploadPageState extends ConsumerState<ProfilePicUploadPage> {
+  File? selectedImage;
+  final ImagePicker _picker = ImagePicker();
+  final uuid = const Uuid();
+  final _auth = AuthServices();
+
+  Future<void> _selectProfilePictureFromCamera() async {
+    final XFile? image = await _picker.pickImage(
+        source: ImageSource.camera,
+        maxWidth: 1800,
+        maxHeight: 1800,
+        imageQuality: 85);
+
+    try {
+      if (image != null) {
+        final File file = File(image.path);
+        if (await file.exists()) {
+          selectedImage = file;
+        } else {
+          if (mounted) {
+            AppSnackbar.show(context, "File does not exist!");
+          }
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        AppSnackbar.show(context, "Error fetching image: $e");
+      }
+    }
+  }
+
+  Future<void> _selectProfilePictureFromGallery() async {
+    final XFile? image = await _picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1800,
+        maxHeight: 1800,
+        imageQuality: 85);
+
+    try {
+      if (image != null) {
+        final File file = File(image.path);
+        if (await file.exists()) {
+          selectedImage = file;
+        } else {
+          if (mounted) {
+            AppSnackbar.show(context, "File does not exist!");
+          }
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        AppSnackbar.show(context, "Error fetching image: $e");
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
@@ -31,7 +123,6 @@ class ProfilePicUploadPage extends StatelessWidget {
           actions: [
             AppTextButton(
                 title: 'Skip',
-                
                 onPressed: () {
                   Get.toNamed(AppRouter.navbar);
                 })
@@ -73,45 +164,238 @@ class ProfilePicUploadPage extends StatelessWidget {
                                           : AppColors.primary,
                                       width: 3),
                                 ),
-                                child: const CircleAvatar(
-                                    backgroundImage: AssetImage(noUser))),
+                                child: CircleAvatar(
+                                    backgroundImage: selectedImage != null
+                                        ? FileImage(selectedImage!)
+                                        : const AssetImage(noUser)
+                                            as ImageProvider)),
                             Positioned(
-                                top: 110.h,
+                                top: 100.h,
                                 right: 10.w,
                                 child: Material(
-                                  borderRadius: BorderRadius.circular(50.r),
-                                  
+                                  borderRadius: BorderRadius.circular(100.r),
+                                  color: Colors.transparent,
                                   child: Ink(
-                                    width: 60.h,
-                                    height: 60.w,
-                                    decoration: BoxDecoration(
-                                      
-                                        shape: BoxShape.circle,
-                                        color: dark
-                                            ? AppColors.primaryDark
-                                            : AppColors.primary),
-                                    child: InkWell(
-                                      radius: 25.r,
-                                      splashColor : dark ? AppColors.greyDark.withOpacity(0.3) : AppColors.greyLight.withOpacity(0.3),
-                                      splashFactory: InkRipple.splashFactory,
-                                      onTap: (){},
-                                      child: Icon(
-                                      CupertinoIcons.camera,
-                                      size: 36,
-                                      color: dark
-                                          ? AppColors.backgroundDark
-                                          : AppColors.backgroundLight,
-                                    ),
-                                    )
-                                  ),
+                                      width: 60.h,
+                                      height: 60.w,
+                                      decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: dark
+                                              ? AppColors.primaryDark
+                                              : AppColors.primary),
+                                      child: InkWell(
+                                        radius: 25.r,
+                                        splashColor: dark
+                                            ? AppColors.greyDark
+                                                .withOpacity(0.3)
+                                            : AppColors.greyLight
+                                                .withOpacity(0.3),
+                                        splashFactory: InkRipple.splashFactory,
+                                        onTap: () {
+                                          showModalBottomSheet(
+                                              showDragHandle: true,
+                                              backgroundColor: dark
+                                                  ? AppColors.backgroundDark
+                                                  : AppColors.backgroundLight,
+                                              elevation: 6,
+                                              context: context,
+                                              builder: (BuildContext context) {
+                                                return SizedBox(
+                                                  height: 250.h,
+                                                  child: Padding(
+                                                    padding:
+                                                        EdgeInsets.symmetric(
+                                                            horizontal: 20.w,
+                                                            vertical: 8.h),
+                                                    child: Column(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      children: [
+                                                        // SizedBox(height: 5.h),
+                                                        Text(
+                                                            "Choose an image source",
+                                                            style: Theme.of(
+                                                                    context)
+                                                                .primaryTextTheme
+                                                                .titleLarge),
+                                                        SizedBox(height: 30.h),
+                                                        Row(
+                                                          mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .spaceEvenly,
+                                                          children: [
+                                                            Material(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          30.r),
+                                                              color: Colors
+                                                                  .transparent,
+                                                              child: Ink(
+                                                                width: 100.w,
+                                                                height: 100.w,
+                                                                decoration: BoxDecoration(
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(30
+                                                                            .r),
+                                                                    border: Border.all(
+                                                                        width: 0.5
+                                                                            .w,
+                                                                        color: dark
+                                                                            ? AppColors.backgroundLight.withOpacity(0.5)
+                                                                            : AppColors.backgroundDark.withOpacity(0.5))),
+                                                                child: InkWell(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              30.r),
+                                                                  splashFactory:
+                                                                      InkRipple
+                                                                          .splashFactory,
+                                                                  onTap: () =>
+                                                                      _selectProfilePictureFromCamera(),
+                                                                  child: Center(
+                                                                    child:
+                                                                        Padding(
+                                                                      padding: EdgeInsets.symmetric(
+                                                                          horizontal: 20
+                                                                              .w,
+                                                                          vertical:
+                                                                              12.h),
+                                                                      child:
+                                                                          Column(
+                                                                        children: [
+                                                                          Icon(
+                                                                            LucideIcons.camera,
+                                                                            color: dark
+                                                                                ? AppColors.backgroundLight
+                                                                                : AppColors.backgroundDark,
+                                                                          ),
+                                                                          SizedBox(
+                                                                            height:
+                                                                                20.h,
+                                                                          ),
+                                                                          Text(
+                                                                            "Camera",
+                                                                            style:
+                                                                                Theme.of(context).primaryTextTheme.titleMedium,
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            SizedBox(
+                                                                height: 20.h),
+                                                            Material(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          30.r),
+                                                              color: Colors
+                                                                  .transparent,
+                                                              child: Ink(
+                                                                width: 100.w,
+                                                                height: 100.w,
+                                                                decoration: BoxDecoration(
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(30
+                                                                            .r),
+                                                                    border: Border.all(
+                                                                        width: 0.5
+                                                                            .w,
+                                                                        color: dark
+                                                                            ? AppColors.backgroundLight.withOpacity(0.5)
+                                                                            : AppColors.backgroundDark.withOpacity(0.5))),
+                                                                child: InkWell(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              30.r),
+                                                                  splashFactory:
+                                                                      InkRipple
+                                                                          .splashFactory,
+                                                                  onTap: () =>
+                                                                      _selectProfilePictureFromGallery(),
+                                                                  child: Center(
+                                                                    child:
+                                                                        Padding(
+                                                                      padding: EdgeInsets.symmetric(
+                                                                          horizontal: 20
+                                                                              .w,
+                                                                          vertical:
+                                                                              12.h),
+                                                                      child:
+                                                                          Column(
+                                                                        children: [
+                                                                          Icon(
+                                                                            LucideIcons.image,
+                                                                            color: dark
+                                                                                ? AppColors.backgroundLight
+                                                                                : AppColors.backgroundDark,
+                                                                          ),
+                                                                          SizedBox(
+                                                                            height:
+                                                                                20.h,
+                                                                          ),
+                                                                          Text(
+                                                                            "Gallery",
+                                                                            style:
+                                                                                Theme.of(context).primaryTextTheme.titleMedium,
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        )
+                                                      ],
+                                                    ),
+                                                  ),
+                                                );
+                                              });
+                                        },
+                                        child: Icon(
+                                          CupertinoIcons.camera,
+                                          size: 36,
+                                          color: dark
+                                              ? AppColors.backgroundDark
+                                              : AppColors.backgroundLight,
+                                        ),
+                                      )),
                                 ))
                           ],
                         ),
                         SizedBox(height: 300.h),
                         ActionButton(
                           title: 'Register',
-                          onTap: () {
-                            Get.toNamed(AppRouter.login);
+                          onTap: ()  {
+                            try {
+                              ref
+                                  .read(profileNotifierProvider.notifier)
+                                  .addProfile(ProfileModel(
+                                      id: uuid.v7(),
+                                      firstName: widget.firstName,
+                                      lastName: widget.lastName,
+                                      emailAddress: widget.emailAddress,
+                                      profilePhoto: widget.profilePhoto,
+                                      doB: widget.doB,
+                                      gender: widget.gender));
+                               _auth.registerWithEmailAndPassword(
+                                  widget.emailAddress, widget.password, widget.firstName);
+                            } on FirebaseAuthException catch (e) {
+                              if (mounted) {
+                                AppSnackbar.show(
+                                    context, "Error registering: $e");
+                              }
+                            }
+                             Get.toNamed(AppRouter.login);
                           },
                         )
                       ],

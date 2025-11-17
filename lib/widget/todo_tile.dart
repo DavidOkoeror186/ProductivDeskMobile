@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
@@ -5,7 +6,8 @@ import 'package:productiv_mobile/utils/helpers.dart';
 
 class TodoTile extends StatefulWidget {
   final String todoTitle;
-  const TodoTile({super.key, required this.todoTitle});
+  final String todoId;
+  const TodoTile({super.key, required this.todoTitle, required this.todoId});
 
   @override
   State<TodoTile> createState() => _TodoTileState();
@@ -40,8 +42,9 @@ child: Container(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                AutoSizeText(
                   widget.todoTitle,
+                  maxLines: 1,
                   style: Theme.of(context).primaryTextTheme.titleMedium,
                 ),
                 Icon(

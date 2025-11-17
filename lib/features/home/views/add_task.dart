@@ -404,7 +404,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                       children: todoNotifier.map((todo) {
                       return Column(
                         children: [
-                          TodoTile(todoTitle: todo.todoName!),
+                          TodoTile(todoTitle: todo.todoName!, todoId: todo.id!,),
                           SizedBox(height: 10.h)
                         ],
                       );
@@ -510,7 +510,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                               : AppColors.primary,
                                           width: 3.w)
                                       : null,
-                                  borderRadius: BorderRadius.circular(20.r)),
+                                  borderRadius: BorderRadius.circular(30.r)),
                             ),
                           );
                         }),
@@ -540,7 +540,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                         : AppColors.backgroundDark),
                                 startDate: startDate!,
                                 endDate: endDate!,
-                                todoCount: todoNotifier.length));
+                                todoCount: todoNotifier.length, todoList: todoNotifier.toList()));
                         AppSnackbar.show(context, "Task created successfully");
                         Get.back();
                       },

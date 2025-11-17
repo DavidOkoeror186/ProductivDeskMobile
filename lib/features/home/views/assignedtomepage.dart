@@ -7,23 +7,52 @@ class AssignedToMePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  ListView(
-    children:  [
-      SizedBox(height: 20.h),
-     const AssignedByMeCard(taskTitle: 'Edit Worksheet',),
-      SizedBox(height: 20.h,),
-     const AssignedByMeCard(taskTitle: 'Deliver STEAM kit',),
-      SizedBox(height: 20.h,),
-     const AssignedByMeCard(taskTitle: 'Edit Worksheet',),
-      SizedBox(height: 20.h,),
-     const AssignedByMeCard(taskTitle: 'Edit Worksheet',),
-      SizedBox(height: 20.h,),
-     const AssignedByMeCard(taskTitle: 'Edit Worksheet',),
-      SizedBox(height: 20.h,),
-     const AssignedByMeCard(taskTitle: 'Edit Worksheet',),
-      SizedBox(height: 20.h,),
-    ],
-      
+    return ListView(
+      children: [
+        SizedBox(height: 20.h),
+        const AssignedByMeCard(
+          taskTitle: 'Edit Worksheet',
+          taskDateRange: "www",
+        ),
+        SizedBox(
+          height: 20.h,
+        ),
+        const AssignedByMeCard(
+          taskTitle: 'Deliver STEAM kit',
+          taskDateRange: "www",
+        ),
+        SizedBox(
+          height: 20.h,
+        ),
+        const AssignedByMeCard(
+          taskTitle: 'Edit Worksheet',
+          taskDateRange: "www",
+        ),
+        SizedBox(
+          height: 20.h,
+        ),
+        const AssignedByMeCard(
+          taskTitle: 'Edit Worksheet',
+          taskDateRange: "www",
+        ),
+        SizedBox(
+          height: 20.h,
+        ),
+        const AssignedByMeCard(
+          taskTitle: 'Edit Worksheet',
+          taskDateRange: "www",
+        ),
+        SizedBox(
+          height: 20.h,
+        ),
+        const AssignedByMeCard(
+          taskTitle: 'Edit Worksheet',
+          taskDateRange: "www",
+        ),
+        SizedBox(
+          height: 20.h,
+        ),
+      ],
     );
   }
 }

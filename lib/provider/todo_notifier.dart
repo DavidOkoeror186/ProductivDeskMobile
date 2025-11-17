@@ -23,7 +23,7 @@ class TodoNotifier extends Notifier<List<TodoModel>> {
     }
   }
 
-  void deleteAll(TodoModel todo){
+  void deleteAll(){
     state = [];
   }
 

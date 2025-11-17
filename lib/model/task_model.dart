@@ -8,8 +8,10 @@ class TaskModel {
   final DateTime startDate;
   final DateTime endDate;
   final int todoCount;
+  final List<TodoModel> todoList;
 
   const TaskModel({
+    required this.todoList,
     required this.id,
     required this.title,
     required this.description,
@@ -27,6 +29,7 @@ class TaskModel {
     DateTime? startDate,
     DateTime? endDate,
     int? todoCount,
+    List<TodoModel>? todoList,
   }) {
     return TaskModel(
         id: id ?? this.id,
@@ -35,7 +38,9 @@ class TaskModel {
         color: color ?? this.color,
         startDate: startDate ?? this.startDate,
         endDate: endDate ?? this.endDate,
-        todoCount: todoCount ?? this.todoCount);
+        todoCount: todoCount ?? this.todoCount,
+        todoList: todoList ?? this.todoList,
+        );
   }
 
   String getDateRangeString() {

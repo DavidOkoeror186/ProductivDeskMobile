@@ -1,25 +1,33 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
+import 'package:productiv_mobile/provider/profile_notifier.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
-import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/customdropdown.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 
-class ProfilePage extends StatefulWidget {
+class ProfilePage extends ConsumerStatefulWidget {
+  
   const ProfilePage({super.key});
 
   @override
-  State<ProfilePage> createState() => _ProfilePageState();
+  ConsumerState<ProfilePage> createState() => _ProfilePageState();
 }
 
-class _ProfilePageState extends State<ProfilePage> {
+class _ProfilePageState extends ConsumerState<ProfilePage> {
   final _formKey = GlobalKey<FormState>();
   final _phoneNumberController = TextEditingController();
+  final ImagePicker _picker = ImagePicker();
+  File? selectedImage;
 
   void updateProfile() {
     if (_formKey.currentState!.validate()) {
@@ -30,8 +38,179 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
+  Future<void> _pickImageFromGallery() async {
+    try {
+      final XFile? image = await _picker.pickImage(
+          source: ImageSource.gallery,
+          maxWidth: 1800,
+          maxHeight: 1800,
+          imageQuality: 85);
+      if (image != null) {
+        final file = File(image.path);
+
+        if (await file.exists()) {
+          setState(() {
+            selectedImage = file;
+          });
+          if (mounted) {
+            AppSnackbar.show(context, "Image selected");
+          }
+        } else {
+          if (mounted) {
+            AppSnackbar.show(context, "File does not exist!");
+          }
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        AppSnackbar.show(context, "$e");
+      }
+    }
+  }
+
+  Future<void> _pickImageFromCamera() async {
+    try {
+      final XFile? image = await _picker.pickImage(
+          source: ImageSource.camera,
+          maxWidth: 1800,
+          maxHeight: 1800,
+          imageQuality: 85);
+      if (image != null) {
+        final file = File(image.path);
+
+        if (await file.exists()) {
+          setState(() {
+            selectedImage = file;
+          });
+          if (mounted) {
+            AppSnackbar.show(context, "Image selected");
+          }
+        } else {
+          if (mounted) {
+            AppSnackbar.show(context, "File does not exist!");
+          }
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        AppSnackbar.show(context, "$e");
+      }
+    }
+  }
+
+  void _showBottomSheet() {
+    final dark = HelperFunctions.isDarkMode(context);
+    showModalBottomSheet(
+        showDragHandle: true,
+        backgroundColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+        context: context,
+        builder: (context) {
+          return SizedBox(
+            height: 250.h,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Choose image source',
+                    style: Theme.of(context).primaryTextTheme.titleLarge,
+                  ),
+                  SizedBox(height: 30.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Material(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(30.r),
+                        child: Ink(
+                          width: 100.w,
+                          height: 100.h,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(30.r),
+                              border: Border.all(
+                                  color: dark
+                                      ? AppColors.backgroundLight
+                                      : AppColors.backgroundDark,
+                                  width: 0.5.w)),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(30.r),
+                            splashFactory: InkRipple.splashFactory,
+                            onTap: () {
+                              _pickImageFromCamera();
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 20.w, vertical: 12.h),
+                              child: Column(
+                                children: [
+                                  Icon(LucideIcons.camera,
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                          : AppColors.backgroundDark),
+                                          SizedBox(height: 20.h),
+                                  Text('Camera',
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .titleMedium)
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Material(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(30.r),
+                        child: Ink(
+                          width: 100.w,
+                          height: 100.h,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(30.r),
+                              border: Border.all(
+                                  color: dark
+                                      ? AppColors.backgroundLight
+                                      : AppColors.backgroundDark,
+                                  width: 0.5.w)),
+                          child: InkWell(
+                            splashFactory: InkRipple.splashFactory,
+                            borderRadius: BorderRadius.circular(30.r),
+                            onTap: () {
+                              _pickImageFromGallery();
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 20.w, vertical: 12.h),
+                              child: Column(
+                                children: [
+                                  Icon(LucideIcons.image,
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                          : AppColors.backgroundDark),
+                                  SizedBox(height: 20.h),
+                                  Text('Photos',
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .titleMedium)
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  )
+                ],
+              ),
+            ),
+          );
+        });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final profileNotifier = ref.watch(profileNotifierProvider);
     final navController = Get.put(NavbarController());
     final dark = HelperFunctions.isDarkMode(context);
     List<String> countryItem = [
@@ -274,17 +453,23 @@ class _ProfilePageState extends State<ProfilePage> {
                 child: Form(
                     key: _formKey,
                     child: Padding(
-                      padding:  EdgeInsets.symmetric(horizontal: 20.w, vertical: 30.h),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 20.w, vertical: 30.h),
                       child: ListView(
                         children: [
                           Stack(
                             children: [
                               Padding(
                                 padding: EdgeInsets.symmetric(
-                                    horizontal: 100.w, ),
+                                  horizontal: 100.w,
+                                ),
                                 child: CircleAvatar(
                                   radius: 70.r,
-                                  backgroundImage: const AssetImage(noUser),
+                                  backgroundImage: selectedImage != null
+                                      ? FileImage(selectedImage!)
+                                      : (profileNotifier.isNotEmpty && profileNotifier.first.profilePhoto != null
+                                          ? FileImage(profileNotifier.first.profilePhoto!)
+                                          : null),
                                 ),
                               ),
                               Positioned(
@@ -304,12 +489,16 @@ class _ProfilePageState extends State<ProfilePage> {
                                       child: InkWell(
                                         radius: 40.r,
                                         splashColor: dark
-                                            ? AppColors.greyDark.withOpacity(0.5)
+                                            ? AppColors.greyDark
+                                                .withOpacity(0.5)
                                             : AppColors.greyLight
                                                 .withOpacity(0.5),
                                         splashFactory: InkSparkle.splashFactory,
-                                        borderRadius: BorderRadius.circular(50.r),
-                                        onTap: () {},
+                                        borderRadius:
+                                            BorderRadius.circular(50.r),
+                                        onTap: () {
+                                          _showBottomSheet();
+                                        },
                                         child: Center(
                                           child: Icon(
                                             CupertinoIcons.pen,

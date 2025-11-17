@@ -134,7 +134,7 @@ class _MemberTaskScreenState extends State<MemberTaskScreen> {
                   ],
                 ),
               ),
-              HorizontalDatePicker(initialDate: DateTime.now()),
+              HorizontalDatePicker(initialDate: DateTime.now(), color: Colors.pink,),
               Expanded(
                 child: Padding(
                   padding:

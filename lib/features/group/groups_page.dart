@@ -96,6 +96,7 @@ class _GroupsPageState extends State<GroupsPage> with TickerProviderStateMixin {
                     children: [
                        MemberPage(),
                        AdminPage(),
+                       
                     ],
                   ),
                 )

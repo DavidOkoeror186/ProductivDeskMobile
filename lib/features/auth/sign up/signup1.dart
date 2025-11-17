@@ -4,8 +4,8 @@ import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart'
     as picker;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:productiv_mobile/features/home/profile/profile_pic_upload.dart';
 import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
@@ -16,6 +16,7 @@ import 'package:productiv_mobile/widget/customdropdown.dart';
 import 'package:productiv_mobile/widget/textbutton.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 import 'package:productiv_mobile/widget/third_party_button.dart';
+import 'package:uuid/uuid.dart';
 
 class SignUpPage1 extends StatefulWidget {
   const SignUpPage1({super.key});
@@ -31,6 +32,57 @@ class _SignUpPage1State extends State<SignUpPage1> {
   final _firstNameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+  final uuid = const Uuid();
+  DateTime dateOfBirth = DateTime.now();
+  String? selectedGender;
+
+  void _selectDateOfBirth() {
+    picker.DatePicker.showDatePicker(context,
+        minTime: DateTime.now().subtract(const Duration(days: 365 * 50)),
+        maxTime: DateTime.now(),
+        currentTime: DateTime.now(),
+        onConfirm: (DateTime selectedDate) => setState(() {
+             selectedDate != null ? dateOfBirth = selectedDate : DateTime.now();
+            }),
+        theme: _getThemeForDatePicker());
+  }
+
+  picker.DatePickerTheme _getThemeForDatePicker() {
+    final dark = HelperFunctions.isDarkMode(context);
+    return picker.DatePickerTheme(
+        itemStyle: Theme.of(context)
+            .primaryTextTheme
+            .titleLarge!
+            .copyWith(color: dark ? AppColors.white : AppColors.black),
+        cancelStyle: Theme.of(context).primaryTextTheme.titleMedium!.copyWith(
+            color: dark ? AppColors.secondaryDark : AppColors.secondary),
+        doneStyle: Theme.of(context)
+            .primaryTextTheme
+            .titleMedium!
+            .copyWith(color: dark ? AppColors.primaryDark : AppColors.primary),
+        backgroundColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight);
+  }
+
+  String _formatDate(DateTime? date) {
+    if (date == null) return 'Select Date';
+    const months = [
+      '',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
+    return '${months[date.month]}-${date.day.toString().padLeft(2, '0')}-${date.year}';
+  }
 
   @override
   void dispose() {
@@ -129,13 +181,14 @@ class _SignUpPage1State extends State<SignUpPage1> {
                           width: 160.w,
                           height: 55.h,
                           child: Textformfield(
+                            validator: (val) =>
+                                val!.isEmpty ? 'Enter your first name' : null,
                             icon: Icon(
                               LucideIcons.idCard,
                               color: dark
                                   ? AppColors.backgroundDark
                                   : AppColors.backgroundLight,
                             ),
-                            sIcon: const Icon(Iconsax.add),
                             hint: 'First Name',
                             controller: _firstNameController,
                           )),
@@ -143,6 +196,8 @@ class _SignUpPage1State extends State<SignUpPage1> {
                           width: 180.w,
                           height: 55.h,
                           child: Textformfield(
+                            validator: (val) =>
+                                val!.isEmpty ? 'Enter your last name' : null,
                             icon: Icon(
                               LucideIcons.idCard,
                               color: dark
@@ -172,41 +227,10 @@ class _SignUpPage1State extends State<SignUpPage1> {
                                   color: dark
                                       ? AppColors.greyDark
                                       : AppColors.greyLight),
-                              borderRadius: BorderRadius.circular(10.r)),
+                              borderRadius: BorderRadius.circular(20.r)),
                           child: InkWell(
                             onTap: () {
-                              picker.DatePicker.showDatePicker(
-                                context,
-                                minTime: DateTime(1950, 01, 01),
-                                maxTime: DateTime(2030, 12, 31),
-                                currentTime: DateTime.now(),
-                                theme: picker.DatePickerTheme(
-                                  cancelStyle: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleMedium!
-                                      .copyWith(
-                                          color: dark
-                                              ? AppColors.secondaryDark
-                                              : AppColors.secondary),
-                                  doneStyle: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleMedium!
-                                      .copyWith(
-                                          color: dark
-                                              ? AppColors.primaryDark
-                                              : AppColors.primary),
-                                  backgroundColor: dark
-                                      ? AppColors.backgroundDark
-                                      : AppColors.backgroundLight,
-                                  itemStyle: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleLarge!
-                                      .copyWith(
-                                          color: dark
-                                              ? AppColors.backgroundLight
-                                              : AppColors.backgroundDark),
-                                ),
-                              );
+                              _selectDateOfBirth();
                             },
                             splashColor: dark
                                 ? AppColors.greyDark.withOpacity(0.5)
@@ -216,15 +240,15 @@ class _SignUpPage1State extends State<SignUpPage1> {
                               padding: EdgeInsets.only(
                                   left: 10.w,
                                   right: 40.w,
-                                  top: 8.h,
-                                  bottom: 5.h),
+                                  top: 3.h,
+                                  bottom: 3.h),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('Date of Birth',
                                       style: Theme.of(context)
                                           .primaryTextTheme
-                                          .labelMedium
+                                          .labelSmall
                                           ?.copyWith(
                                               color: dark
                                                   ? AppColors.greyDark
@@ -238,7 +262,7 @@ class _SignUpPage1State extends State<SignUpPage1> {
                                           color: dark
                                               ? AppColors.primaryDark
                                               : AppColors.primary),
-                                      Text('May-01-2025',
+                                      Text(_formatDate(dateOfBirth),
                                           style: Theme.of(context)
                                               .primaryTextTheme
                                               .labelMedium)
@@ -251,12 +275,20 @@ class _SignUpPage1State extends State<SignUpPage1> {
                         ),
                       ),
                       CustomDropdown(
+                        topTitle: true,
                         items: gender,
                         title: 'Gender',
+                        onChanged: (String? newValue) {
+                          if (newValue != null) {
+                            selectedGender = newValue;
+                          }
+                        },
                       )
                     ]),
                 SizedBox(height: 20.h),
                 Textformfield(
+                  validator: (val) =>
+                      val!.isEmpty ? 'Enter an email address' : null,
                   keyboardType: TextInputType.emailAddress,
                   icon: Icon(LucideIcons.mail,
                       color: dark ? AppColors.black : AppColors.white),
@@ -265,24 +297,45 @@ class _SignUpPage1State extends State<SignUpPage1> {
                 ),
                 SizedBox(height: 20.h),
                 Textformfield(
+                  validator: (val) =>
+                      val!.length < 6 ? 'Enter a password 6+ chars long' : null,
                   keyboardType: TextInputType.text,
-                  icon: Icon(LucideIcons.mail,
+                  icon: Icon(LucideIcons.lock,
                       color: dark ? AppColors.black : AppColors.white),
                   hint: 'Password',
                   controller: _passwordController,
                 ),
                 SizedBox(height: 20.h),
                 Textformfield(
+                  validator: (val) => val! != _passwordController.text.trim()
+                      ? "Password does not match"
+                      : null,
                   keyboardType: TextInputType.text,
-                  icon: Icon(LucideIcons.mail,
+                  icon: Icon(LucideIcons.lock,
                       color: dark ? AppColors.black : AppColors.white),
                   hint: 'Confirm Password',
-                  controller: _passwordController,
+                  controller: _confirmPasswordController,
                 ),
                 SizedBox(height: 20.h),
                 ActionButton(
                   title: 'Continue',
-                  onTap: () => Get.toNamed(AppRouter.profilePicUpload),
+                  onTap: () {
+                    if (_formKey.currentState!.validate()) {
+                      Get.to(() => ProfilePicUploadPage(
+                            id: uuid.v7(),
+                            firstName: _firstNameController.text.trim(),
+                            lastName: _lastNameController.text.trim(),
+                            doB: dateOfBirth,
+                            gender: selectedGender!,
+                            emailAddress: _emailController.text.trim(),
+                            password: _passwordController.text,
+                            confirmPassword: _confirmPasswordController.text,
+                          ));
+                    } else {
+                      AppSnackbar.show(
+                          context, 'Please fill all fields correctly');
+                    }
+                  },
                 ),
                 SizedBox(height: 20.h),
                 Text('- Or Register with -',

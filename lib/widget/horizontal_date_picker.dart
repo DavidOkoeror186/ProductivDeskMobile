@@ -7,11 +7,12 @@ class HorizontalDatePicker extends StatefulWidget {
   final DateTime initialDate;
   final Function(DateTime)? onDateSelected;
   final int daysToShow;
+  final Color? color;
   const HorizontalDatePicker(
       {super.key,
       required this.initialDate,
       this.onDateSelected,
-      this.daysToShow = 7});
+      this.daysToShow = 7, required this.color});
 
   @override
   State<HorizontalDatePicker> createState() => _HorizontalDatePickerState();
@@ -74,9 +75,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
                         decoration: BoxDecoration(
                           
                             borderRadius: BorderRadius.circular(20.r),
-                            color: dark
-                                ? AppColors.primaryDark
-                                : AppColors.primary),
+                            color: widget.color),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8.0, vertical: 8.0),
@@ -90,9 +89,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
                                       ?.copyWith(
                                         fontSize: 18.sp,
                                           fontWeight: FontWeight.bold,
-                                          color: dark
-                                              ? AppColors.backgroundDark
-                                              : AppColors.backgroundLight)),
+                                          color: widget.color)),
                               SizedBox(height: 4.h),
                               Text(
                                 date.day.toString(),
@@ -119,9 +116,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20.r),
                             color: isSelected
-                                ? dark
-                                    ? AppColors.primaryDark
-                                    : AppColors.primary
+                                ? widget.color
                                 : dark
                                     ? AppColors.backgroundDark
                                     : AppColors.backgroundLight),
@@ -141,9 +136,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
                                               ? dark
                                                   ? AppColors.backgroundDark
                                                   : AppColors.backgroundLight
-                                              : dark
-                                                  ? AppColors.primaryDark
-                                                  : AppColors.primary)),
+                                              : widget.color)),
                               SizedBox(height: 2.h),
                               Text(date.day.toString(),
                                   style: Theme.of(context)
@@ -155,9 +148,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
                                               ? dark
                                                   ? AppColors.backgroundDark
                                                   : AppColors.backgroundLight
-                                              : dark
-                                                  ? AppColors.primaryDark
-                                                  : AppColors.primary)),
+                                              : widget.color)),
                             ],
                           ),
                         ),

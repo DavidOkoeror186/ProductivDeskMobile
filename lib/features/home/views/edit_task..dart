@@ -1,11 +1,15 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart'
     as picker;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
-import 'package:productiv_mobile/model/task_model.dart';
+import 'package:productiv_mobile/features/tasks/data/models/task_model.dart';
+import 'package:productiv_mobile/features/tasks/providers/task_notifier.dart';
+import 'package:productiv_mobile/features/tasks/providers/todo_notifier.dart';
 import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
@@ -13,33 +17,114 @@ import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/customdropdown.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 
-class EditTask extends StatefulWidget {
-  final String taskId;
-  final String tasktitle;
-  final String taskDescription;
-  final List<TodoModel> todoList;
-  final Color taskColor;
-  final DateTime? startDate;
-  final DateTime? endDate;
-  const EditTask(
-      {super.key,
-      required this.taskId,
-      required this.tasktitle,
-      required this.taskDescription,
-      required this.todoList,
-      required this.startDate,
-      required this.endDate,
-      required this.taskColor});
+class EditTask extends ConsumerStatefulWidget {
+  final TaskModel task;
+  final String? groupId;
+  const EditTask({
+    super.key,
+    required this.task,
+    this.groupId,
+  });
 
   @override
-  State<EditTask> createState() => _EditTaskState();
+  ConsumerState<EditTask> createState() => _EditTaskState();
 }
 
-class _EditTaskState extends State<EditTask> {
+class _EditTaskState extends ConsumerState<EditTask> {
   DateTime? startDate;
   DateTime? endDate;
-  DateTime? selecedDate;
+  DateTime? selectedDate;
   Color? selectedColor;
+  String? selectedPriority;
+  late TaskModel originalTask;
+  late TaskModel editedTask;
+  late TextEditingController titleController;
+  late TextEditingController descriptionController;
+
+  @override
+  void initState() {
+    super.initState();
+    originalTask = widget.task;
+    editedTask = widget.task;
+    titleController = TextEditingController(text: widget.task.title);
+    descriptionController =
+        TextEditingController(text: widget.task.description);
+  }
+
+  @override
+  void dispose() {
+    titleController.dispose();
+    descriptionController.dispose();
+    super.dispose();
+  }
+
+  bool isFieldChanged(originalTask, editedTask) {
+    return originalTask.title != editedTask.title ||
+        originalTask.description != editedTask.description ||
+        originalTask.startDate != editedTask.startDate ||
+        originalTask.endDate != editedTask.endDate ||
+        originalTask.color != editedTask.color ||
+        originalTask.todoCount != editedTask.todoCount ||
+        !listEquals(originalTask.todoList, editedTask.todoList);
+  }
+
+  void onSave() {
+    final updatedTask = TaskModel(
+        id: originalTask.id,
+        todoList: ref.read(todoNotifierProvider),
+        title: titleController.text,
+        description: descriptionController.text,
+        color: selectedColor ?? originalTask.color,
+        startDate: startDate ?? originalTask.startDate,
+        endDate: endDate ?? originalTask.endDate,
+        createdAt: originalTask.createdAt,
+        updatedAt: DateTime.now(),
+        todoCount: ref.read(todoNotifierProvider).length);
+
+    if (!isFieldChanged(originalTask, updatedTask)) {
+      AppSnackbar.show(context, 'No Changes made!');
+      return;
+    }
+
+    final changedFields = getUpdatedField(originalTask, updatedTask);
+
+    if (changedFields.length > 6) {
+      ref.read(taskNotifierProvider.notifier).updateTask(updatedTask, widget.groupId!);
+    } else {
+      ref
+          .read(taskNotifierProvider.notifier)
+          .updateTaskField(updatedTask.id!, widget.groupId!, changedFields);
+    }
+  }
+
+  Map<String, dynamic> getUpdatedField(originalTask, editedTask) {
+    Map<String, dynamic> fields = {};
+
+    if (originalTask.title != editedTask.title) {
+      fields['title'];
+    }
+    if (originalTask.description != editedTask.description) {
+      fields['description'];
+    }
+    if (originalTask.color != editedTask.color) {
+      fields['color'];
+    }
+    if (originalTask.startDate != editedTask.startDate) {
+      fields['startDate'];
+    }
+    if (originalTask.endDate != editedTask.endDate) {
+      fields['endDate'];
+    }
+    if (originalTask.todoCount != editedTask.todoCount) {
+      fields['todoCount'];
+    }
+    if (originalTask.todoList != editedTask.todoList) {
+      fields['todoList'];
+    }
+
+    return fields;
+  }
+
   String _formatDate(DateTime date) {
     var months = [
       '',
@@ -61,12 +146,46 @@ class _EditTaskState extends State<EditTask> {
 
   void _selectStartDate() {
     picker.DatePicker.showDatePicker(context,
-        currentTime: widget.startDate ?? DateTime.now(),
-        maxTime: DateTime.now().add(const Duration(days: (365))),
-        minTime: DateTime.now().subtract(const Duration(days: 365 * 2)),
-        onConfirm: (DateTime selectedDate){
+        currentTime: startDate ?? DateTime.now(),
+        minTime: DateTime.now().subtract(const Duration(days: 365)),
+        maxTime: DateTime.now().add(const Duration(days: 365 * 2)),
+        theme: _getThemeForDatePicker(), onConfirm: (DateTime selectedDate) {
+      setState(() {
+        startDate = selectedDate;
+        if (endDate != null && endDate!.isBefore(selectedDate)) {
+          endDate = selectedDate.add(const Duration(days: 1));
+        }
+      });
+    });
+  }
 
-        });
+  void _selectEndDate() {
+    picker.DatePicker.showDatePicker(context,
+        currentTime: endDate ?? DateTime.now().add(const Duration(days: 1)),
+        minTime: startDate ?? DateTime.now(),
+        maxTime: DateTime.now().add(const Duration(days: 365 * 2)),
+        theme: _getThemeForDatePicker(), onConfirm: (DateTime selectedDate) {
+      setState(() {
+        endDate = selectedDate;
+      });
+    });
+  }
+
+  picker.DatePickerTheme _getThemeForDatePicker() {
+    final dark = HelperFunctions.isDarkMode(context);
+    return picker.DatePickerTheme(
+        itemStyle: Theme.of(context)
+            .primaryTextTheme
+            .titleLarge!
+            .copyWith(color: dark ? AppColors.white : AppColors.black),
+        cancelStyle: Theme.of(context).primaryTextTheme.titleMedium!.copyWith(
+            color: dark ? AppColors.secondaryDark : AppColors.secondary),
+        doneStyle: Theme.of(context)
+            .primaryTextTheme
+            .titleMedium!
+            .copyWith(color: dark ? AppColors.primaryDark : AppColors.primary),
+        backgroundColor:
+            dark ? AppColors.backgroundDark : AppColors.backgroundLight);
   }
 
   @override
@@ -74,25 +193,17 @@ class _EditTaskState extends State<EditTask> {
     final navController = Get.put(NavbarController());
     final dark = HelperFunctions.isDarkMode(context);
     final List<Color> colors = [
-      dark ? AppColors.dustyRoseDark : AppColors.dustyRoseLight,
-      dark ? AppColors.oliveMistDark : AppColors.oliveMistLight,
-      dark ? AppColors.dustyLavenderDark : AppColors.dustyLavenderLight,
-      dark ? AppColors.warmSandDark : AppColors.warmSandLight,
-      dark ? AppColors.mutedCoralDark : AppColors.mutedCoralLight,
-      dark ? AppColors.softSageDark : AppColors.softSageLight,
-      dark ? AppColors.hazyBlueDark : AppColors.hazyBlueLight,
-      dark ? AppColors.fadedMauveDark : AppColors.fadedMauveLight,
-      dark ? AppColors.powderMintDark : AppColors.powderMintLight,
-      dark ? AppColors.palePeachDark : AppColors.palePeachLight,
-      dark ? AppColors.cocoaMistDark : AppColors.cocoaMistLight,
-      dark ? AppColors.mistyLilacDark : AppColors.mistyLilacLight,
-      dark ? AppColors.duskyTealDark : AppColors.duskyTealLight,
-      dark ? AppColors.smokyPlumDark : AppColors.smokyPlumLight,
-      dark ? AppColors.dustBlueDark : AppColors.dustBlueLight,
-      dark ? AppColors.paleButterDark : AppColors.paleButterLight,
-      dark ? AppColors.frostedLeafDark : AppColors.frostedLeafLight,
-      dark ? AppColors.creamClayDark : AppColors.creamClayLight,
+      dark ? AppColors.taskNeutralDark : AppColors.taskNeutralLight,
+      dark ? AppColors.taskBlueDark : AppColors.taskBlueLight,
+      dark ? AppColors.taskGreenDark : AppColors.taskGreenLight,
+      dark ? AppColors.taskOrangeDark : AppColors.taskOrangeLight,
+      dark ? AppColors.taskRedDark : AppColors.taskRedLight,
+      dark ? AppColors.taskPurpleDark : AppColors.taskPurpleLight,
+      dark ? AppColors.taskTealDark : AppColors.taskTealLight,
+      dark ? AppColors.taskIndigoDark : AppColors.taskIndigoLight,
+      dark ? AppColors.taskPinkDark : AppColors.taskPinkLight,
     ];
+
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -154,7 +265,7 @@ class _EditTaskState extends State<EditTask> {
                     Align(
                       alignment: Alignment.center,
                       child: Text(
-                        "Edit Worksheet",
+                        widget.task.title,
                         style: Theme.of(context)
                             .primaryTextTheme
                             .headlineLarge
@@ -206,37 +317,7 @@ class _EditTaskState extends State<EditTask> {
                                       : AppColors.greyLight.withOpacity(0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
-                                    picker.DatePicker.showDatePicker(
-                                      context,
-                                      currentTime: DateTime.now(),
-                                      minTime: DateTime(1990, 01, 01),
-                                      maxTime: DateTime(2030, 12, 31),
-                                      theme: picker.DatePickerTheme(
-                                          itemStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleLarge!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.white
-                                                      : AppColors.black),
-                                          cancelStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleMedium!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.secondaryDark
-                                                      : AppColors.secondary),
-                                          doneStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleMedium!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.primaryDark
-                                                      : AppColors.primary),
-                                          backgroundColor: dark
-                                              ? AppColors.backgroundDark
-                                              : AppColors.backgroundLight),
-                                    );
+                                    _selectStartDate();
                                   },
                                   child: Row(
                                     mainAxisAlignment:
@@ -246,7 +327,7 @@ class _EditTaskState extends State<EditTask> {
                                           color: dark
                                               ? AppColors.primaryDark
                                               : AppColors.primary),
-                                      Text(_formatDate(widget.startDate!),
+                                      Text(_formatDate(widget.task.startDate),
                                           style: Theme.of(context)
                                               .primaryTextTheme
                                               .labelMedium)
@@ -296,37 +377,7 @@ class _EditTaskState extends State<EditTask> {
                                       : AppColors.greyLight.withOpacity(0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
-                                    picker.DatePicker.showDatePicker(
-                                      context,
-                                      currentTime: DateTime.now(),
-                                      minTime: DateTime(1990, 01, 01),
-                                      maxTime: DateTime(2030, 12, 31),
-                                      theme: picker.DatePickerTheme(
-                                          itemStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleLarge!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.white
-                                                      : AppColors.black),
-                                          cancelStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleMedium!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.secondaryDark
-                                                      : AppColors.secondary),
-                                          doneStyle: Theme.of(context)
-                                              .primaryTextTheme
-                                              .titleMedium!
-                                              .copyWith(
-                                                  color: dark
-                                                      ? AppColors.primaryDark
-                                                      : AppColors.primary),
-                                          backgroundColor: dark
-                                              ? AppColors.backgroundDark
-                                              : AppColors.backgroundLight),
-                                    );
+                                    _selectEndDate();
                                   },
                                   child: Row(
                                     mainAxisAlignment:
@@ -336,7 +387,7 @@ class _EditTaskState extends State<EditTask> {
                                           color: dark
                                               ? AppColors.primaryDark
                                               : AppColors.primary),
-                                      Text(_formatDate(widget.endDate!),
+                                      Text(_formatDate(widget.task.endDate),
                                           style: Theme.of(context)
                                               .primaryTextTheme
                                               .labelMedium)
@@ -364,6 +415,7 @@ class _EditTaskState extends State<EditTask> {
                     ),
                     SizedBox(height: 10.h),
                     CustomTextField(
+                        controller: titleController,
                         borderRadius: BorderRadius.circular(20.r),
                         hint: 'Enter Task Title'),
                     SizedBox(height: 30.h),
@@ -381,6 +433,7 @@ class _EditTaskState extends State<EditTask> {
                     ),
                     SizedBox(height: 10.h),
                     CustomTextField(
+                        controller: descriptionController,
                         borderRadius: BorderRadius.circular(20.r),
                         hint: 'Enter task desctiption',
                         maxLines: 15,
@@ -431,16 +484,16 @@ class _EditTaskState extends State<EditTask> {
                     SizedBox(height: 10.h),
                     Padding(
                       padding: EdgeInsets.only(right: 150.w),
-                      child: const CustomDropdown(
-                        items: [
-                          'No repeat',
-                          'Once a day',
-                          'Once a week',
-                          'Once a month',
-                          'Once a year',
-                          'Others'
+                      child: CustomDropdown(
+                        items: const [
+                          'Critical',
+                          'High',
+                          'Medium',
+                          'Low',
                         ],
-                        title: 'Select an Interval',
+                        onChanged: (String value) => setState(() {
+                          selectedPriority = value;
+                        }),
                       ),
                     ),
                     SizedBox(height: 30.h),
@@ -488,23 +541,38 @@ class _EditTaskState extends State<EditTask> {
                     ),
                     SizedBox(height: 10.h),
                     SizedBox(
-                      height: 270.h,
+                      height: 160.h,
                       child: GridView.count(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         crossAxisCount: 5,
                         crossAxisSpacing: 20,
                         mainAxisSpacing: 20,
-                        children: List.generate(18, (index) {
+                        children: List.generate(9, (index) {
                           final color = colors[index];
+
                           return GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              setState(() {
+                                selectedColor = color;
+                              });
+                            },
                             child: Container(
                               width: 10.w,
                               height: 10.h,
                               decoration: BoxDecoration(
                                   color: color,
-                                  borderRadius: BorderRadius.circular(30.r)),
+                                  borderRadius: BorderRadius.circular(30.r),
+                                  border: selectedColor == color ||
+                                          widget.task.color == color
+                                      ? Border.all(
+                                          width: widget.task.color == color
+                                              ? 4.w
+                                              : 2.w,
+                                          color: dark
+                                              ? AppColors.primaryDark
+                                              : AppColors.primary)
+                                      : null),
                             ),
                           );
                         }),
@@ -512,7 +580,11 @@ class _EditTaskState extends State<EditTask> {
                     ),
                     SizedBox(height: 30.h),
                     ActionButton(
-                      onTap: () {},
+                      onTap: () {
+                        
+                        onSave();
+                        Get.back();
+                      },
                       title: 'Save',
                     ),
                     SizedBox(height: 20.h),

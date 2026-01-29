@@ -3,42 +3,56 @@ import 'dart:io';
 
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
-import 'package:productiv_mobile/features/home/task_screen/all_tasks.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:productiv_mobile/features/group/group_settings.dart';
 import 'package:productiv_mobile/features/group/view_members.dart';
-import 'package:productiv_mobile/features/home/views/assignedtomepage.dart';
+import 'package:productiv_mobile/features/home/task_screen/all_tasks.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/horizontal_date_picker.dart';
 
-class AdminTaskScreen extends StatefulWidget {
-  final String groupName;
+class AdminTaskScreen extends ConsumerStatefulWidget {
+  final String? groupName;
+  final String groupId;
   final File? groupIcon;
-  final int members;
-  final Color?color;
-  
-  const AdminTaskScreen(
-      {super.key,
-      required this.groupName,
-      this.groupIcon,
-      required this.members,
-      required this.color
-      });
+  final int? members;
+  final Color? color;
+  final String? groupCode;
+
+  const AdminTaskScreen({
+    super.key,
+    this.groupName,
+    this.groupCode,
+    this.groupIcon,
+    this.members,
+    this.color,
+    required this.groupId,
+  });
 
   @override
-  State<AdminTaskScreen> createState() => _AdminTaskScreenState();
+  ConsumerState<AdminTaskScreen> createState() => _AdminTaskScreenState();
 }
 
-class _AdminTaskScreenState extends State<AdminTaskScreen> {
+class _AdminTaskScreenState extends ConsumerState<AdminTaskScreen> {
   String formattedDate = '';
   Timer? _timer;
   @override
   void initState() {
+    print("In Task screen with widget.groupId: ${widget.groupId}");
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   if (mounted) {
+    //     setState(() {
+
+    //     });
+    //   }
+    // });
+
     super.initState();
     _updateDate();
     _timer = Timer.periodic(const Duration(minutes: 1), (timer) {
@@ -83,38 +97,36 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                         SizedBox(
                           width: 200.w,
                           child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  CircleAvatar(
-                                    radius: 20.r,
-                                    backgroundImage: widget.groupIcon != null
-                                        ? FileImage(widget.groupIcon!)
-                                        : const AssetImage(noUser)
-                                            as ImageProvider,
-                                  ),
-                                  SizedBox(width: 10.w),
-                                  Expanded( 
-                                    child: AutoSizeText(
-                                      maxLines: 1,
-                                      widget.groupName,
-                                      style: Theme.of(context)
-                                          .primaryTextTheme
-                                          .headlineMedium
-                                          ?.copyWith(
-                                              color: widget.color!),
-                                    ),
-                                  ),
-                                ],
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              CircleAvatar(
+                                radius: 20.r,
+                                backgroundImage: widget.groupIcon != null
+                                    ? FileImage(widget.groupIcon!)
+                                    : const AssetImage(noUser) as ImageProvider,
                               ),
+                              SizedBox(width: 10.w),
+                              Expanded(
+                                child: AutoSizeText(
+                                  maxLines: 1,
+                                  widget.groupName!,
+                                  style: Theme.of(context)
+                                      .primaryTextTheme
+                                      .headlineMedium
+                                      ?.copyWith(color: widget.color!),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                            PopupMenuButton<String>(
+                        PopupMenuButton<String>(
                           borderRadius: BorderRadius.circular(30.r),
                           color: dark
                               ? AppColors.backgroundDark
                               : AppColors.backgroundLight,
                           icon: Icon(
-                            Icons.more_vert_outlined,
+                            MdiIcons.dotsVertical,
                             color: dark
                                 ? AppColors.backgroundLight
                                 : AppColors.backgroundDark,
@@ -162,7 +174,11 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                           onSelected: (value) {
                             switch (value) {
                               case "Group settings":
-                                Get.to(() => const GroupSettingsPage(),
+                                Get.to(
+                                    () => GroupSettingsPage(
+                                      groupCode: widget.groupCode! ,
+                                        groupName: widget.groupName!,
+                                        groupColor: widget.color!),
                                     transition: Transition.downToUp,
                                     duration:
                                         const Duration(milliseconds: 400));
@@ -203,7 +219,7 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                                       padding: const EdgeInsets.all(8.0),
                                       child: Row(
                                         children: [
-                                          const Icon(Iconsax.people5),
+                                          Icon(MdiIcons.accountMultiple),
                                           SizedBox(width: 20.w),
                                           Text(
                                             widget.members.toString(),
@@ -218,13 +234,16 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                             ),
                           ],
                         ),
-                        const Icon(Iconsax.medal_star5)
+                        Icon(MdiIcons.crownOutline)
                       ],
                     ),
                   ],
                 ),
               ),
-              HorizontalDatePicker(initialDate: DateTime.now(), color: widget.color!,),
+              HorizontalDatePicker(
+                initialDate: DateTime.now(),
+                color: widget.color!,
+              ),
               Expanded(
                 child: Padding(
                   padding:
@@ -249,7 +268,7 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                                   Tab(
                                     child: FittedBox(
                                       fit: BoxFit.scaleDown,
-                                      child: Text('My Tasks',
+                                      child: Text('All Tasks',
                                           style: TextStyle(fontSize: 18.sp)),
                                     ),
                                   ),
@@ -266,20 +285,24 @@ class _AdminTaskScreenState extends State<AdminTaskScreen> {
                                     child: FittedBox(
                                       fit: BoxFit.scaleDown,
                                       child: Text(
-                                        'All Tasks',
+                                        'My Tasks',
                                         style: TextStyle(fontSize: 18.sp),
                                       ),
                                     ),
                                   ),
                                 ],
                               ),
-                              const Expanded(
+                              Expanded(
                                   child: TabBarView(children: [
-                                AssignedToMePage(),
-                                Center(
+                                AllTasks(
+                                    groupId: widget.groupId), // Remove Builder
+                                const Center(
                                   child: Text('No task completed yet'),
                                 ),
-                                AllTasks()
+                                const Center(
+                                  child: Text('No task completed yet'),
+                                ),
+                                // const AssignedToMePage(), // Remove Builder
                               ])),
                             ],
                           ),

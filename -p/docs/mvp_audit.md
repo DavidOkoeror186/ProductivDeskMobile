@@ -1,0 +1,13 @@
+final String id;
+  final String title;
+  final String description;
+  final Color color;
+  final DateTime startDate;
+  final DateTime endDate;
+  final int todoCount;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final bool completed;
+  final String? groupId;
+  final String userId;
+  final List<TodoModel> todoList;

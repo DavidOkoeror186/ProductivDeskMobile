@@ -12,7 +12,8 @@ class HorizontalDatePicker extends StatefulWidget {
       {super.key,
       required this.initialDate,
       this.onDateSelected,
-      this.daysToShow = 7, required this.color});
+      this.daysToShow = 7,
+      required this.color});
 
   @override
   State<HorizontalDatePicker> createState() => _HorizontalDatePickerState();
@@ -39,7 +40,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
   }
 
   String _getDayName(DateTime date) {
-    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thurs', 'Fri', 'Sat'];
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     return days[date.weekday % 7];
   }
 
@@ -47,7 +48,7 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return Container(
-      height: 170.h,
+      height: 150.h,
       padding: EdgeInsets.symmetric(vertical: 12.h),
       child: ListView.builder(
           scrollDirection: Axis.horizontal,
@@ -68,92 +69,113 @@ class _HorizontalDatePickerState extends State<HorizontalDatePicker> {
               child: isSelected
                   ? Padding(
                       padding: EdgeInsets.symmetric(vertical: 15.h),
-                      child: Container(
-                        height: 80.h,
-                        width: 70.w,
-                        margin: EdgeInsets.symmetric(horizontal: 5.w),
-                        decoration: BoxDecoration(
-                          
-                            borderRadius: BorderRadius.circular(20.r),
-                            color: widget.color),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8.0, vertical: 8.0),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Text(_getDayName(date),
-                                  style: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleLarge
-                                      ?.copyWith(
-                                        fontSize: 18.sp,
-                                          fontWeight: FontWeight.bold,
-                                          color: widget.color)),
-                              SizedBox(height: 4.h),
-                              Text(
-                                date.day.toString(),
-                                style: Theme.of(context)
-                                    .primaryTextTheme
-                                    .headlineLarge
-                                    ?.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: dark
-                                            ? AppColors.backgroundDark
-                                            : AppColors.backgroundLight),
-                              )
-                            ],
+                      child: Material(
+                        borderRadius: BorderRadius.circular(40.r),
+                        elevation: 7,
+                        child: Ink(
+                          height: 40.h,
+                          width: 50.w,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(40.r),
+                              color: widget.color),
+                          child: Padding(
+                            padding:
+                                EdgeInsets.only(left: 8.w, right: 8.w, top: 15.h),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Text(_getDayName(date),
+                                    style: Theme.of(context)
+                                        .primaryTextTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.bold,
+                                            color: dark
+                                                ? AppColors.backgroundDark
+                                                : AppColors.backgroundLight)),
+                                SizedBox(height: 4.h),
+                                Container(
+                                  width: 100.w,
+                                  height: 40.h,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(40.r),
+                                    color: dark ? AppColors.backgroundDark : AppColors.backgroundLight
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      date.day.toString(),
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .titleLarge
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.w300,
+                                              color: dark
+                                                  ? AppColors.backgroundLight
+                                                  : AppColors.backgroundDark),
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     )
                   : Padding(
-                      padding: EdgeInsets.symmetric(vertical: 30.h),
-                      child: Container(
-                        height: 80.h,
-                        width: 60.w,
-                        margin: EdgeInsets.symmetric(horizontal: 5.w),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20.r),
-                            color: isSelected
-                                ? widget.color
-                                : dark
-                                    ? AppColors.backgroundDark
-                                    : AppColors.backgroundLight),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8.0, vertical: 8.0),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Text(_getDayName(date),
-                                  style: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleMedium
-                                      ?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: isSelected
-                                              ? dark
-                                                  ? AppColors.backgroundDark
-                                                  : AppColors.backgroundLight
-                                              : widget.color)),
-                              SizedBox(height: 2.h),
-                              Text(date.day.toString(),
-                                  style: Theme.of(context)
-                                      .primaryTextTheme
-                                      .headlineSmall
-                                      ?.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          color: isSelected
-                                              ? dark
-                                                  ? AppColors.backgroundDark
-                                                  : AppColors.backgroundLight
-                                              : widget.color)),
-                            ],
+                      padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 5.w),
+                      child: Material(
+                        borderRadius: BorderRadius.circular(40.r),
+                        elevation: 4, 
+                        child: Ink(
+                          height: 50.h,
+                          width: 50.w,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(40.r),
+                              color: dark ? AppColors.backgroundDark : AppColors.backgroundLight),
+                          child: Padding(
+                            padding:
+                                EdgeInsets.only(left: 8.w, right: 8.w, top: 15.h),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Text(_getDayName(date),
+                                    style: Theme.of(context)
+                                        .primaryTextTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                            fontSize: 14.sp,
+                                            color: dark
+                                                ? AppColors.backgroundLight
+                                                : AppColors.backgroundDark)),
+                                SizedBox(height: 4.h),
+                                Container(
+                                  width: 80.w,
+                                  height: 40.h,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(40.r),
+                                    color: dark ? AppColors.backgroundDark : AppColors.backgroundLight
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      date.day.toString(),
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .titleLarge
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.w300,
+                                              color: dark
+                                                  ? AppColors.backgroundLight
+                                                  : AppColors.backgroundDark),
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
+                    )
             );
           }),
     );

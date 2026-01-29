@@ -7,10 +7,19 @@ class ActionButton extends StatelessWidget {
   final String? title;
   final Color? color;
   final VoidCallback? onTap;
+  final IconData? icon;
+  final bool iconPresent;
   final bool isLoading;
   final BorderRadius? borderRadius;
   const ActionButton(
-      {super.key, this.title, this.onTap, this.isLoading = false, this.borderRadius, this.color});
+      {super.key,
+      this.title,
+      this.onTap,
+      this.icon,
+      this.iconPresent = false,
+      this.isLoading = false,
+      this.borderRadius,
+      this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -18,31 +27,56 @@ class ActionButton extends StatelessWidget {
     return Material(
       elevation: 4,
       color: color ?? (dark ? AppColors.primaryDark : AppColors.primary),
-      borderRadius: borderRadius ?? BorderRadius.circular(30.r),
+      borderRadius: borderRadius ?? BorderRadius.circular(20.r),
       child: Ink(
           width: double.infinity,
           height: 55.h,
           decoration: BoxDecoration(
             // color: dark ? AppColors.primaryDark : AppColors.primary,
             shape: BoxShape.rectangle,
-            borderRadius: borderRadius ?? BorderRadius.circular(30.r),
+            borderRadius: borderRadius ?? BorderRadius.circular(20.r),
           ),
           child: InkWell(
-              borderRadius: borderRadius ?? BorderRadius.circular(30.r),
+              borderRadius: borderRadius ?? BorderRadius.circular(20.r),
               splashFactory: InkSparkle.splashFactory,
               splashColor: dark
                   ? AppColors.greyDark.withOpacity(0.5)
                   : AppColors.greyLight.withOpacity(0.5),
               onTap: onTap,
               child: Center(
-                  child: Text(title!,
-                      style: Theme.of(context)
-                          .primaryTextTheme
-                          .titleLarge
-                          ?.copyWith(
-                              color: dark ? AppColors.black : AppColors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w400))))),
+                  child: isLoading
+                      ? SizedBox(
+                        height: 30.h,
+                        width: 30.w,
+                        child: CircularProgressIndicator(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w, vertical : 5.h),
+                            color: dark
+                                ? AppColors.backgroundDark
+                                : AppColors.backgroundLight,
+                          ),
+                      )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (iconPresent)
+                              Icon(
+                                icon,
+                                color: dark
+                                    ? AppColors.backgroundDark
+                                    : AppColors.backgroundLight,
+                              ),
+                            Text(title!,
+                                style: Theme.of(context)
+                                    .primaryTextTheme
+                                    .titleLarge
+                                    ?.copyWith(
+                                        color: dark
+                                            ? AppColors.black
+                                            : AppColors.white,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w400))
+                          ],
+                        )))),
     );
   }
 }
@@ -52,7 +86,7 @@ class CustomIconButton extends StatelessWidget {
   final Icon icon;
   final double? height;
   final double? width;
-  const CustomIconButton( 
+  const CustomIconButton(
       {super.key, this.onPressed, this.height, this.width, required this.icon});
 
   @override

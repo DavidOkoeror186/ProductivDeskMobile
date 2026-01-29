@@ -6,7 +6,8 @@ enum TextFieldType {
   currentPassword,
   newPassword,
   confirmPassword,
-  address, 
+  address,
   phone,
-  
-  }
+}
+
+

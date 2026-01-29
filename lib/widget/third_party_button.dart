@@ -13,32 +13,29 @@ class ThirdPartyButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return InkWell(
-      onTap: () {},
-      borderRadius: BorderRadius.circular(20.r),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
-        width: double.infinity,
-        height: 55.h,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(
-                color: dark ? AppColors.greyDark : AppColors.greyLight)),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            ImageWidgets(
+        splashColor: dark
+            ? AppColors.primaryDark.withOpacity(0.05)
+            : AppColors.primary.withOpacity(0.05),
+        onTap: () {},
+        borderRadius: BorderRadius.circular(20.r),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
+          width: 100.w,
+          height: 55.h,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(
+                  width: 2.w,
+                  color: dark
+                      ? AppColors.greyDark.withOpacity(0.4)
+                      : AppColors.greyLight.withOpacity(0.4))),
+          child: Center(
+            child: ImageWidgets(
               asset: asset,
               width: 30.w,
               height: 30.h,
             ),
-
-             SizedBox(width: 70.w),
-            Text("Continue with $title", style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
-              color: dark ? AppColors.white : AppColors.black
-            ), )
-          ],
-        ),
-      ),
-    );
+          ),
+        ));
   }
 }

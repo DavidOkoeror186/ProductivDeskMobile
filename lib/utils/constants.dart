@@ -1,9 +1,9 @@
 
 
 
+const String logoLight = 'assets/images/ProductivDesk_light_mode.png';
+const String logoDark = 'assets/images/ProductivDesk_dark_mode.png';
 
-const String darkCheck = 'assets/images/DarkModeCheckbox.png';
-const String lightCheck = 'assets/images/LightModeCheckbox.png';
 const String darkDesk = 'assets/images/DarkModeDesk.png';
 const String lightDesk = 'assets/images/LightModeDesk.png';
 const String google = 'assets/images/Google.png';

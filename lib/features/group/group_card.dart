@@ -1,43 +1,63 @@
 import 'dart:io';
 
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:productiv_mobile/features/group/group_settings.dart';
 import 'package:productiv_mobile/features/home/task_screen/admin/admin_task_screen.dart';
 import 'package:productiv_mobile/features/home/views/widgets/members_list.dart';
+import 'package:productiv_mobile/features/tasks/data/repositories/group_repository.dart';
+import 'package:productiv_mobile/features/tasks/providers/auth_provider.dart';
+import 'package:productiv_mobile/model/group_model.dart';
 import 'package:productiv_mobile/provider/group_notifier.dart';
-import 'package:productiv_mobile/provider/task_notifiier.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
+import 'package:productiv_mobile/widget/status_count_tile.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 
 class GroupCard extends ConsumerStatefulWidget {
   final bool isPrivate;
-  final String? groupId;
-  final bool isAdmin;
+  final String groupId;
+  final List<dynamic>? admins;
   final String groupName;
   final File? groupIcon;
-  final List<String> membersImages;
-  final String dateJoined;
-  final String dateCreated;
+  final String? groupIconUrl;
+  final List<String>? membersImages;
+  final String? groupCode;
+  final String? dateJoined;
+  final String? createdAt;
+  final bool? preview;
+  final String? description;
+  final VoidCallback? onIconTapped;
+
   final Color color;
+  final bool? isListView;
+
   const GroupCard({
     super.key,
     required this.isPrivate,
-    this.groupId,
+    required this.groupId,
     required this.groupName,
-    required this.membersImages,
-    required this.dateJoined,
-    required this.dateCreated,
-    required this.isAdmin,
+    this.description,
+    this.membersImages,
+    this.groupIconUrl,
+    this.dateJoined,
+    this.createdAt,
+    this.onIconTapped,
+    required this.groupCode,
+    this.admins,
+    this.isListView,
     required this.color,
     this.groupIcon,
+    this.preview = false,
   });
 
   @override
@@ -51,6 +71,26 @@ class _GroupCardState extends ConsumerState<GroupCard> {
   Color? selectedColor;
   OverlayEntry? _leaveOverlayGroup;
   final newNameController = TextEditingController();
+  final bool _isTapped = false;
+  final GroupRepository _repository = GroupRepository();
+  String _formatDate(DateTime date) {
+    const months = [
+      "",
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ];
+    return "${date.day} ${months[date.month]} ${date.year}";
+  }
 
   void _changeName(BuildContext context, String newName) {
     final dark = HelperFunctions.isDarkMode(context);
@@ -79,8 +119,18 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                   elevation: 8,
                   child: Container(
                     width: 300.w,
-                    height: 400.h,
+                    height: 340.h,
                     decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: dark
+                              ? AppColors.greyDark.withOpacity(0.2)
+                              : AppColors.greyLight.withOpacity(0.4),
+                          blurRadius: 10.r,
+                          spreadRadius: 2.r,
+                          offset: Offset(0.w, 4.h),
+                        )
+                      ],
                       borderRadius: BorderRadius.circular(30.r),
                       color: dark
                           ? AppColors.backgroundDark
@@ -148,14 +198,36 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                               SizedBox(
                                 width: 100.w,
                                 height: 40.h,
-                                child: ActionButton(
-                                  color: dark
-                                      ? AppColors.greyDark.withOpacity(0.4)
-                                      : AppColors.greyLight.withOpacity(0.4),
-                                  title: 'Ignore',
+                                child: GestureDetector(
                                   onTap: () {
                                     _removeOverlay();
                                   },
+                                  child: Container(
+                                    width: double.infinity,
+                                    height: 55.h,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(30.r),
+                                      color: dark
+                                          ? AppColors.greyDark.withOpacity(0.1)
+                                          : AppColors.greyLight
+                                              .withOpacity(0.1),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        "Ignore",
+                                        style: Theme.of(context)
+                                            .primaryTextTheme
+                                            .titleLarge
+                                            ?.copyWith(
+                                              color: dark
+                                                  ? AppColors.greyDark
+                                                  : AppColors.greyLight,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
                               SizedBox(
@@ -167,7 +239,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                     if (newNameController.text.isNotEmpty) {
                                       ref
                                           .read(groupNotifierProvider.notifier)
-                                          .updateGroupName(widget.groupId!,
+                                          .updateGroupName(widget.groupId,
                                               newNameController.text.trim());
                                     } else {
                                       AppSnackbar.show(
@@ -191,7 +263,6 @@ class _GroupCardState extends ConsumerState<GroupCard> {
 
   void leaveGroup(
       BuildContext context, String title, String action1, String action2) {
-    final String groupName = widget.groupName;
     final dark = HelperFunctions.isDarkMode(context);
 
     _leaveOverlayGroup = OverlayEntry(
@@ -210,64 +281,95 @@ class _GroupCardState extends ConsumerState<GroupCard> {
           ),
         ),
         Center(
-          child: Material(
-            borderRadius: BorderRadius.circular(20.r),
-            color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
-            child: Container(
-              width: 300.w,
-              height: 150.h,
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(title,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context)
-                          .primaryTextTheme
-                          .titleMedium
-                          ?.copyWith(fontSize: 18.sp)),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      SizedBox(
-                        width: 100.w,
-                        height: 40.h,
-                        child: ActionButton(
-                          color: dark
-                              ? AppColors.greyDark.withOpacity(0.3)
-                              : AppColors.greyLight.withOpacity(0.3),
-                          title: action1,
-                          onTap: () {
-                            _removeOverlay();
-                            Get.back();
-                          },
+          child: Container(
+            width: 300.w,
+            height: 150.h,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(30.r),
+              color:
+                  dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+              boxShadow: [
+                BoxShadow(
+                  color: dark
+                      ? AppColors.greyDark.withOpacity(0.2)
+                      : AppColors.greyLight.withOpacity(0.4),
+                  blurRadius: 10.r,
+                  spreadRadius: 2.r,
+                  offset: Offset(0.w, 4.h),
+                )
+              ],
+            ),
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(title,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context)
+                        .primaryTextTheme
+                        .titleMedium
+                        ?.copyWith(fontSize: 18.sp)),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    SizedBox(
+                      width: 100.w,
+                      height: 40.h,
+                      child: GestureDetector(
+                        onTap: () {
+                          _removeOverlay();
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          height: 55.h,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(30.r),
+                            color: dark
+                                ? AppColors.greyDark.withOpacity(0.1)
+                                : AppColors.greyLight.withOpacity(0.1),
+                          ),
+                          child: Center(
+                            child: Text(
+                              "Cancel",
+                              style: Theme.of(context)
+                                  .primaryTextTheme
+                                  .titleLarge
+                                  ?.copyWith(
+                                    color: dark
+                                        ? AppColors.greyDark
+                                        : AppColors.greyLight,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                            ),
+                          ),
                         ),
                       ),
-                      SizedBox(
-                        width: 100.w,
-                        height: 40.h,
-                        child: ActionButton(
-                          color: dark
-                              ? AppColors.warmRed
-                              : AppColors.warmRed.withOpacity(0.7),
-                          title: action2,
-                          onTap: () => {
-                            if (action2 == 'Delete')
-                              {
-                                ref
-                                    .read(groupNotifierProvider.notifier)
-                                    .removeGroup(widget.groupId!),
-                                AppSnackbar.show(
-                                    context, "Group deleted successfully!"),
-                                _removeOverlay(),
-                              },
-                          },
-                        ),
-                      )
-                    ],
-                  )
-                ],
-              ),
+                    ),
+                    SizedBox(
+                      width: 100.w,
+                      height: 40.h,
+                      child: ActionButton(
+                        color: dark
+                            ? AppColors.warmRed
+                            : AppColors.warmRed.withOpacity(0.7),
+                        title: action2,
+                        onTap: () => {
+                          if (action2 == 'Delete')
+                            {
+                              ref
+                                  .read(groupNotifierProvider.notifier)
+                                  .removeGroup(widget.groupId),
+                              AppSnackbar.show(
+                                  context, "Group deleted successfully!"),
+                              _removeOverlay(),
+                            },
+                        },
+                      ),
+                    )
+                  ],
+                )
+              ],
             ),
           ),
         )
@@ -277,28 +379,17 @@ class _GroupCardState extends ConsumerState<GroupCard> {
   }
 
   void _showColors(BuildContext context) {
-    final TaskNotifier = ref.watch(taskNotifierProvider);
-
     final dark = HelperFunctions.isDarkMode(context);
     final List<Color> colors = [
-      dark ? AppColors.dustyRoseDark : AppColors.dustyRoseLight,
-      dark ? AppColors.oliveMistDark : AppColors.oliveMistLight,
-      dark ? AppColors.dustyLavenderDark : AppColors.dustyLavenderLight,
-      dark ? AppColors.warmSandDark : AppColors.warmSandLight,
-      dark ? AppColors.mutedCoralDark : AppColors.mutedCoralLight,
-      dark ? AppColors.softSageDark : AppColors.softSageLight,
-      dark ? AppColors.hazyBlueDark : AppColors.hazyBlueLight,
-      dark ? AppColors.fadedMauveDark : AppColors.fadedMauveLight,
-      dark ? AppColors.powderMintDark : AppColors.powderMintLight,
-      dark ? AppColors.palePeachDark : AppColors.palePeachLight,
-      dark ? AppColors.cocoaMistDark : AppColors.cocoaMistLight,
-      dark ? AppColors.mistyLilacDark : AppColors.mistyLilacLight,
-      dark ? AppColors.duskyTealDark : AppColors.duskyTealLight,
-      dark ? AppColors.smokyPlumDark : AppColors.smokyPlumLight,
-      dark ? AppColors.dustBlueDark : AppColors.dustBlueLight,
-      dark ? AppColors.paleButterDark : AppColors.paleButterLight,
-      dark ? AppColors.frostedLeafDark : AppColors.frostedLeafLight,
-      dark ? AppColors.creamClayDark : AppColors.creamClayLight,
+      dark ? AppColors.taskNeutralDark : AppColors.taskNeutralLight,
+      dark ? AppColors.taskBlueDark : AppColors.taskBlueLight,
+      dark ? AppColors.taskGreenDark : AppColors.taskGreenLight,
+      dark ? AppColors.taskOrangeDark : AppColors.taskOrangeLight,
+      dark ? AppColors.taskRedDark : AppColors.taskRedLight,
+      dark ? AppColors.taskPurpleDark : AppColors.taskPurpleLight,
+      dark ? AppColors.taskTealDark : AppColors.taskTealLight,
+      dark ? AppColors.taskIndigoDark : AppColors.taskIndigoLight,
+      dark ? AppColors.taskPinkDark : AppColors.taskPinkLight,
     ];
     _colorOverlay = OverlayEntry(
       builder: (context) => Positioned(
@@ -310,6 +401,16 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                 width: 300.w,
                 height: 60.h,
                 decoration: BoxDecoration(
+                  boxShadow: [
+                    BoxShadow(
+                      color: dark
+                          ? AppColors.greyDark.withOpacity(0.2)
+                          : AppColors.greyLight.withOpacity(0.4),
+                      blurRadius: 10.r,
+                      spreadRadius: 2.r,
+                      offset: Offset(0.w, 4.h),
+                    )
+                  ],
                   color: dark
                       ? AppColors.backgroundDark
                       : AppColors.backgroundLight,
@@ -324,7 +425,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                         shrinkWrap: true,
                         clipBehavior: Clip.hardEdge,
                         scrollDirection: Axis.horizontal,
-                        children: List.generate(18, (index) {
+                        children: List.generate(9, (index) {
                           final Color color = colors[index];
                           return Row(
                             children: [
@@ -335,7 +436,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                   });
                                   ref
                                       .read(groupNotifierProvider.notifier)
-                                      .updateGroupColor(widget.groupId!, color);
+                                      .updateGroupColor(widget.groupId, color);
                                 },
                                 child: Container(
                                   width: 30.w,
@@ -367,6 +468,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
 
   void _showGroupOptions(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
+
     if (_groupOptionsOverlay != null) {
       return _removeOverlay();
     }
@@ -466,7 +568,11 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                             IconButton(
                                 onPressed: () {
                                   _removeOverlay();
-                                  Get.to(() => const GroupSettingsPage(),
+                                  Get.to(
+                                      () => GroupSettingsPage(
+                                          groupCode: widget.groupCode!,
+                                          groupName: widget.groupName,
+                                          groupColor: widget.color),
                                       transition: Transition.downToUp,
                                       duration:
                                           const Duration(milliseconds: 300));
@@ -496,153 +602,474 @@ class _GroupCardState extends ConsumerState<GroupCard> {
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
-    return Material(
-      elevation: 4,
-      borderRadius: BorderRadius.circular(30.r),
-      color: widget.color,
-      child: Stack(
-        children: [
-          Ink(
+    final uid = ref.read(authProvider.notifier).uid;
+    final groupNotifier = ref.watch(groupNotifierProvider);
+    return widget.preview!
+        ? Container(
             width: double.infinity,
-            height: 250.h,
+            height: double.infinity,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(30.r),
-            ),
-            child: InkWell(
-              onLongPress: () {
-                _showGroupOptions(context);
-              },
-              borderRadius: BorderRadius.circular(30.r),
-              splashColor: dark
-                  ? AppColors.greyDark.withOpacity(0.3)
-                  : AppColors.greyLight.withOpacity(0.3),
-              splashFactory: InkSparkle.splashFactory,
-              onTap: () {
-                if (_groupOptionsOverlay != null || _colorOverlay != null) {
-                  _removeOverlay();
-                }
-                Get.to(
-                    () => AdminTaskScreen(
-                        groupName: widget.groupName,
-                        groupIcon: widget.groupIcon,
-                        members: widget.membersImages.length,
-                        color: widget.color),
-                    transition: Transition.fadeIn,
-                    duration: const Duration(milliseconds: 400));
-              },
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 25.h),
-                child: Column(
-                  children: [
-                    Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Flexible(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                widget.groupName,
-                                style: Theme.of(context)
-                                    .primaryTextTheme
-                                    .titleLarge
-                                    ?.copyWith(fontSize: 24.sp),
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 20.w,
-                          ),
-                          CircleAvatar(
-                              radius: 15.r,
-                              backgroundImage: widget.groupIcon != null
-                                  ? FileImage(widget.groupIcon!)
-                                  : const AssetImage(noUser) as ImageProvider)
-                        ]),
-                    SizedBox(height: 10.h),
-                    MembersList(
-                        membersImages: widget.membersImages, maxVisible: 8),
-                    SizedBox(height: 20.h),
-                    widget.isAdmin
-                        ? SizedBox(height: 2.h)
-                        : Row(
-                            children: [
-                              Text('Date Joined : ',
-                                  style: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleMedium
-                                      ?.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                          color: dark
-                                              ? AppColors.backgroundLight
-                                                  .withOpacity(0.7)
-                                              : AppColors.backgroundDark
-                                                  .withOpacity(0.7))),
-                              Text(widget.dateJoined,
-                                  style: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleMedium
-                                      ?.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                          color: dark
-                                              ? AppColors.backgroundLight
-                                                  .withOpacity(0.7)
-                                              : AppColors.backgroundDark
-                                                  .withOpacity(0.7)))
-                            ],
-                          ),
-                    Row(
-                      children: [
-                        Text('Date Created : ',
-                            style: Theme.of(context)
-                                .primaryTextTheme
-                                .titleMedium
-                                ?.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                    color: dark
-                                        ? AppColors.backgroundLight
-                                            .withOpacity(0.7)
-                                        : AppColors.backgroundDark
-                                            .withOpacity(0.7))),
-                        Text(widget.dateCreated,
-                            style: Theme.of(context)
-                                .primaryTextTheme
-                                .titleMedium
-                                ?.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                    color: dark
-                                        ? AppColors.backgroundLight
-                                            .withOpacity(0.7)
-                                        : AppColors.backgroundDark
-                                            .withOpacity(0.7)))
-                      ],
-                    ),
-                    SizedBox(height: 5.h),
-                  ],
+              color: widget.color.withOpacity(0.1),
+              border: Border(
+                left: BorderSide(
+                  color: widget.color,
+                  width: 5.w,
+                ),
+                right: BorderSide(
+                  color: widget.color,
+                  width: 1.w,
+                ),
+                top: BorderSide(
+                  color: widget.color,
+                  width: 1.w,
+                ),
+                bottom: BorderSide(
+                  color: widget.color,
+                  width: 1.w,
                 ),
               ),
             ),
-          ),
-          Positioned(
-              bottom: 20.h,
-              left: 20.w,
-              child: Icon(
-                widget.isAdmin ? Iconsax.medal_star5 : Iconsax.people5,
-                size: 20.sp,
-                color:
-                    dark ? AppColors.backgroundLight : AppColors.backgroundDark,
-              )),
-          Positioned(
-            bottom: 20.h,
-            right: 20.w,
-            child: Icon(
-              widget.isPrivate ? Icons.lock : Iconsax.global,
-              size: 15.sp,
-              color:
-                  dark ? AppColors.backgroundLight : AppColors.backgroundDark,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: IconButton(
+                        onPressed: () {
+                          widget.onIconTapped!;
+                        },
+                        icon: Icon(
+                          MdiIcons.close,
+                          size: 20.sp,
+                        )),
+                  ),
+                  SizedBox(height: 10.h),
+                  Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border:
+                                Border.all(color: widget.color, width: 2.w)),
+                        child: CircleAvatar(
+                            radius: 30.r,
+                            backgroundImage: widget.groupIcon != null
+                                ? NetworkImage(widget.groupIconUrl!)
+                                : const AssetImage(noUser) as ImageProvider),
+                      ),
+                      SizedBox(width: 10.w),
+                      AutoSizeText(
+                        minFontSize: 16,
+                        maxLines: 1,
+                        widget.groupName,
+                        style: Theme.of(context)
+                            .primaryTextTheme
+                            .titleLarge
+                            ?.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10.h),
+                  Text(
+                    widget.description ?? "No description provided.",
+                    style: Theme.of(context)
+                        .primaryTextTheme
+                        .titleMedium
+                        ?.copyWith(
+                            fontWeight: FontWeight.w400,
+                            color: dark
+                                ? AppColors.backgroundLight.withOpacity(0.7)
+                                : AppColors.backgroundDark.withOpacity(0.7)),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      MembersList(
+                        membersImages: widget.membersImages ?? [],
+                        names: const [
+                          'Alice Guith',
+                          'Bob Openheimer',
+                          'Charlie Kirk',
+                          'David Okoeror',
+                          'Eve Adelaja',
+                          'Frank Lampard',
+                        ],
+                        maxVisible: 3,
+                        isGrid: false,
+                      ),
+                      Text(
+                        '+${(widget.membersImages?.length)} members',
+                        style: Theme.of(context)
+                            .primaryTextTheme
+                            .bodyMedium
+                            ?.copyWith(
+                                color: dark
+                                    ? AppColors.greyDark.withOpacity(0.7)
+                                    : AppColors.greyLight.withOpacity(0.7)),
+                      )
+                    ],
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 20.w),
+                    width: double.infinity,
+                    height: 40.h,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30.r),
+                      color: dark
+                          ? AppColors.greyDark.withOpacity(0.1)
+                          : AppColors.greyLight.withOpacity(0.1),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Icon(MdiIcons.calendarOutline,
+                            size: 18.sp,
+                            color: dark
+                                ? AppColors.greyDark.withOpacity(0.7)
+                                : AppColors.greyLight.withOpacity(0.7)),
+                        SizedBox(width: 10.w),
+                        Text('Created on ${widget.createdAt}',
+                            style: Theme.of(context)
+                                .primaryTextTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                    color: dark
+                                        ? AppColors.greyDark.withOpacity(0.7)
+                                        : AppColors.greyLight
+                                            .withOpacity(0.7))),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 10.h),
+                  ActionButton(
+                    title: 'Join Group',
+                    onTap: () async {
+                      ref.read(groupNotifierProvider.notifier).joinGroup(
+                          uid!,
+                          GroupModel(
+                              id: widget.groupId,
+                              createdAt: DateFormat("dd MMMM yyyy").parse(widget.createdAt!),
+                              groupName: widget.groupName,
+                              groupDescription: widget.description?? '',
+                              isPrivate: widget.isPrivate,
+                              membersCount: widget.membersImages?.length ?? 0,
+                              groupCode: widget.groupCode!,
+                              color: widget.color,
+                              groupIconUrl: widget.groupIconUrl!,
+                              groupIconThumbUrl: widget.groupIconUrl!));
+                      print("Join Group tapped");
+                      _removeOverlay();
+                    },
+                  )
+                ],
+              ),
             ),
           )
-        ],
-      ),
-    );
+        : (widget.isListView!
+            ? GestureDetector(
+                onLongPress: () {
+                  _showGroupOptions(context);
+                },
+                onTap: () {
+                  print("Group ID: ${widget.groupId}");
+
+                  Get.to(
+                    () => AdminTaskScreen(
+                        groupCode: widget.groupCode,
+                        groupId: widget.groupId,
+                        groupName: widget.groupName,
+                        groupIcon: widget.groupIcon,
+                        members: widget.membersImages!.length,
+                        color: widget.color),
+                    transition: Transition.fadeIn,
+                    duration: const Duration(milliseconds: 400),
+                  );
+                },
+                child: Container(
+                    width: double.infinity,
+                    height: 250.h,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30.r),
+                      color: widget.color.withOpacity(0.1),
+                      border: Border(
+                        left: BorderSide(
+                          color: widget.color,
+                          width: 5.w,
+                        ),
+                        right: BorderSide(
+                          color: widget.color,
+                          width: 1.w,
+                        ),
+                        top: BorderSide(
+                          color: widget.color,
+                          width: 1.w,
+                        ),
+                        bottom: BorderSide(
+                          color: widget.color,
+                          width: 1.w,
+                        ),
+                      ),
+                    ),
+                    child: AnimatedContainer(
+                      transform: _isTapped
+                          ? (Matrix4.identity()..scale(0.95))
+                          : Matrix4.identity(),
+                      duration: const Duration(milliseconds: 150),
+                      child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 20.w, vertical: 20.h),
+                          child: Column(
+                            children: [
+                              SizedBox(
+                                height: 70.h,
+                                width: double.infinity,
+                                child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                                color: widget.color,
+                                                width: 2.w)),
+                                        child: CircleAvatar(
+                                            radius: 30.r,
+                                            backgroundImage: widget.groupIcon !=
+                                                    null
+                                                ? FileImage(widget.groupIcon!)
+                                                : const AssetImage(noUser)
+                                                    as ImageProvider),
+                                      ),
+                                      SizedBox(width: 10.w),
+                                      Expanded(
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            AutoSizeText(
+                                              minFontSize: 16,
+                                              maxLines: 1,
+                                              widget.groupName,
+                                              style: Theme.of(context)
+                                                  .primaryTextTheme
+                                                  .titleLarge
+                                                  ?.copyWith(
+                                                      fontWeight:
+                                                          FontWeight.w500),
+                                            ),
+                                            // Text(
+                                            //   widget.admins!.contains(uid):
+                                            //       ? "Admin"
+                                            //       : "Member",
+                                            //   style: Theme.of(context)
+                                            //       .primaryTextTheme
+                                            //       .titleMedium
+                                            //       ?.copyWith(
+                                            //           fontWeight:
+                                            //               FontWeight.w400,
+                                            //           color: dark
+                                            //               ? AppColors
+                                            //                   .backgroundLight
+                                            //                   .withOpacity(0.7)
+                                            //               : AppColors
+                                            //                   .backgroundDark
+                                            //                   .withOpacity(
+                                            //                       0.7)),
+                                            // )
+                                          ],
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        width: 20.w,
+                                      ),
+                                    ]),
+                              ),
+                              SizedBox(height: 10.h),
+                              Expanded(
+                                  child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  StatusCountTile(
+                                      color: widget.color,
+                                      status: 'Active',
+                                      count: 10),
+                                  StatusCountTile(
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                          : AppColors.backgroundDark,
+                                      status: 'Completed',
+                                      count: 10),
+                                  const StatusCountTile(
+                                      color: AppColors.warmRed,
+                                      status: 'Overdue',
+                                      count: 10),
+                                ],
+                              )),
+                              SizedBox(height: 10.h),
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  'Updated about 7 hrs ago',
+                                  style: Theme.of(context)
+                                      .primaryTextTheme
+                                      .bodyMedium
+                                      ?.copyWith(
+                                          color: dark
+                                              ? AppColors.backgroundLight
+                                                  .withOpacity(0.7)
+                                              : AppColors.backgroundDark
+                                                  .withOpacity(0.7)),
+                                ),
+                              )
+                            ],
+                          )),
+                    )),
+              )
+            : GestureDetector(
+                onLongPress: () {
+                  _showGroupOptions(context);
+                },
+                onTap: () {
+                  print("Group ID: ${widget.groupId}");
+
+                  Get.to(
+                    () => AdminTaskScreen(
+                      groupName: widget.groupName,
+                      groupIcon: widget.groupIcon,
+                      members: widget.membersImages!.length,
+                      color: widget.color,
+                      groupId: widget.groupId,
+                    ),
+                    transition: Transition.fadeIn,
+                    duration: const Duration(milliseconds: 400),
+                  );
+                },
+                child: Material(
+                    borderRadius: BorderRadius.circular(30.r),
+                    color: widget.color.withOpacity(0.05),
+                    child: Ink(
+                        width: double.infinity,
+                        height: 400.h,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(30.r),
+                          color: widget.color.withOpacity(0.1),
+                          border: Border(
+                            left: BorderSide(
+                              color: widget.color,
+                              width: 5.w,
+                            ),
+                            right: BorderSide(
+                              color: widget.color,
+                              width: 1.w,
+                            ),
+                            top: BorderSide(
+                              color: widget.color,
+                              width: 1.w,
+                            ),
+                            bottom: BorderSide(
+                              color: widget.color,
+                              width: 1.w,
+                            ),
+                          ),
+                        ),
+                        child: AnimatedContainer(
+                          transform: _isTapped
+                              ? (Matrix4.identity()..scale(0.95))
+                              : Matrix4.identity(),
+                          duration: const Duration(milliseconds: 150),
+                          child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w, vertical: 3.h),
+                              child: Column(
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                            color: widget.color, width: 2.w)),
+                                    child: CircleAvatar(
+                                        radius: 30.r,
+                                        backgroundImage:
+                                            widget.groupIcon != null
+                                                ? FileImage(widget.groupIcon!)
+                                                : const AssetImage(noUser)
+                                                    as ImageProvider),
+                                  ),
+                                  AutoSizeText(
+                                    minFontSize: 8,
+                                    maxFontSize: 14,
+                                    maxLines: 1,
+                                    widget.groupName,
+                                    style: Theme.of(context)
+                                        .primaryTextTheme
+                                        .titleLarge
+                                        ?.copyWith(fontWeight: FontWeight.w500),
+                                  ),
+                                  // Text(
+                                  //   widget.isAdmin! ? "Admin" : "Member",
+                                  //   style: Theme.of(context)
+                                  //       .primaryTextTheme
+                                  //       .titleMedium
+                                  //       ?.copyWith(
+                                  //           fontWeight: FontWeight.w400,
+                                  //           color: dark
+                                  //               ? AppColors.backgroundLight
+                                  //                   .withOpacity(0.7)
+                                  //               : AppColors.backgroundDark
+                                  //                   .withOpacity(0.7)),
+                                  // ),
+                                  SizedBox(height: 5.h),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      StatusCountTile(
+                                          width: 65.w,
+                                          height: 65.w,
+                                          color: widget.color,
+                                          status: 'Active',
+                                          count: 10),
+                                      StatusCountTile(
+                                          width: 65.w,
+                                          height: 65.w,
+                                          color: dark
+                                              ? AppColors.backgroundLight
+                                              : AppColors.backgroundDark,
+                                          status: 'Completed',
+                                          count: 10),
+                                    ],
+                                  ),
+                                  SizedBox(height: 5.h),
+                                  const StatusCountTile(
+                                      width: double.infinity,
+                                      color: AppColors.warmRed,
+                                      status: 'Overdue',
+                                      count: 10),
+                                  SizedBox(height: 5.h),
+                                  Align(
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      'Updated 7 hrs ago',
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                              color: dark
+                                                  ? AppColors.backgroundLight
+                                                      .withOpacity(0.7)
+                                                  : AppColors.backgroundDark
+                                                      .withOpacity(0.7)),
+                                    ),
+                                  )
+                                ],
+                              )),
+                        ))),
+              ));
   }
 }

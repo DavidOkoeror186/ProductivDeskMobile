@@ -6,35 +6,44 @@ import 'package:productiv_mobile/utils/helpers.dart';
 class TimeLeftContainer extends StatelessWidget {
   final int value;
   final String period;
-  const TimeLeftContainer({super.key, required this.value, required this.period});
+  final Color? color;
+  const TimeLeftContainer(
+      {super.key,
+      required this.value,
+      required this.period,
+      required this.color});
 
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     return Container(
-                width: 108.w,
-                height: 110.w,
-                decoration: BoxDecoration(
-                  color: dark ? AppColors.primaryDark : AppColors.primary,
-                  borderRadius: BorderRadius.circular(30.r)
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-                  child: Column(
-                    children: [
-                      Text('$value', style: Theme.of(context).primaryTextTheme.displayLarge?.copyWith(
-                        color: dark ? AppColors.backgroundDark: AppColors.backgroundLight,
-                        fontWeight: FontWeight.bold
-                      ),),
-                     
-                      Text(period, style: Theme.of(context).primaryTextTheme.titleLarge?.copyWith(
-                        color: dark ? AppColors.backgroundDark: AppColors.backgroundLight,
-                        fontWeight: FontWeight.bold
-                      ),),
-                      
-                    ],
-                  ),
-                ),
-              );
+      width: 108.w,
+      height: 110.w,
+      decoration: BoxDecoration(
+          color: color, borderRadius: BorderRadius.circular(30.r)),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+        child: Column(
+          children: [
+            Text(
+              '$value',
+              style: Theme.of(context).primaryTextTheme.displayLarge?.copyWith(
+                  color: dark
+                      ? AppColors.backgroundDark
+                      : AppColors.backgroundLight,
+                  fontWeight: FontWeight.bold),
+            ),
+            Text(
+              period,
+              style: Theme.of(context).primaryTextTheme.titleLarge?.copyWith(
+                  color: dark
+                      ? AppColors.backgroundDark
+                      : AppColors.backgroundLight,
+                  fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

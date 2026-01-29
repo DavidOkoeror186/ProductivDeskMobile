@@ -24,31 +24,29 @@ class AppTextButton extends StatelessWidget {
     final theme = Theme.of(context);
     final dark = HelperFunctions.isDarkMode(context);
     return ConstrainedBox(
-        constraints: BoxConstraints(
-            minHeight: minTouchTargetSize, minWidth: minTouchTargetSize),
-        child: Padding(
-          padding: EdgeInsets.zero,
-          child: MergeSemantics(
-            child: Semantics(
-              button: true,
-              enabled: !isDisabled,
-              child: InkWell(
-                onTap: isDisabled ? null : onPressed,
-                borderRadius: BorderRadius.circular(8.r),
-                child: Padding(
-                    padding: const EdgeInsets.all(5),
-                    child: Text(
-                      title,
-                      style: theme.primaryTextTheme.labelLarge?.copyWith(
-                          color: isDisabled
-                              ? theme.disabledColor
-                              : dark
-                                  ? darkColor
-                                  : lightColor,),
-                    )),
-              ),
-            ),
-          ),
-        ));
+      constraints: BoxConstraints(
+          minHeight: minTouchTargetSize, minWidth: minTouchTargetSize),
+      child: MergeSemantics(
+        child: Semantics(
+          button: true,
+          enabled: !isDisabled,
+          child: InkWell(
+              onTap: isDisabled ? null : onPressed,
+              borderRadius: BorderRadius.circular(8.r),
+              child: Center(
+                child: Text(
+                  title,
+                  style: theme.primaryTextTheme.labelLarge?.copyWith(
+                    color: isDisabled
+                        ? theme.disabledColor
+                        : dark
+                            ? darkColor
+                            : lightColor,
+                  ),
+                ),
+              )),
+        ),
+      ),
+    );
   }
 }

@@ -6,10 +6,10 @@ import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart'
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
-import 'package:productiv_mobile/model/task_model.dart';
-import 'package:productiv_mobile/provider/task_notifiier.dart';
-import 'package:productiv_mobile/provider/todo_notifier.dart';
-import 'package:productiv_mobile/router/get.router.dart';
+import 'package:productiv_mobile/features/tasks/data/models/task_model.dart';
+import 'package:productiv_mobile/features/tasks/data/repositories/task_repository.dart';
+import 'package:productiv_mobile/features/tasks/providers/task_notifier.dart';
+import 'package:productiv_mobile/features/tasks/providers/todo_notifier.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
@@ -20,7 +20,9 @@ import 'package:productiv_mobile/widget/todo_tile.dart';
 import 'package:uuid/uuid.dart';
 
 class AddTask extends ConsumerStatefulWidget {
-  const AddTask({super.key});
+  final String? groupId;
+
+  const AddTask({super.key, this.groupId});
 
   @override
   ConsumerState<AddTask> createState() => _AddTaskState();
@@ -28,12 +30,239 @@ class AddTask extends ConsumerStatefulWidget {
 
 class _AddTaskState extends ConsumerState<AddTask> {
   Color? selectedColor;
+  String? selectedPriority;
   DateTime? startDate;
   DateTime? endDate;
   final titleController = TextEditingController();
   final descriptionController = TextEditingController();
   final uuid = const Uuid();
   final navController = Get.put(NavbarController());
+  OverlayEntry? todoOverlay;
+  OverlayEntry? assigneesOverlay;
+  final TaskRepository _repository = TaskRepository();
+
+  void showTodoOverlay() {
+    final TextEditingController todoNameController = TextEditingController();
+    final dark = HelperFunctions.isDarkMode(context);
+    todoOverlay = OverlayEntry(builder: (context) {
+      return Stack(
+        children: [
+          GestureDetector(
+              onTap: () {
+                _removeOverlay();
+              },
+              child: AnimatedOpacity(
+                opacity: 0.5,
+                duration: const Duration(seconds: 2),
+                child: Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  color: Colors.black,
+                ),
+              )),
+          Center(
+            child: Material(
+              elevation: 4,
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(50.r),
+              child: Container(
+                width: 300.w,
+                height: 260.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(50.r),
+                  color: dark
+                      ? AppColors.backgroundDark
+                      : AppColors.backgroundLight,
+                ),
+                child: Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                  child: Column(
+                    children: [
+                      SizedBox(height: 10.h),
+                      ValueListenableBuilder(
+                          valueListenable: todoNameController,
+                          builder: (context, value, child) {
+                            int count = value.text.length;
+                            return count > 20
+                                ? Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      CustomTextField(
+                                          controller: todoNameController,
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(20)
+                                          ],
+                                          hint: 'Enter Todo...',
+                                          borderColor: dark
+                                              ? AppColors.warmRed
+                                              : AppColors.warmRed
+                                                  .withOpacity(0.5)),
+                                      SizedBox(height: 5.h),
+                                      Text("$count/20 chaacters",
+                                          style: Theme.of(context)
+                                              .primaryTextTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                  color: dark
+                                                      ? AppColors.warmRed
+                                                      : AppColors.warmRed
+                                                          .withOpacity(0.5)))
+                                    ],
+                                  )
+                                : Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      CustomTextField(
+                                          controller: todoNameController,
+                                          hint: 'Enter Todo...',
+                                          borderColor: dark
+                                              ? AppColors.primaryDark
+                                              : AppColors.primary),
+                                      SizedBox(height: 5.h),
+                                      Text("$count/20 chaacters",
+                                          style: Theme.of(context)
+                                              .primaryTextTheme
+                                              .titleMedium
+                                              ?.copyWith(
+                                                  color: dark
+                                                      ? AppColors.greyDark
+                                                          .withOpacity(0.5)
+                                                      : AppColors.greyLight
+                                                          .withOpacity(0.5)
+                                                          .withOpacity(0.5)))
+                                    ],
+                                  );
+                          }),
+                      SizedBox(height: 20.h),
+                      ActionButton(
+                        title: 'Add Todo',
+                        onTap: () {
+                          try {
+                            if (todoNameController.text.isEmpty) {
+                              AppSnackbar.show(context, "Please add a title");
+                              return;
+                            }
+                            if (todoNameController.text.length > 20) {
+                              AppSnackbar.show(context,
+                                  "Your todo name has more than 20 characters. Please reduce it");
+                              return;
+                            }
+                            ref.read(todoNotifierProvider.notifier).addTodo(
+                                TodoModel(
+                                    id: uuid.v7(),
+                                    todoName: todoNameController.text.trim()));
+                            _removeOverlay();
+                          } catch (e) {
+                            AppSnackbar.show(context, "Error adding todo : $e");
+                          }
+                        },
+                      ),
+                      SizedBox(height: 10.h),
+                      ActionButton(
+                          color: dark
+                              ? AppColors.greyDark.withOpacity(0.4)
+                              : AppColors.greyLight.withOpacity(0.4),
+                          title: 'Cancel',
+                          onTap: () {
+                            _removeOverlay();
+                          })
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          )
+        ],
+      );
+    });
+    Overlay.of(context, rootOverlay: true).insert(todoOverlay!);
+  }
+
+  void showAssigneesOverlay() {
+    final dark = HelperFunctions.isDarkMode(context);
+    assigneesOverlay = OverlayEntry(builder: (context) {
+      return Stack(
+        children: [
+          GestureDetector(
+              onTap: () {
+                _removeOverlay();
+              },
+              child: AnimatedOpacity(
+                opacity: 0.5,
+                duration: const Duration(seconds: 2),
+                child: Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  color: Colors.black,
+                ),
+              )),
+          Center(
+            child: Container(
+              width: 400.w,
+              height: 500.h,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30.r),
+                  color: dark
+                      ? AppColors.backgroundDark
+                      : AppColors.backgroundLight,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.5),
+                      blurRadius: 2,
+                      spreadRadius: 3,
+                      offset: const Offset(0, 5),
+                    )
+                  ]),
+              child: Padding(
+                  padding:
+                      EdgeInsets.only(left: 20.w, right: 20.w, bottom: 5.h),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        SizedBox(height: 20.h),
+                        CustomTextField(
+                          borderColor:
+                              dark ? AppColors.primaryDark : AppColors.primary,
+                          height: 60.h,
+                          hint: 'Search contributors...',
+                        ),
+                        SizedBox(height: 20.h),
+                        Container(
+                          width: double.infinity,
+                          height: 320.h,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(30.r),
+                              border: Border.all(
+                                  color: dark
+                                      ? AppColors.greyDark
+                                      : AppColors.greyLight)),
+                        ),
+                        SizedBox(height: 20.h),
+                        ActionButton(
+                            title: 'Invite',
+                            onTap: () {
+                              _removeOverlay();
+                            })
+                      ],
+                    ),
+                  )),
+            ),
+          )
+        ],
+      );
+    });
+    Overlay.of(context, rootOverlay: true).insert(assigneesOverlay!);
+  }
+
+  void _removeOverlay() {
+    todoOverlay?.remove();
+    todoOverlay = null;
+    assigneesOverlay?.remove();
+    assigneesOverlay = null;
+  }
 
   String _formatDate(DateTime? date) {
     if (date == null) return 'Select Date';
@@ -71,7 +300,8 @@ class _AddTaskState extends ConsumerState<AddTask> {
         theme: _getThemeForDatePicker(), onConfirm: (DateTime selectedDate) {
       setState(() {
         startDate = selectedDate;
-        if (endDate != null && endDate!.isBefore(selectedDate)) {
+        if (endDate != null &&
+            (endDate!.isBefore(selectedDate) || endDate! == selectedDate)) {
           endDate = selectedDate.add(const Duration(days: 1));
         }
       });
@@ -129,24 +359,15 @@ class _AddTaskState extends ConsumerState<AddTask> {
         systemNavigationBarIconBrightness:
             dark ? Brightness.light : Brightness.dark));
     final List<Color> colors = [
-      dark ? AppColors.dustyRoseDark : AppColors.dustyRoseLight,
-      dark ? AppColors.oliveMistDark : AppColors.oliveMistLight,
-      dark ? AppColors.dustyLavenderDark : AppColors.dustyLavenderLight,
-      dark ? AppColors.warmSandDark : AppColors.warmSandLight,
-      dark ? AppColors.mutedCoralDark : AppColors.mutedCoralLight,
-      dark ? AppColors.softSageDark : AppColors.softSageLight,
-      dark ? AppColors.hazyBlueDark : AppColors.hazyBlueLight,
-      dark ? AppColors.fadedMauveDark : AppColors.fadedMauveLight,
-      dark ? AppColors.powderMintDark : AppColors.powderMintLight,
-      dark ? AppColors.palePeachDark : AppColors.palePeachLight,
-      dark ? AppColors.cocoaMistDark : AppColors.cocoaMistLight,
-      dark ? AppColors.mistyLilacDark : AppColors.mistyLilacLight,
-      dark ? AppColors.duskyTealDark : AppColors.duskyTealLight,
-      dark ? AppColors.smokyPlumDark : AppColors.smokyPlumLight,
-      dark ? AppColors.dustBlueDark : AppColors.dustBlueLight,
-      dark ? AppColors.paleButterDark : AppColors.paleButterLight,
-      dark ? AppColors.frostedLeafDark : AppColors.frostedLeafLight,
-      dark ? AppColors.creamClayDark : AppColors.creamClayLight,
+      dark ? AppColors.taskNeutralDark : AppColors.taskNeutralLight,
+      dark ? AppColors.taskBlueDark : AppColors.taskBlueLight,
+      dark ? AppColors.taskGreenDark : AppColors.taskGreenLight,
+      dark ? AppColors.taskOrangeDark : AppColors.taskOrangeLight,
+      dark ? AppColors.taskRedDark : AppColors.taskRedLight,
+      dark ? AppColors.taskPurpleDark : AppColors.taskPurpleLight,
+      dark ? AppColors.taskTealDark : AppColors.taskTealLight,
+      dark ? AppColors.taskIndigoDark : AppColors.taskIndigoLight,
+      dark ? AppColors.taskPinkDark : AppColors.taskPinkLight,
     ];
     return Scaffold(
       body: SafeArea(
@@ -345,10 +566,64 @@ class _AddTaskState extends ConsumerState<AddTask> {
                               fontWeight: FontWeight.w500),
                     ),
                     SizedBox(height: 10.h),
-                    CustomTextField(
-                        controller: titleController,
-                        borderRadius: BorderRadius.circular(20.r),
-                        hint: 'Enter Task Title'),
+                    ValueListenableBuilder(
+                        valueListenable: titleController,
+                        builder: (context, value, child) {
+                          int count = value.text.length;
+                          return count > 20
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CustomTextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(20)
+                                        ],
+                                        borderColor: dark
+                                            ? AppColors.warmRed
+                                            : AppColors.warmRed
+                                                .withOpacity(0.5),
+                                        controller: titleController,
+                                        borderRadius:
+                                            BorderRadius.circular(20.r),
+                                        hint: 'Enter Task Title'),
+                                    SizedBox(height: 10.h),
+                                    Text(
+                                      "$count/20 characters",
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                              color: dark
+                                                  ? AppColors.warmRed
+                                                  : AppColors.warmRed
+                                                      .withOpacity(0.5)),
+                                    )
+                                  ],
+                                )
+                              : Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CustomTextField(
+                                        controller: titleController,
+                                        borderRadius:
+                                            BorderRadius.circular(20.r),
+                                        hint: 'Enter Task Title'),
+                                    SizedBox(height: 10.h),
+                                    Text(
+                                      "${value.text.length}/20 characters",
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                              color: dark
+                                                  ? AppColors.greyDark
+                                                      .withOpacity(0.5)
+                                                  : AppColors.greyLight
+                                                      .withOpacity(0.5)),
+                                    ),
+                                  ],
+                                );
+                        }),
                     SizedBox(height: 30.h),
                     Text(
                       'Description',
@@ -363,12 +638,68 @@ class _AddTaskState extends ConsumerState<AddTask> {
                               fontWeight: FontWeight.w500),
                     ),
                     SizedBox(height: 10.h),
-                    CustomTextField(
-                        controller: descriptionController,
-                        borderRadius: BorderRadius.circular(20.r),
-                        hint: 'Enter task desctiption',
-                        maxLines: 15,
-                        height: 200.h),
+                    ValueListenableBuilder(
+                        valueListenable: descriptionController,
+                        builder: (context, value, child) {
+                          int count = value.text.length;
+                          return count > 200
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CustomTextField(
+                                        inputFormatters: [
+                                          LengthLimitingTextInputFormatter(200)
+                                        ],
+                                        borderColor: dark
+                                            ? AppColors.warmRed
+                                            : AppColors.warmRed
+                                                .withOpacity(0.5),
+                                        controller: descriptionController,
+                                        borderRadius:
+                                            BorderRadius.circular(20.r),
+                                        hint: 'Enter task desctiption',
+                                        maxLines: 15,
+                                        height: 200.h),
+                                    SizedBox(height: 10.h),
+                                    Text(
+                                      "$count/200 characters",
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                              color: dark
+                                                  ? AppColors.warmRed
+                                                  : AppColors.warmRed
+                                                      .withOpacity(0.5)),
+                                    ),
+                                  ],
+                                )
+                              : Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CustomTextField(
+                                        controller: descriptionController,
+                                        borderRadius:
+                                            BorderRadius.circular(20.r),
+                                        hint: 'Enter task description',
+                                        maxLines: 15,
+                                        height: 200.h),
+                                    SizedBox(height: 10.h),
+                                    Text(
+                                      "${value.text.length}/200 characters",
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                              color: dark
+                                                  ? AppColors.greyDark
+                                                      .withOpacity(0.5)
+                                                  : AppColors.greyLight
+                                                      .withOpacity(0.5)),
+                                    ),
+                                  ],
+                                );
+                        }),
                     SizedBox(height: 30.h),
                     Text(
                       'To do List',
@@ -387,7 +718,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                       alignment: Alignment.centerRight,
                       child: CustomIconButton(
                         onPressed: () {
-                          Get.toNamed(AppRouter.addTodo);
+                          showTodoOverlay();
                         },
                         icon: Icon(
                           CupertinoIcons.add,
@@ -402,17 +733,21 @@ class _AddTaskState extends ConsumerState<AddTask> {
                     SizedBox(height: 10.h),
                     Column(
                       children: todoNotifier.map((todo) {
-                      return Column(
-                        children: [
-                          TodoTile(todoTitle: todo.todoName!, todoId: todo.id!,),
-                          SizedBox(height: 10.h)
-                        ],
-                      );
-                    }).toList(),
+                        return Column(
+                          children: [
+                            TodoTile(
+                              enabled: false,
+                              todoTitle: todo.todoName!,
+                              todoId: todo.id!,
+                            ),
+                            SizedBox(height: 10.h)
+                          ],
+                        );
+                      }).toList(),
                     ),
                     SizedBox(height: 70.h),
                     Text(
-                      'Repeat',
+                      'Priority',
                       style: Theme.of(context)
                           .primaryTextTheme
                           .titleMedium
@@ -426,16 +761,16 @@ class _AddTaskState extends ConsumerState<AddTask> {
                     SizedBox(height: 10.h),
                     Padding(
                       padding: EdgeInsets.only(right: 150.w),
-                      child: const CustomDropdown(
-                        items: [
-                          'No repeat',
-                          'Once a day',
-                          'Once a week',
-                          'Once a month',
-                          'Once a year',
-                          'Others'
+                      child: CustomDropdown(
+                        items: const [
+                          'Critical',
+                          'High',
+                          'Medium',
+                          'Low',
                         ],
-                        title: 'Select an Interval',
+                        onChanged: (String value) => setState(() {
+                          selectedPriority = value;
+                        }),
                       ),
                     ),
                     SizedBox(height: 30.h),
@@ -456,7 +791,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                       alignment: Alignment.centerRight,
                       child: CustomIconButton(
                         onPressed: () {
-                          Get.toNamed(AppRouter.addContributors);
+                          showAssigneesOverlay();
                         },
                         icon: Icon(
                           CupertinoIcons.add,
@@ -483,14 +818,14 @@ class _AddTaskState extends ConsumerState<AddTask> {
                     ),
                     SizedBox(height: 10.h),
                     SizedBox(
-                      height: 350.h,
+                      height: 150.h,
                       child: GridView.count(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         crossAxisCount: 5,
                         crossAxisSpacing: 20,
                         mainAxisSpacing: 20,
-                        children: List.generate(18, (index) {
+                        children: List.generate(9, (index) {
                           final Color color = colors[index];
                           return GestureDetector(
                             onTap: () {
@@ -519,8 +854,15 @@ class _AddTaskState extends ConsumerState<AddTask> {
                     SizedBox(height: 30.h),
                     ActionButton(
                       onTap: () {
+                        print('Creating Task...');
                         if (titleController.text.isEmpty) {
                           AppSnackbar.show(context, "Please add a title");
+                          return;
+                        }
+                        if (titleController.text.length > 20 ||
+                            descriptionController.text.length > 200) {
+                          AppSnackbar.show(
+                              context, "Reduce title of description text ");
                           return;
                         }
                         if (descriptionController.text.isEmpty) {
@@ -528,21 +870,51 @@ class _AddTaskState extends ConsumerState<AddTask> {
                               "Please add a short descritption of your task");
                           return;
                         }
+                        if (todoNotifier.isEmpty) {
+                          AppSnackbar.show(context, "Add a todo");
+                          return;
+                        }
 
-                        ref.read(taskNotifierProvider.notifier).addTask(
-                            TaskModel(
-                                id: uuid.v7(),
-                                title: titleController.text.trim(),
-                                description: descriptionController.text.trim(),
-                                color: selectedColor ??
-                                    (dark
-                                        ? AppColors.backgroundLight
-                                        : AppColors.backgroundDark),
-                                startDate: startDate!,
-                                endDate: endDate!,
-                                todoCount: todoNotifier.length, todoList: todoNotifier.toList()));
-                        AppSnackbar.show(context, "Task created successfully");
-                        Get.back();
+                        if (selectedPriority == null) {
+                          AppSnackbar.show(context, "No task prioity",
+                              undo: true,
+                              title: 'Set to Critical',
+                              onPressed: () => setState(() {
+                                    selectedPriority = 'Critical';
+                                    AppSnackbar.show(
+                                        context, "Priority set to 'Critical'");
+                                  }));
+                          return;
+                        }
+
+                        final id = _repository.generateTaskId();
+                        ref
+                            .read(taskNotifierProvider.notifier)
+                            .addTask(TaskModel(
+                              groupId: widget.groupId,
+                              id: id,
+                              title: titleController.text.trim(),
+                              description: descriptionController.text.trim(),
+                              color: selectedColor ??
+                                  (dark
+                                      ? AppColors.backgroundLight
+                                      : AppColors.backgroundDark),
+                              startDate: startDate!,
+                              endDate: endDate!,
+                              completedAt: DateTime.now(),
+                              todoCount: todoNotifier.length,
+                              todoList: todoNotifier.toList(),
+                              createdAt: DateTime.now(),
+                              priority: selectedPriority,
+                              updatedAt: DateTime.now(),
+                            ));
+                        print(
+                            'Task Created: ${titleController.text.trim()}, Priority: $selectedPriority, Todos: ${todoNotifier.length}');
+
+                        
+                      Get.back(
+                    
+                      );
                       },
                       title: 'Create Task',
                     ),

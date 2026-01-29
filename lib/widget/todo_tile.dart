@@ -7,54 +7,81 @@ import 'package:productiv_mobile/utils/helpers.dart';
 class TodoTile extends StatefulWidget {
   final String todoTitle;
   final String todoId;
-  const TodoTile({super.key, required this.todoTitle, required this.todoId});
+  final Color? todoColor;
+  final VoidCallback? onTap;
+  final bool? isSelected;
+  final bool enabled;
+  const TodoTile(
+      {super.key,
+      required this.todoTitle,
+      this.todoColor,
+      this.isSelected,
+      this.onTap,
+      required this.todoId,
+      required this.enabled});
 
   @override
   State<TodoTile> createState() => _TodoTileState();
 }
 
 class _TodoTileState extends State<TodoTile> {
-     bool isSelected= false;
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
-    return InkWell(
-      radius: 60.r,
-      onTap: (){
-        setState(() {
-          isSelected = !isSelected;
-        });
-      },
-child: Container(
-        width: double.infinity,
-        height: 70.h,
-        decoration: BoxDecoration(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(30.r),
-          border: Border.all(
-            color: dark
-                ? AppColors.primaryDark.withOpacity(0.3)
-                : AppColors.primary.withOpacity(0.2),
-          ),
-        ),
-        child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                AutoSizeText(
+
+    return widget.enabled
+        ? InkWell(
+            radius: 60.r,
+            onTap: widget.onTap!,
+            child: Container(
+                width: double.infinity,
+                height: 70.h,
+                decoration: BoxDecoration(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(30.r),
+                  border: Border.all(color: widget.todoColor!.withOpacity(0.2)),
+                ),
+                child: Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        AutoSizeText(
+                          widget.todoTitle,
+                          maxLines: 1,
+                          style: Theme.of(context).primaryTextTheme.titleMedium,
+                        ),
+                        Icon(
+                          widget.isSelected!
+                              ? Icons.radio_button_checked
+                              : Icons.radio_button_off_outlined,
+                          color: widget.todoColor,
+                          size: 28.sp,
+                        ),
+                      ],
+                    ))))
+        : Container(
+            width: double.infinity,
+            height: 70.h,
+            decoration: BoxDecoration(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(30.r),
+              border: Border.all(
+                  color: dark
+                      ? AppColors.primaryDark.withOpacity(0.2)
+                      : AppColors.primary.withOpacity(0.2)),
+            ),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: AutoSizeText(
                   widget.todoTitle,
                   maxLines: 1,
                   style: Theme.of(context).primaryTextTheme.titleMedium,
                 ),
-                Icon(
-                 
-                 isSelected ? Icons.radio_button_checked : Icons.radio_button_off_outlined,
-                  color: dark ? AppColors.primaryDark : AppColors.primary,
-                  size: 28.sp,
-                ),
-              ],
-            )))
-    );
+              ),
+            ));
   }
 }

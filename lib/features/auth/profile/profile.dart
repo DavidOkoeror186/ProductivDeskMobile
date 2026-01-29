@@ -6,17 +6,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
-import 'package:productiv_mobile/provider/profile_notifier.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
+import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/customdropdown.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
-  
   const ProfilePage({super.key});
 
   @override
@@ -145,11 +144,11 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                                   horizontal: 20.w, vertical: 12.h),
                               child: Column(
                                 children: [
-                                  Icon(LucideIcons.camera,
+                                  Icon(MdiIcons.cameraOutline,
                                       color: dark
                                           ? AppColors.backgroundLight
                                           : AppColors.backgroundDark),
-                                          SizedBox(height: 20.h),
+                                  SizedBox(height: 20.h),
                                   Text('Camera',
                                       style: Theme.of(context)
                                           .primaryTextTheme
@@ -184,7 +183,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                                   horizontal: 20.w, vertical: 12.h),
                               child: Column(
                                 children: [
-                                  Icon(LucideIcons.image,
+                                  Icon(MdiIcons.imageOutline,
                                       color: dark
                                           ? AppColors.backgroundLight
                                           : AppColors.backgroundDark),
@@ -210,7 +209,6 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    final profileNotifier = ref.watch(profileNotifierProvider);
     final navController = Get.put(NavbarController());
     final dark = HelperFunctions.isDarkMode(context);
     List<String> countryItem = [
@@ -425,7 +423,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        navController.updateIndex(3);
+                        navController.updateIndex(2);
                         Get.back();
                       },
                       child: Icon(CupertinoIcons.arrow_left,
@@ -464,13 +462,10 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                                   horizontal: 100.w,
                                 ),
                                 child: CircleAvatar(
-                                  radius: 70.r,
-                                  backgroundImage: selectedImage != null
-                                      ? FileImage(selectedImage!)
-                                      : (profileNotifier.isNotEmpty && profileNotifier.first.profilePhoto != null
-                                          ? FileImage(profileNotifier.first.profilePhoto!)
-                                          : null),
-                                ),
+                                    radius: 70.r,
+                                    backgroundImage: selectedImage != null
+                                        ? FileImage(selectedImage!)
+                                        : const AssetImage(noUser)),
                               ),
                               Positioned(
                                   top: 95.h,
@@ -501,8 +496,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                                         },
                                         child: Center(
                                           child: Icon(
-                                            CupertinoIcons.pen,
-                                            size: 26,
+                                            MdiIcons.cameraOutline,
+                                            size: 26.sp,
                                             color: dark
                                                 ? AppColors.backgroundDark
                                                 : AppColors.backgroundLight,
@@ -549,24 +544,6 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                             controller: _phoneNumberController,
                             keyboardType: const TextInputType.numberWithOptions(
                                 decimal: false),
-                          ),
-                          SizedBox(height: 30.h),
-                          Text(
-                            'Profession',
-                            style: Theme.of(context)
-                                .primaryTextTheme
-                                .titleMedium
-                                ?.copyWith(
-                                    color: dark
-                                        ? AppColors.primaryDark
-                                        : AppColors.primary,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w500),
-                          ),
-                          SizedBox(height: 10.h),
-                          CustomTextField(
-                            height: 55.h,
-                            hint: 'Enter profession',
                           ),
                           SizedBox(height: 30.h),
                           Text(

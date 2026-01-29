@@ -10,12 +10,14 @@ class CustomDropdown extends StatefulWidget {
   final double? width;
   final Function(String)? onChanged;
   final bool topTitle;
+  final double? borderWidth;
 
   const CustomDropdown({
     super.key,
     required this.items,
     this.title,
     this.width,
+    this.borderWidth,
     this.onChanged,
     this.topTitle = false,
   });
@@ -49,7 +51,10 @@ class _CustomDropdownState extends State<CustomDropdown> {
           color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: dark ? AppColors.greyLight : AppColors.greyDark,
+            width: widget.borderWidth ?? 1.w,
+            color: dark
+                ? AppColors.greyDark.withOpacity(0.4)
+                : AppColors.greyLight.withOpacity(0.4),
           ),
         ),
         child: Center(
@@ -68,8 +73,11 @@ class _CustomDropdownState extends State<CustomDropdown> {
         color: dark ? AppColors.backgroundDark : AppColors.backgroundLight,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: dark ? AppColors.greyLight : AppColors.greyDark,
-        ),
+            width: widget.borderWidth ?? 1.w,
+            color: dark
+                ? AppColors.greyDark.withOpacity(0.4)
+                : AppColors.greyLight.withOpacity(0.4),
+          ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,8 +116,8 @@ class _CustomDropdownState extends State<CustomDropdown> {
                   icon: Icon(
                     Icons.arrow_drop_down,
                     color: dark
-                        ? AppColors.backgroundLight
-                        : AppColors.backgroundDark,
+                        ? AppColors.greyDark.withOpacity(0.4)
+                        : AppColors.greyLight.withOpacity(0.4),
                   ),
                 ),
                 value: selectedValue,

@@ -1,13 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
 import 'package:productiv_mobile/features/group/groups_page.dart';
 import 'package:productiv_mobile/features/home/views/homescreen.dart';
-import 'package:productiv_mobile/features/auth/profile/me_page.dart';
+import 'package:productiv_mobile/features/auth/profile/account.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 
@@ -24,7 +23,7 @@ class _NavbarState extends State<Navbar> {
   final appScreens = [
     const Homescreen(),
     const GroupsPage(),
-    const MePage(),
+    const AccountPage(),
   ];
 
   @override
@@ -43,7 +42,7 @@ class _NavbarState extends State<Navbar> {
     return Obx(() => Scaffold(
           body: appScreens[navController.selectedIndex.value],
           bottomNavigationBar: Container(
-            height: 60.h, 
+            height: 50.h, 
               decoration: BoxDecoration(
                   border: Border(
                       top: BorderSide(
@@ -54,7 +53,7 @@ class _NavbarState extends State<Navbar> {
               child: NavigationBarTheme(
                 data: const NavigationBarThemeData(
                   indicatorColor: Colors.transparent,
-                  indicatorShape: CircleBorder(),
+                 
                 ),
                 child: NavigationBar(
                     onDestinationSelected: (index) {
@@ -69,10 +68,10 @@ class _NavbarState extends State<Navbar> {
                       NavigationDestination(
                         icon: Icon(
                           navController.selectedIndex.value == 0
-                              ? Iconsax.home5
-                              : Iconsax.home_1,
+                              ? MdiIcons.home
+                              : MdiIcons.homeOutline,
                           size:
-                              navController.selectedIndex.value == 0 ? 35 : 25,
+                              navController.selectedIndex.value == 0 ? 30 : 25,
                           color: navController.selectedIndex.value == 0
                               ? dark
                                   ? AppColors.primaryDark
@@ -86,10 +85,11 @@ class _NavbarState extends State<Navbar> {
                       NavigationDestination(
                         icon: Icon(
                           navController.selectedIndex.value == 1
-                              ? Iconsax.people5
-                              : Iconsax.people,
+                              ? MdiIcons.accountGroup
+                              : MdiIcons.accountGroupOutline,
+                            
                           size:
-                              navController.selectedIndex.value == 1 ? 35 : 25,
+                              navController.selectedIndex.value == 1 ? 30 : 25,
                           color: navController.selectedIndex.value == 1
                               ? dark
                                   ? AppColors.primaryDark
@@ -104,10 +104,10 @@ class _NavbarState extends State<Navbar> {
                       NavigationDestination(
                         icon: Icon(
                           navController.selectedIndex.value == 2
-                              ? CupertinoIcons.person_fill
-                              : Iconsax.user,
+                              ? MdiIcons.account
+                              : MdiIcons.accountOutline,
                           size:
-                              navController.selectedIndex.value == 2? 35 : 25,
+                              navController.selectedIndex.value == 2? 30 : 25,
                           color: navController.selectedIndex.value == 2
                               ? dark
                                   ? AppColors.primaryDark
@@ -116,7 +116,7 @@ class _NavbarState extends State<Navbar> {
                                   ? AppColors.secondaryDark
                                   : AppColors.backgroundDark,
                         ),
-                        label: 'Me',
+                        label: 'Account',
                       ),
                     ]),
               )),

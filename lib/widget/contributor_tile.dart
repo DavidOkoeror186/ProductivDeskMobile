@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 
 class ContributorTile extends StatefulWidget {
- 
-  const ContributorTile({super.key});
+  final Color color;
+
+  const ContributorTile({super.key, required this.color});
 
   @override
   State<ContributorTile> createState() => _ContributorTileState();
 }
 
 class _ContributorTileState extends State<ContributorTile> {
-     bool isSelected= false;
+  bool isSelected = false;
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
@@ -23,11 +23,7 @@ class _ContributorTileState extends State<ContributorTile> {
         decoration: BoxDecoration(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(30.r),
-          border: Border.all(
-            color: dark
-                ? AppColors.primaryDark.withOpacity(0.3)
-                : AppColors.primary.withOpacity(0.2),
-          ),
+          border: Border.all(color: widget.color.withOpacity(0.2)),
         ),
         child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
@@ -42,15 +38,16 @@ class _ContributorTileState extends State<ContributorTile> {
                   borderRadius: BorderRadius.circular(30.r),
                   splashFactory: InkRipple.splashFactory,
                   radius: 60.r,
-                  onTap: (){
-                    setState((){
+                  onTap: () {
+                    setState(() {
                       isSelected = !isSelected;
                     });
                   },
                   child: Icon(
-                   
-                   isSelected ? Icons.notifications_active : Icons.notifications,
-                    color: dark ? AppColors.primaryDark : AppColors.primary,
+                    isSelected
+                        ? Icons.notifications_active
+                        : Icons.notifications,
+                    color: widget.color,
                     size: 28.sp,
                   ),
                 ),

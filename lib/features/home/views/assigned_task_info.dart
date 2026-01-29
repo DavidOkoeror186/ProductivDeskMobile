@@ -1,36 +1,46 @@
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
-import 'package:productiv_mobile/model/task_model.dart';
+import 'package:productiv_mobile/features/tasks/data/models/task_model.dart';
+import 'package:productiv_mobile/features/tasks/providers/task_notifier.dart';
+import 'package:productiv_mobile/features/tasks/providers/todo_notifier.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/contributor_tile.dart';
+import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/time_left_container.dart';
 import 'package:productiv_mobile/widget/todo_tile.dart';
 
-class AssignedTaskInfo extends StatefulWidget {
+class AssignedTaskInfo extends ConsumerStatefulWidget {
   final String taskTitle;
+  final String taskId;
   final String taskDescription;
   final DateTime? startDate;
   final DateTime? endDate;
+  final Color? taskColor;
+  final String groupId;
   final List<TodoModel>? todoList;
 
   const AssignedTaskInfo({
     super.key,
     required this.taskTitle,
+    required this.taskColor,
+    required this.taskId,
     required this.taskDescription,
+    required this.groupId,
     required this.startDate,
     required this.endDate,
     required this.todoList,
   });
 
   @override
-  State<AssignedTaskInfo> createState() => _AssignedTaskInfoState();
+  ConsumerState<AssignedTaskInfo> createState() => _AssignedTaskInfoState();
 }
 
-class _AssignedTaskInfoState extends State<AssignedTaskInfo> {
+class _AssignedTaskInfoState extends ConsumerState<AssignedTaskInfo> {
   String _formatDate(DateTime date) {
     const months = [
       "",
@@ -50,14 +60,20 @@ class _AssignedTaskInfoState extends State<AssignedTaskInfo> {
     return "${date.day} ${months[date.month]} ${date.year}";
   }
 
-  // int getMonthDayHourDifference(DateTime start, DateTime end){
-  //   final totalDays = end.difference(start).inDays;qz
-  // }
+  // final todoNotifier = ref.watch(todoNotifierProvider);
+  final Set<String> completedTodos = {};
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final navController = Get.put(NavbarController());
     final dark = HelperFunctions.isDarkMode(context);
+    final totalTodos = widget.todoList?.length ?? 0;
+    final progress = totalTodos == 0 ? 0.0 : completedTodos.length / totalTodos;
+
     return Scaffold(
         backgroundColor:
             dark ? AppColors.backgroundDark : AppColors.backgroundLight,
@@ -74,16 +90,14 @@ class _AssignedTaskInfoState extends State<AssignedTaskInfo> {
                         AutoSizeText(
                           minFontSize: 10,
                           maxFontSize: 28,
-                            widget.taskTitle,
-                            style: Theme.of(context)
-                                .primaryTextTheme
-                                .headlineLarge
-                                ?.copyWith(
-                                    color: dark
-                                        ? AppColors.primaryDark
-                                        : AppColors.primary,
-                                    fontWeight: FontWeight.bold),
-                          ),
+                          widget.taskTitle,
+                          style: Theme.of(context)
+                              .primaryTextTheme
+                              .headlineLarge
+                              ?.copyWith(
+                                  color: widget.taskColor,
+                                  fontWeight: FontWeight.bold),
+                        ),
                         SizedBox(width: 30.w),
                         GestureDetector(
                           onTap: () {
@@ -148,27 +162,28 @@ class _AssignedTaskInfoState extends State<AssignedTaskInfo> {
                   SizedBox(height: 20.h),
                   Row(
                     children: [
-                     const TimeLeftContainer(
-                          period: 'month',
-                          value: 8),
+                      TimeLeftContainer(
+                          color: widget.taskColor, period: 'month', value: 8),
                       Container(
                         width: 10.w,
                         height: 3.h,
-                        decoration: BoxDecoration(
-                            color: dark
-                                ? AppColors.primaryDark
-                                : AppColors.primary),
+                        decoration: BoxDecoration(color: widget.taskColor),
                       ),
-                      const TimeLeftContainer(value: 12, period: 'days'),
+                      TimeLeftContainer(
+                        value: 12,
+                        period: 'days',
+                        color: widget.taskColor,
+                      ),
                       Container(
                         width: 10.w,
                         height: 3.h,
-                        decoration: BoxDecoration(
-                            color: dark
-                                ? AppColors.primaryDark
-                                : AppColors.primary),
+                        decoration: BoxDecoration(color: widget.taskColor),
                       ),
-                      const TimeLeftContainer(value: 18, period: 'hours'),
+                      TimeLeftContainer(
+                        value: 18,
+                        period: 'hours',
+                        color: widget.taskColor,
+                      ),
                     ],
                   ),
                   SizedBox(height: 20.h),
@@ -179,15 +194,13 @@ class _AssignedTaskInfoState extends State<AssignedTaskInfo> {
                           ?.copyWith(
                             fontSize: 20.sp,
                           )),
-                  Expanded(
-                    child: AutoSizeText(
-                        textAlign: TextAlign.start,
-                        widget.taskDescription,
-                        style: Theme.of(context)
-                            .primaryTextTheme
-                            .titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w400)),
-                  ),
+                  AutoSizeText(
+                      textAlign: TextAlign.start,
+                      widget.taskDescription,
+                      style: Theme.of(context)
+                          .primaryTextTheme
+                          .titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w400)),
                   SizedBox(
                     height: 20.h,
                   ),
@@ -208,29 +221,25 @@ class _AssignedTaskInfoState extends State<AssignedTaskInfo> {
                         children: [
                           Container(
                             width: double.infinity,
-                            height: 25.h,
+                            height: 15.h,
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(20.r)),
                             child: LinearProgressIndicator(
                               borderRadius: BorderRadius.circular(20.r),
-                              value: 0.8,
-                              backgroundColor: dark
-                                  ? AppColors.primaryDark.withOpacity(0.2)
-                                  : AppColors.primary.withOpacity(0.2),
+                              value: progress,
+                              backgroundColor:
+                                  widget.taskColor!.withOpacity(0.5),
                               valueColor: AlwaysStoppedAnimation<Color>(
-                                dark
-                                    ? AppColors.primaryDark
-                                    : AppColors.primary,
-                              ),
+                                  widget.taskColor!),
                             ),
                           ),
                           Positioned(
-                              top: 0.h,
                               right: 160.w,
-                              child: Text('80%',
+                              child: Text(
+                                  '${(progress * 100).toStringAsFixed(0)}%',
                                   style: Theme.of(context)
                                       .primaryTextTheme
-                                      .titleMedium
+                                      .titleSmall
                                       ?.copyWith(
                                           color: dark
                                               ? AppColors.backgroundDark
@@ -247,7 +256,28 @@ class _AssignedTaskInfoState extends State<AssignedTaskInfo> {
                       ...widget.todoList!.map((todo) {
                         return Column(
                           children: [
-                            TodoTile(todoTitle: todo.todoName!, todoId: todo.id!,),
+                            TodoTile(
+                              enabled: true,
+                              onTap: () {
+                                setState(() {
+                                  if (!completedTodos.contains(todo.id)) {
+                                    ref
+                                        .read(todoNotifierProvider.notifier)
+                                        .addToCompleted(todo.id!);
+                                    completedTodos.add(todo.id!);
+                                  } else {
+                                    ref
+                                        .read(todoNotifierProvider.notifier)
+                                        .removeFromCompleted(todo.id!);
+                                    completedTodos.remove(todo.id!);
+                                  }
+                                });
+                              },
+                              isSelected: completedTodos.contains(todo.id),
+                              todoColor: widget.taskColor!,
+                              todoTitle: todo.todoName!,
+                              todoId: todo.id!,
+                            ),
                             SizedBox(height: 20.h)
                           ],
                         );
@@ -258,7 +288,32 @@ class _AssignedTaskInfoState extends State<AssignedTaskInfo> {
                               .titleMedium
                               ?.copyWith(fontSize: 20.sp)),
                       SizedBox(height: 10.h),
-                      const ContributorTile(),
+                      ContributorTile(
+                        color: widget.taskColor!,
+                      ),
+                      SizedBox(height: 20.h),
+                      ActionButton(
+                          onTap: () {
+                            if (progress != 1) Get.back();
+                            try {
+                              ref
+                                  .read(taskNotifierProvider.notifier)
+                                  .updateTaskField(
+                                      widget.taskId, widget.groupId, {
+                                "completed": true,
+                                "completedAt": FieldValue.serverTimestamp(),
+                                "updatedAt": FieldValue.serverTimestamp(),
+                              });
+                            } catch (e) {
+                              AppSnackbar.show(context, "error : $e");
+                            }
+                          },
+                          title: progress != 1 ? "Continue" : "Done",
+                          color: progress != 1
+                              ? widget.taskColor
+                              : (dark
+                                  ? AppColors.successDark
+                                  : AppColors.successLight))
                     ],
                   )
                 ],

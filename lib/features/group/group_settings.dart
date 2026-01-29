@@ -1,36 +1,199 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
+import 'package:productiv_mobile/features/group/view_members.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
-import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
-import 'package:productiv_mobile/widget/customdropdown.dart';
+import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 
 class GroupSettingsPage extends StatefulWidget {
-  const GroupSettingsPage({super.key});
+  final String groupName;
+  final Color groupColor;
+  final String groupCode;
+  const GroupSettingsPage(
+      {super.key,
+      required this.groupName,
+      required this.groupCode,
+      required this.groupColor});
 
   @override
   State<GroupSettingsPage> createState() => _GroupSettingsPageState();
 }
 
 class _GroupSettingsPageState extends State<GroupSettingsPage> {
-  @override
-  bool isPrivate = true;
-  bool isSelected = false;
+  OverlayEntry? _deleteOverlay;
+  final ImagePicker _picker = ImagePicker();
+  File? selectedImage;
+
+  void copyGroupID(String groupId) {
+    Clipboard.setData(ClipboardData(text: groupId));
+  }
+
+  Future<void> pickImageFromGallery() async {
+    final XFile? image = await _picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1800,
+        maxHeight: 1800,
+        imageQuality: 85);
+
+    if (image != null) {
+      final File file = File(image.path);
+      if (await file.exists()) {
+        setState(() {
+          selectedImage = file;
+          AppSnackbar.show(context, "Image selected");
+        });
+      } else {
+        AppSnackbar.show(context, "File does not exist!");
+      }
+    }
+  }
+
+  Future<void> pickImageFromCamera() async {
+    final XFile? image = await _picker.pickImage(
+        source: ImageSource.camera,
+        maxWidth: 1800,
+        maxHeight: 1800,
+        imageQuality: 85);
+
+    if (image != null) {
+      final File file = File(image.path);
+      if (await file.exists()) {
+        setState(() {
+          selectedImage = file;
+          AppSnackbar.show(context, "Image selected");
+        });
+      } else {
+        AppSnackbar.show(context, "File does not exist!");
+      }
+    }
+  }
+
+  void _deleteGroup(BuildContext context) {
+    final dark = HelperFunctions.isDarkMode(context);
+
+    _deleteOverlay = OverlayEntry(builder: (context) {
+      return Stack(
+        children: [
+          GestureDetector(
+            onTap: () {},
+            child: AnimatedOpacity(
+              opacity: 0.5,
+              duration: const Duration(seconds: 2),
+              child: Container(
+                color: Colors.black,
+                width: double.infinity,
+                height: double.infinity,
+              ),
+            ),
+          ),
+          Center(
+            child: Container(
+              width: 300.w,
+              height: 150.h,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(30.r),
+                color:
+                    dark ? AppColors.backgroundDark : AppColors.backgroundLight,
+                boxShadow: [
+                  BoxShadow(
+                    color: dark
+                        ? AppColors.greyDark.withOpacity(0.2)
+                        : AppColors.greyLight.withOpacity(0.4),
+                    blurRadius: 10.r,
+                    spreadRadius: 2.r,
+                    offset: Offset(0.w, 4.h),
+                  )
+                ],
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("Are you sure you want to leave ${widget.groupName}",
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context)
+                          .primaryTextTheme
+                          .titleMedium
+                          ?.copyWith(fontSize: 18.sp)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      SizedBox(
+                        width: 100.w,
+                        height: 40.h,
+                        child: GestureDetector(
+                          onTap: () {
+                            _removeOverlay();
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            height: 55.h,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(30.r),
+                              color: dark
+                                  ? AppColors.greyDark.withOpacity(0.1)
+                                  : AppColors.greyLight.withOpacity(0.1),
+                            ),
+                            child: Center(
+                              child: Text(
+                                "Cancel",
+                                style: Theme.of(context)
+                                    .primaryTextTheme
+                                    .titleLarge
+                                    ?.copyWith(
+                                      color: dark
+                                          ? AppColors.greyDark
+                                          : AppColors.greyLight,
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 100.w,
+                        height: 40.h,
+                        child: ActionButton(
+                          color: dark
+                              ? AppColors.warmRed
+                              : AppColors.warmRed.withOpacity(0.7),
+                          title: "Leave",
+                          onTap: () => _removeOverlay(),
+                        ),
+                      )
+                    ],
+                  )
+                ],
+              ),
+            ),
+          )
+        ],
+      );
+    });
+    Overlay.of(context, rootOverlay: true).insert(_deleteOverlay!);
+  }
+
+  void _removeOverlay() {
+    _deleteOverlay?.remove();
+    _deleteOverlay = null;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final List<String> joinSettings = [
-      "Anyone can join",
-      "Admin approval required",
-      "Invite only"
-    ];
     final dark = HelperFunctions.isDarkMode(context);
     final navController = Get.put(NavbarController());
+    final TextEditingController groupNameController =
+        TextEditingController(text: widget.groupName);
     return Scaffold(
         body: SafeArea(
             child: Column(children: [
@@ -72,9 +235,10 @@ class _GroupSettingsPageState extends State<GroupSettingsPage> {
           ),
           Text(
             'Group Settings',
-            style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
-                  color: dark ? AppColors.primaryDark : AppColors.primary,
-                ),
+            style: Theme.of(context)
+                .primaryTextTheme
+                .titleLarge
+                ?.copyWith(color: widget.groupColor),
           ),
           Material(
             borderRadius: BorderRadius.circular(50.r),
@@ -113,493 +277,580 @@ class _GroupSettingsPageState extends State<GroupSettingsPage> {
         ]),
       ),
       Expanded(
-        child: ListView(
-          children: [
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
-              width: double.infinity,
-              height: 40.h,
-              decoration: BoxDecoration(
-                  color: dark
-                      ? AppColors.greyDark.withOpacity(0.4)
-                      : AppColors.greyLight.withOpacity(0.4)),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Basic Information',
-                  style: Theme.of(context)
-                      .primaryTextTheme
-                      .titleMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-            Padding(
-                padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 20.w),
-                child: Column(
+        child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+            child: SingleChildScrollView(
+              child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Stack(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 100.w, vertical: 20.h),
-                          child: CircleAvatar(
-                            backgroundColor: Colors.transparent,
-                            radius: 70.r,
-                            backgroundImage: const AssetImage(group),
-                          ),
-                        ),
-                        Positioned(
-                            top: 110.h,
-                            right: 100.w,
-                            child: Material(
-                              borderRadius: BorderRadius.circular(50.r),
-                              color: Colors.transparent,
-                              child: Ink(
-                                width: 40.w,
-                                height: 40.h,
-                                decoration: BoxDecoration(
+                    Stack(children: [
+                      SizedBox(
+                        width: double.infinity,
+                        height: 70.h,
+                      ),
+                      Align(
+                          alignment: Alignment.center,
+                          child: selectedImage != null
+                              ? Container(
+                                  width: 100.w,
+                                  height: 100.h,
+                                  decoration: BoxDecoration(
+                                    image: DecorationImage(
+                                        fit: BoxFit.cover,
+                                        image: FileImage(selectedImage!)),
                                     shape: BoxShape.circle,
-                                    color: dark
-                                        ? AppColors.primaryDark
-                                        : AppColors.primary),
-                                child: InkWell(
-                                  radius: 40.r,
-                                  splashColor: dark
-                                      ? AppColors.greyDark.withOpacity(0.5)
-                                      : AppColors.greyLight.withOpacity(0.5),
-                                  splashFactory: InkSparkle.splashFactory,
-                                  borderRadius: BorderRadius.circular(50.r),
-                                  onTap: () {},
+                                  ),
+                                )
+                              : Container(
+                                  width: 100.w,
+                                  height: 100.h,
+                                  decoration: BoxDecoration(
+                                    color: widget.groupColor.withOpacity(0.2),
+                                    shape: BoxShape.circle,
+                                  ),
                                   child: Center(
-                                    child: Icon(
-                                      CupertinoIcons.pen,
-                                      size: 26,
-                                      color: dark
-                                          ? AppColors.backgroundDark
-                                          : AppColors.backgroundLight,
+                                    child: Text(
+                                      getInitials(widget.groupName),
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .displaySmall
+                                          ?.copyWith(color: widget.groupColor),
                                     ),
+                                  ),
+                                )),
+                      Positioned(
+                          bottom: 0.h,
+                          right: 125.w,
+                          child: GestureDetector(
+                            onTap: () {
+                              showModalBottomSheet(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return SizedBox(
+                                      height: 250.h,
+                                      child: Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 20.w, vertical: 8.h),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Text("Choose an image source",
+                                                style: Theme.of(context)
+                                                    .primaryTextTheme
+                                                    .titleLarge),
+                                            SizedBox(height: 30.h),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.spaceEvenly,
+                                              children: [
+                                                Material(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          30.r),
+                                                  color: Colors.transparent,
+                                                  child: Ink(
+                                                    width: 100.w,
+                                                    height: 100.w,
+                                                    decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(30.r),
+                                                        border: Border.all(
+                                                            width: 0.5.w,
+                                                            color: dark
+                                                                ? AppColors
+                                                                    .backgroundLight
+                                                                    .withOpacity(
+                                                                        0.5)
+                                                                : AppColors
+                                                                    .backgroundDark
+                                                                    .withOpacity(
+                                                                        0.5))),
+                                                    child: InkWell(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              30.r),
+                                                      splashFactory: InkRipple
+                                                          .splashFactory,
+                                                      onTap: () =>
+                                                          pickImageFromCamera(),
+                                                      child: Center(
+                                                        child: Padding(
+                                                          padding: EdgeInsets
+                                                              .symmetric(
+                                                                  horizontal:
+                                                                      20.w,
+                                                                  vertical:
+                                                                      12.h),
+                                                          child: Column(
+                                                            children: [
+                                                              Icon(
+                                                                MdiIcons
+                                                                    .cameraOutline,
+                                                                color: dark
+                                                                    ? AppColors
+                                                                        .backgroundLight
+                                                                    : AppColors
+                                                                        .backgroundDark,
+                                                              ),
+                                                              SizedBox(
+                                                                height: 20.h,
+                                                              ),
+                                                              Text(
+                                                                "Camera",
+                                                                style: Theme.of(
+                                                                        context)
+                                                                    .primaryTextTheme
+                                                                    .titleMedium,
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(height: 20.h),
+                                                Material(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          30.r),
+                                                  color: Colors.transparent,
+                                                  child: Ink(
+                                                    width: 100.w,
+                                                    height: 100.w,
+                                                    decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(30.r),
+                                                        border: Border.all(
+                                                            width: 0.5.w,
+                                                            color: dark
+                                                                ? AppColors
+                                                                    .backgroundLight
+                                                                    .withOpacity(
+                                                                        0.5)
+                                                                : AppColors
+                                                                    .backgroundDark
+                                                                    .withOpacity(
+                                                                        0.5))),
+                                                    child: InkWell(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              30.r),
+                                                      splashFactory: InkRipple
+                                                          .splashFactory,
+                                                      onTap: () =>
+                                                          pickImageFromGallery(),
+                                                      child: Center(
+                                                        child: Padding(
+                                                          padding: EdgeInsets
+                                                              .symmetric(
+                                                                  horizontal:
+                                                                      20.w,
+                                                                  vertical:
+                                                                      12.h),
+                                                          child: Column(
+                                                            children: [
+                                                              Icon(
+                                                                MdiIcons
+                                                                    .imageOutline,
+                                                                color: dark
+                                                                    ? AppColors
+                                                                        .backgroundLight
+                                                                    : AppColors
+                                                                        .backgroundDark,
+                                                              ),
+                                                              SizedBox(
+                                                                height: 20.h,
+                                                              ),
+                                                              Text(
+                                                                "Gallery",
+                                                                style: Theme.of(
+                                                                        context)
+                                                                    .primaryTextTheme
+                                                                    .titleMedium,
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  });
+                            },
+                            child: Container(
+                              width: 40.w,
+                              height: 40.h,
+                              decoration: BoxDecoration(
+                                  color: widget.groupColor.withOpacity(0.4),
+                                  shape: BoxShape.circle),
+                              child: Center(
+                                child: Icon(
+                                  MdiIcons.cameraOutline,
+                                  color: dark
+                                      ? AppColors.backgroundLight
+                                      : AppColors.backgroundDark,
+                                ),
+                              ),
+                            ),
+                          ))
+                    ]),
+                    Text('Group Name',
+                        style: Theme.of(context)
+                            .primaryTextTheme
+                            .titleMedium
+                            ?.copyWith(color: widget.groupColor)),
+                    SizedBox(height: 10.h),
+                    CustomTextField(
+                        hint: 'Enter Group Name',
+                        controller: groupNameController),
+                    SizedBox(height: 30.h),
+                    Column(
+                      children: [
+                        Container(
+                            padding: EdgeInsets.symmetric(
+                                vertical: 10.h, horizontal: 20.w),
+                            width: double.infinity,
+                            height: 50.h,
+                            decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: dark
+                                        ? AppColors.backgroundLight
+                                            .withOpacity(0.3)
+                                        : AppColors.backgroundDark
+                                            .withOpacity(0.3)),
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(30.r),
+                                  topRight: Radius.circular(30.r),
+                                )),
+                            child: Text(
+                              'Group Information',
+                              style: Theme.of(context)
+                                  .primaryTextTheme
+                                  .titleMedium
+                                  ?.copyWith(color: widget.groupColor),
+                            )),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                              vertical: 20.h, horizontal: 5.w),
+                          width: double.infinity,
+                          height: 280.h,
+                          decoration: BoxDecoration(
+                              border: Border(
+                                  left: BorderSide(
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                              .withOpacity(0.3)
+                                          : AppColors.backgroundDark
+                                              .withOpacity(0.3)),
+                                  right: BorderSide(
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                              .withOpacity(0.3)
+                                          : AppColors.backgroundDark
+                                              .withOpacity(0.3)),
+                                  bottom: BorderSide(
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                              .withOpacity(0.3)
+                                          : AppColors.backgroundDark
+                                              .withOpacity(0.3))),
+                              borderRadius: BorderRadius.only(
+                                bottomLeft: Radius.circular(30.r),
+                                bottomRight: Radius.circular(30.r),
+                              )),
+                          child: Column(
+                            children: [
+                              ListTile(
+                                leading: Container(
+                                  width: 60.h,
+                                  height: 60.h,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(20.r),
+                                      color: dark
+                                          ? AppColors.taskBlueDark
+                                              .withOpacity(0.1)
+                                          : AppColors.taskBlueLight
+                                              .withOpacity(0.1)),
+                                  child: Center(
+                                    child: Icon(MdiIcons.shieldOutline,
+                                        size: 28.sp,
+                                        color: dark
+                                            ? AppColors.taskBlueDark
+                                            : AppColors.taskBlueLight),
+                                  ),
+                                ),
+                                title: Text(
+                                  "Your Role",
+                                  style: Theme.of(context)
+                                      .primaryTextTheme
+                                      .titleMedium,
+                                ),
+                                subtitle: Text(
+                                  'Your permissions',
+                                  style: Theme.of(context)
+                                      .primaryTextTheme
+                                      .titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.w300),
+                                ),
+                                trailing: Container(
+                                  width: 100.h,
+                                  height: 40.h,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(20.r),
+                                      color: dark
+                                          ? AppColors.taskBlueDark
+                                              .withOpacity(0.1)
+                                          : AppColors.taskBlueLight
+                                              .withOpacity(0.1)),
+                                  child: Center(
+                                    child: Text("Admin",
+                                        style: Theme.of(context)
+                                            .primaryTextTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                                color: dark
+                                                    ? AppColors.taskBlueDark
+                                                    : AppColors.taskBlueLight)),
                                   ),
                                 ),
                               ),
-                            ))
+                              SizedBox(height: 5.h),
+                              Container(
+                                width: double.infinity,
+                                height: 1.h,
+                                color: dark
+                                    ? AppColors.backgroundLight.withOpacity(0.3)
+                                    : AppColors.backgroundDark.withOpacity(0.3),
+                              ),
+                              SizedBox(height: 5.h),
+                              GestureDetector(
+                                onTap: () {
+                                  Get.to(() => const ViewMembers(),
+                                      transition: Transition.fadeIn,
+                                      duration: const Duration(seconds: 1));
+                                },
+                                child: ListTile(
+                                  leading: Container(
+                                    width: 60.h,
+                                    height: 60.h,
+                                    decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(20.r),
+                                        color: dark
+                                            ? AppColors.taskPurpleDark
+                                                .withOpacity(0.1)
+                                            : AppColors.taskPurpleLight
+                                                .withOpacity(0.1)),
+                                    child: Center(
+                                      child: Icon(MdiIcons.accountGroupOutline,
+                                          size: 28.sp,
+                                          color: dark
+                                              ? AppColors.taskPurpleDark
+                                              : AppColors.taskPurpleLight),
+                                    ),
+                                  ),
+                                  title: Text(
+                                    "Members",
+                                    style: Theme.of(context)
+                                        .primaryTextTheme
+                                        .titleMedium,
+                                  ),
+                                  subtitle: Text(
+                                    'Total group members',
+                                    style: Theme.of(context)
+                                        .primaryTextTheme
+                                        .titleSmall
+                                        ?.copyWith(fontWeight: FontWeight.w300),
+                                  ),
+                                  trailing: Text("12",
+                                      style: Theme.of(context)
+                                          .primaryTextTheme
+                                          .titleLarge),
+                                ),
+                              ),
+                              SizedBox(height: 5.h),
+                              Container(
+                                width: double.infinity,
+                                height: 1.h,
+                                color: dark
+                                    ? AppColors.backgroundLight.withOpacity(0.3)
+                                    : AppColors.backgroundDark.withOpacity(0.3),
+                              ),
+                              SizedBox(height: 5.h),
+                              ListTile(
+                                leading: Container(
+                                  width: 60.h,
+                                  height: 60.h,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(20.r),
+                                      color: dark
+                                          ? AppColors.taskGreenDark
+                                              .withOpacity(0.1)
+                                          : AppColors.taskGreenLight
+                                              .withOpacity(0.1)),
+                                  child: Center(
+                                    child: Icon(MdiIcons.contentCopy,
+                                        size: 28.sp,
+                                        color: dark
+                                            ? AppColors.taskGreenDark
+                                            : AppColors.taskGreenLight),
+                                  ),
+                                ),
+                                title: Text(
+                                  "Group ID",
+                                  style: Theme.of(context)
+                                      .primaryTextTheme
+                                      .titleMedium,
+                                ),
+                                subtitle: Text(
+                                  widget.groupCode,
+                                  style: Theme.of(context)
+                                      .primaryTextTheme
+                                      .titleSmall
+                                      ?.copyWith(fontWeight: FontWeight.w300),
+                                ),
+                                trailing: Container(
+                                  width: 40.h,
+                                  height: 40.h,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10.r),
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                              .withOpacity(0.1)
+                                          : AppColors.backgroundDark
+                                              .withOpacity(0.1)),
+                                  child: Center(
+                                      child: IconButton(
+                                    onPressed: () {
+                                      copyGroupID(widget.groupCode);
+                                    },
+                                    icon: Icon(MdiIcons.contentCopy,
+                                        size: 18.sp,
+                                        color: dark
+                                            ? AppColors.backgroundLight
+                                            : AppColors.backgroundDark),
+                                  )),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                     SizedBox(height: 30.h),
-                    Text(
-                      'Group Name',
-                      style: Theme.of(context)
-                          .primaryTextTheme
-                          .titleMedium
-                          ?.copyWith(
-                            color: dark
-                                ? AppColors.primaryDark
-                                : AppColors.primary,
-                            fontSize: 20,
-                          ),
-                    ),
-                    SizedBox(height: 10.h),
-                    CustomTextField(
-                        height: 50.h,
-                        borderRadius: BorderRadius.circular(20.r),
-                        hint: 'Enter Group Name'),
-                    SizedBox(height: 30.h),
-                    //   Text(
-                    //     'Group Description',
-                    //     style: Theme.of(context)
-                    //         .primaryTextTheme
-                    //         .titleMedium
-                    //         ?.copyWith(
-                    //           color: dark
-                    //               ? AppColors.primaryDark
-                    //               : AppColors.primary,
-                    //           fontSize: 20,
-                    //         ),
-                    //   ),
-                    //   SizedBox(height: 10.h),
-                    //   CustomTextField(
-                    //       borderRadius: BorderRadius.circular(20.r),
-                    //       hint: 'Enter task desctiption',
-                    //       maxLines: 15,
-                    //       height: 200.h),
-                    // ])),
-                    SizedBox(height: 20.h),
-                    Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
-                      width: double.infinity,
-                      height: 40.h,
-                      decoration: BoxDecoration(
-                          color: dark
-                              ? AppColors.greyDark.withOpacity(0.4)
-                              : AppColors.greyLight.withOpacity(0.4)),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          'Privacy and Join Settings',
-                          style: Theme.of(context)
-                              .primaryTextTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                          vertical: 20.h, horizontal: 20.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    Material(
-                                        borderRadius:
-                                            BorderRadius.circular(5.r),
-                                        color: Colors.transparent,
-                                        child: Ink(
-                                          width: 20.w,
-                                          height: 20.h,
-                                          decoration: BoxDecoration(
-                                            border: Border.all(
-                                                color: dark
-                                                    ? AppColors.primaryDark
-                                                    : AppColors.primary),
-                                            borderRadius:
-                                                BorderRadius.circular(5.r),
-                                          ),
-                                          child: InkWell(
-                                              borderRadius:
-                                                  BorderRadius.circular(5.r),
-                                              splashColor: dark
-                                                  ? AppColors.greyDark
-                                                      .withOpacity(0.3)
-                                                  : AppColors.greyLight
-                                                      .withOpacity(0.3),
-                                              splashFactory:
-                                                  InkSparkle.splashFactory,
-                                              onTap: () {
-                                                setState(() {
-                                                  isPrivate = true;
-                                                });
-                                              },
-                                              child: isPrivate
-                                                  ? Container(
-                                                      width: 20.w,
-                                                      height: 20.h,
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5.r),
-                                                        color: dark
-                                                            ? AppColors
-                                                                .primaryDark
-                                                            : AppColors.primary,
-                                                      ),
-                                                      child: Center(
-                                                        child: Icon(
-                                                          Icons.check,
-                                                          size: 18.sp,
-                                                          color: dark
-                                                              ? AppColors
-                                                                  .backgroundDark
-                                                              : AppColors
-                                                                  .backgroundLight,
-                                                        ),
-                                                      ))
-                                                  : Container(
-                                                      width: 20.w,
-                                                      height: 20.h,
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5.r),
-                                                        color:
-                                                            Colors.transparent,
-                                                      ),
-                                                    )),
-                                        )),
-                                    SizedBox(width: 30.w),
-                                    Text(
-                                      "Private",
-                                      style: Theme.of(context)
-                                          .primaryTextTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                              color: dark
-                                                  ? AppColors.backgroundLight
-                                                  : AppColors.backgroundDark),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ]),
-                              SizedBox(height: 20.h),
-                              Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    Material(
-                                        borderRadius:
-                                            BorderRadius.circular(5.r),
-                                        color: Colors.transparent,
-                                        child: Ink(
-                                          width: 20.w,
-                                          height: 20.h,
-                                          decoration: BoxDecoration(
-                                            border: Border.all(
-                                                color: dark
-                                                    ? AppColors.primaryDark
-                                                    : AppColors.primary),
-                                            borderRadius:
-                                                BorderRadius.circular(5.r),
-                                          ),
-                                          child: InkWell(
-                                              borderRadius:
-                                                  BorderRadius.circular(5.r),
-                                              splashColor: dark
-                                                  ? AppColors.greyDark
-                                                      .withOpacity(0.3)
-                                                  : AppColors.greyLight
-                                                      .withOpacity(0.3),
-                                              splashFactory:
-                                                  InkSparkle.splashFactory,
-                                              onTap: () {
-                                                setState(() {
-                                                  isPrivate = false;
-                                                });
-                                              },
-                                              child: isPrivate
-                                                  ? Container(
-                                                      width: 20.w,
-                                                      height: 20.h,
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5.r),
-                                                        color:
-                                                            Colors.transparent,
-                                                      ),
-                                                    )
-                                                  : Container(
-                                                      width: 20.w,
-                                                      height: 20.h,
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(5.r),
-                                                        color: dark
-                                                            ? AppColors
-                                                                .primaryDark
-                                                            : AppColors.primary,
-                                                      ),
-                                                      child: Center(
-                                                        child: Icon(
-                                                          Icons.check,
-                                                          size: 18.sp,
-                                                          color: dark
-                                                              ? AppColors
-                                                                  .backgroundDark
-                                                              : AppColors
-                                                                  .backgroundLight,
-                                                        ),
-                                                      ))),
-                                        )),
-                                    SizedBox(width: 30.w),
-                                    Text(
-                                      "Public",
-                                      style: Theme.of(context)
-                                          .primaryTextTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                              color: dark
-                                                  ? AppColors.backgroundLight
-                                                  : AppColors.backgroundDark),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ]),
-                            ],
-                          ),
-                          SizedBox(height: 30.h),
-                          CustomDropdown(
-                              width: double.infinity, items: joinSettings),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
-                      width: double.infinity,
-                      height: 40.h,
-                      decoration: BoxDecoration(
-                          color: dark
-                              ? AppColors.greyDark.withOpacity(0.4)
-                              : AppColors.greyLight.withOpacity(0.4)),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          'Notification',
-                          style: Theme.of(context)
-                              .primaryTextTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ),
-                    Padding(
-                        padding: EdgeInsets.symmetric(
-                            vertical: 20.h, horizontal: 20.w),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Mute Group Notifications',
+                    Column(
+                      children: [
+                        Container(
+                            padding: EdgeInsets.symmetric(
+                                vertical: 10.h, horizontal: 20.w),
+                            width: double.infinity,
+                            height: 50.h,
+                            decoration: BoxDecoration(
+                                color: dark
+                                    ? AppColors.taskRedDark.withOpacity(0.1)
+                                    : AppColors.taskRedLight.withOpacity(0.1),
+                                border: Border.all(
+                                    color: dark
+                                        ? AppColors.backgroundLight
+                                            .withOpacity(0.3)
+                                        : AppColors.backgroundDark
+                                            .withOpacity(0.3)),
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(30.r),
+                                  topRight: Radius.circular(30.r),
+                                )),
+                            child: Text(
+                              'Danger Zone',
                               style: Theme.of(context)
                                   .primaryTextTheme
                                   .titleMedium
                                   ?.copyWith(
                                       color: dark
+                                          ? AppColors.taskRedDark
+                                          : AppColors.taskRedLight),
+                            )),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                              vertical: 20.h, horizontal: 5.w),
+                          width: double.infinity,
+                          height: 100.h,
+                          decoration: BoxDecoration(
+                              border: Border(
+                                  left: BorderSide(
+                                      color: dark
                                           ? AppColors.backgroundLight
-                                          : AppColors.backgroundDark),
-                              textAlign: TextAlign.center,
+                                              .withOpacity(0.3)
+                                          : AppColors.backgroundDark
+                                              .withOpacity(0.3)),
+                                  right: BorderSide(
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                              .withOpacity(0.3)
+                                          : AppColors.backgroundDark
+                                              .withOpacity(0.3)),
+                                  bottom: BorderSide(
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                              .withOpacity(0.3)
+                                          : AppColors.backgroundDark
+                                              .withOpacity(0.3))),
+                              borderRadius: BorderRadius.only(
+                                bottomLeft: Radius.circular(30.r),
+                                bottomRight: Radius.circular(30.r),
+                              )),
+                          child: GestureDetector(
+                            onTap: () {
+                              _deleteGroup(context);
+                            },
+                            child: ListTile(
+                              leading: Container(
+                                width: 60.h,
+                                height: 60.h,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20.r),
+                                    color: dark
+                                        ? AppColors.taskRedDark.withOpacity(0.1)
+                                        : AppColors.taskRedLight
+                                            .withOpacity(0.1)),
+                                child: Center(
+                                  child: Icon(MdiIcons.logout,
+                                      size: 28.sp,
+                                      color: dark
+                                          ? AppColors.taskRedDark
+                                          : AppColors.taskRedLight),
+                                ),
+                              ),
+                              title: Text(
+                                "Leave Group",
+                                style: Theme.of(context)
+                                    .primaryTextTheme
+                                    .titleMedium,
+                              ),
+                              subtitle: Text(
+                                'You can rejoin using the group ID',
+                                style: Theme.of(context)
+                                    .primaryTextTheme
+                                    .titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.w300),
+                              ),
                             ),
-                            GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    isSelected = !isSelected;
-                                  });
-                                },
-                                child: isSelected
-                                    ? Icon(
-                                        LucideIcons.bell,
-                                        color: dark
-                                            ? AppColors.primaryDark
-                                            : AppColors.primary,
-                                      )
-                                    : Icon(LucideIcons.bellOff,
-                                        color: dark
-                                            ? AppColors.primaryDark
-                                            : AppColors.primary)),
-                          ],
-                        )),
-
-                    Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
-                      width: double.infinity,
-                      height: 40.h,
-                      decoration: BoxDecoration(
-                          color: dark
-                              ? AppColors.greyDark.withOpacity(0.4)
-                              : AppColors.greyLight.withOpacity(0.4)),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          'Danger Zone',
-                          style: Theme.of(context)
-                              .primaryTextTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
                         ),
-                      ),
-                    ),
-
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 20.w, vertical: 20.h),
-                      child: Column(
-                        children: [
-                          Material(
-                            borderRadius: BorderRadius.circular(20.r),
-                            color: Colors.transparent,
-                            child: Ink(
-                              width: double.infinity,
-                              height: 50.h,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20.r)),
-                              child: InkWell(
-                                splashColor: dark
-                                    ? AppColors.greyDark.withOpacity(0.5)
-                                    : AppColors.greyLight.withOpacity(0.5),
-                                splashFactory: InkRipple.splashFactory,
-                                borderRadius: BorderRadius.circular(20.r),
-                                onTap: () {},
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    Icon(Iconsax.logout,
-                                        color: dark
-                                            ? AppColors.warmRed
-                                            : AppColors.warmRed
-                                                .withOpacity(0.4)),
-                                    SizedBox(width: 20.w),
-                                    Text(
-                                      'Leave group',
-                                      style: Theme.of(context)
-                                          .primaryTextTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                              color: dark
-                                                  ? AppColors.warmRed
-                                                  : AppColors.warmRed
-                                                      .withOpacity(0.4),
-                                              fontWeight: FontWeight.bold),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          Material(
-                            borderRadius: BorderRadius.circular(20.r),
-                            color: Colors.transparent,
-                            child: Ink(
-                              width: double.infinity,
-                              height: 50.h,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20.r)),
-                              child: InkWell(
-                                splashColor: dark
-                                    ? AppColors.greyDark.withOpacity(0.5)
-                                    : AppColors.greyLight.withOpacity(0.5),
-                                splashFactory: InkRipple.splashFactory,
-                                borderRadius: BorderRadius.circular(20.r),
-                                onTap: () {},
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    Icon(Iconsax.trash,
-                                        color: dark
-                                            ? AppColors.warmRed
-                                            : AppColors.warmRed
-                                                .withOpacity(0.4)),
-                                    SizedBox(width: 20.w),
-                                    Text(
-                                      'Delete group',
-                                      style: Theme.of(context)
-                                          .primaryTextTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                              color: dark
-                                                  ? AppColors.warmRed
-                                                  : AppColors.warmRed
-                                                      .withOpacity(0.4),
-                                              fontWeight: FontWeight.bold),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                      ],
                     )
-                  ],
-                ))
-          ],
-        ),
-      ),
+                  ]),
+            )),
+      )
     ])));
   }
 }

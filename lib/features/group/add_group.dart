@@ -1,14 +1,19 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:productiv_mobile/features/group/add_members.dart';
+import 'package:productiv_mobile/features/tasks/data/repositories/group_repository.dart';
+import 'package:productiv_mobile/features/tasks/providers/auth_provider.dart';
 import 'package:productiv_mobile/model/group_model.dart';
 import 'package:productiv_mobile/provider/group_notifier.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
@@ -27,12 +32,19 @@ class AddGroupPage extends ConsumerStatefulWidget {
 
 class _AddGroupPageState extends ConsumerState<AddGroupPage> {
   bool isPrivate = true;
-  final gNameController = TextEditingController();
-  final uuid = const Uuid();
   Color? selectedColor;
-  final ImagePicker _picker = ImagePicker();
   File? selectedImage;
   int members = 1;
+  int charCount = 0;
+  bool enabled = true;
+  int? gCount;
+  OverlayEntry? todoOverlay;
+  final TextEditingController gNameController = TextEditingController();
+  final TextEditingController gDescriptionController = TextEditingController();
+  final uuid = const Uuid();
+  final ImagePicker _picker = ImagePicker();
+  final GroupRepository _groupRepository = GroupRepository();
+  final FirebaseStorage _storage = FirebaseStorage.instance;
 
   Future<void> _pickImageFromGallery() async {
     try {
@@ -43,7 +55,7 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
           imageQuality: 85);
 
       if (image != null) {
-        final file = File(image.path);
+        final File file = File(image.path);
         if (await file.exists()) {
           setState(() {
             selectedImage = file;
@@ -55,7 +67,7 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
           }
         }
       } else {
-        selectedImage = const AssetImage(noUser) as File;
+        selectedImage = const AssetImage(group) as File;
       }
     } catch (e) {
       if (mounted) {
@@ -78,7 +90,7 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
           AppSnackbar.show(context, "Image selected");
         });
       } else {
-        selectedImage = const AssetImage(noUser) as File;
+        selectedImage = const AssetImage(group) as File;
       }
     } catch (e) {
       if (mounted) {
@@ -90,34 +102,29 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
+    final groupNotifier = ref.watch(groupNotifierProvider);
     final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
     final List<Color> colors = [
-      dark ? AppColors.dustyRoseDark : AppColors.dustyRoseLight,
-      dark ? AppColors.oliveMistDark : AppColors.oliveMistLight,
-      dark ? AppColors.dustyLavenderDark : AppColors.dustyLavenderLight,
-      dark ? AppColors.warmSandDark : AppColors.warmSandLight,
-      dark ? AppColors.mutedCoralDark : AppColors.mutedCoralLight,
-      dark ? AppColors.softSageDark : AppColors.softSageLight,
-      dark ? AppColors.hazyBlueDark : AppColors.hazyBlueLight,
-      dark ? AppColors.fadedMauveDark : AppColors.fadedMauveLight,
-      dark ? AppColors.powderMintDark : AppColors.powderMintLight,
-      dark ? AppColors.palePeachDark : AppColors.palePeachLight,
-      dark ? AppColors.cocoaMistDark : AppColors.cocoaMistLight,
-      dark ? AppColors.mistyLilacDark : AppColors.mistyLilacLight,
-      dark ? AppColors.duskyTealDark : AppColors.duskyTealLight,
-      dark ? AppColors.smokyPlumDark : AppColors.smokyPlumLight,
-      dark ? AppColors.dustBlueDark : AppColors.dustBlueLight,
-      dark ? AppColors.paleButterDark : AppColors.paleButterLight,
-      dark ? AppColors.frostedLeafDark : AppColors.frostedLeafLight,
-      dark ? AppColors.creamClayDark : AppColors.creamClayLight,
+      dark ? AppColors.taskNeutralDark : AppColors.taskNeutralLight,
+      dark ? AppColors.taskBlueDark : AppColors.taskBlueLight,
+      dark ? AppColors.taskGreenDark : AppColors.taskGreenLight,
+      dark ? AppColors.taskOrangeDark : AppColors.taskOrangeLight,
+      dark ? AppColors.taskRedDark : AppColors.taskRedLight,
+      dark ? AppColors.taskPurpleDark : AppColors.taskPurpleLight,
+      dark ? AppColors.taskTealDark : AppColors.taskTealLight,
+      dark ? AppColors.taskIndigoDark : AppColors.taskIndigoLight,
+      dark ? AppColors.taskPinkDark : AppColors.taskPinkLight,
     ];
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       key: scaffoldKey,
       body: SafeArea(
           child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 12.h),
-        child: ListView(
+        child: SingleChildScrollView(
+            child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -142,7 +149,7 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
                       },
                       child: Center(
                         child: Icon(
-                          Icons.arrow_back_ios_new,
+                          MdiIcons.arrowLeft,
                           size: 26.sp,
                           color: dark
                               ? AppColors.backgroundLight
@@ -176,10 +183,135 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
                   fontWeight: FontWeight.w400),
             ),
             SizedBox(height: 10.h),
-            CustomTextField(
-                height: 55.h,
-                hint: 'Enter group name',
-                controller: gNameController),
+            SizedBox(height: 10.h),
+            ValueListenableBuilder<TextEditingValue>(
+                valueListenable: gNameController,
+                builder: (context, value, child) {
+                  int count = value.text.length;
+
+                  return count > 20
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomTextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(20)
+                              ],
+                              height: 55.h,
+                              hint: 'Enter group name',
+                              controller: gNameController,
+                              borderColor: dark
+                                  ? AppColors.warmRed
+                                  : AppColors.warmRed.withOpacity(0.5),
+                            ),
+                            SizedBox(height: 10.h),
+                            Text(
+                              '${value.text.length.toString()}/20 characters',
+                              style: Theme.of(context)
+                                  .primaryTextTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                      color: dark
+                                          ? AppColors.error
+                                          : AppColors.error.withOpacity(0.5),
+                                      fontSize: 14.sp),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomTextField(
+                              height: 55.h,
+                              hint: 'Enter group name',
+                              controller: gNameController,
+                            ),
+                            SizedBox(height: 10.h),
+                            Text(
+                              '${value.text.length.toString()}/20 characters',
+                              style: Theme.of(context)
+                                  .primaryTextTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                              .withOpacity(0.5)
+                                          : AppColors.backgroundDark
+                                              .withOpacity(0.5),
+                                      fontSize: 14.sp),
+                            ),
+                          ],
+                        );
+                }),
+            SizedBox(height: 30.h),
+            Text(
+              'Group Description',
+              style: Theme.of(context).primaryTextTheme.titleMedium?.copyWith(
+                  color: dark ? AppColors.primaryDark : AppColors.primary,
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.w400),
+            ),
+            SizedBox(height: 10.h),
+            ValueListenableBuilder<TextEditingValue>(
+                valueListenable: gDescriptionController,
+                builder: (context, value, child) {
+                  int count = value.text.length;
+
+                  return count > 50
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomTextField(
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(50)
+                              ],
+                              height: 55.h,
+                              hint: 'Give a short description',
+                              controller: gDescriptionController,
+                              borderColor: dark
+                                  ? AppColors.warmRed
+                                  : AppColors.warmRed.withOpacity(0.5),
+                            ),
+                            SizedBox(height: 10.h),
+                            Text(
+                              '${value.text.length.toString()}/50 characters',
+                              style: Theme.of(context)
+                                  .primaryTextTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                      color: dark
+                                          ? AppColors.error
+                                          : AppColors.error.withOpacity(0.5),
+                                      fontSize: 14.sp),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomTextField(
+                              height: 100.h,
+                              maxLines: 2,
+                              hint: 'Give a short description',
+                              controller: gDescriptionController,
+                            ),
+                            SizedBox(height: 10.h),
+                            Text(
+                              '${value.text.length.toString()}/50 characters',
+                              style: Theme.of(context)
+                                  .primaryTextTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                      color: dark
+                                          ? AppColors.backgroundLight
+                                              .withOpacity(0.5)
+                                          : AppColors.backgroundDark
+                                              .withOpacity(0.5),
+                                      fontSize: 14.sp),
+                            ),
+                          ],
+                        );
+                }),
             SizedBox(height: 30.h),
             Text(
               'Upload group Icon',
@@ -531,14 +663,14 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
             SizedBox(height: 30.h),
             SizedBox(
               width: double.infinity,
-              height: 350.h,
+              height: 150.h,
               child: GridView.count(
                 crossAxisCount: 5,
                 crossAxisSpacing: 20,
                 mainAxisSpacing: 20,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                children: List.generate(18, (index) {
+                children: List.generate(9, (index) {
                   final Color color = colors[index];
                   return GestureDetector(
                     onTap: () {
@@ -550,11 +682,11 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
                       width: 10.w,
                       height: 10.w,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(30.r),
+                          borderRadius: BorderRadius.circular(30.r),
                           color: color,
                           border: selectedColor == color
                               ? Border.all(
-                                width: 2.w,
+                                  width: 2.w,
                                   color: dark
                                       ? AppColors.primaryDark
                                       : AppColors.primary)
@@ -564,33 +696,57 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
                 }),
               ),
             ),
-            SizedBox(height: 30.h),
+            SizedBox(height: 10.h),
             ActionButton(
                 title: 'Create Group',
-                onTap: () {
+                onTap: () async {
                   if (gNameController.text.isEmpty) {
                     AppSnackbar.show(context, "Please enter your group name.");
                     return;
                   } else {
                     try {
+                      final id = _groupRepository.generateGroupId();
+                      final creatorId = ref
+                          .read(authProvider.notifier)
+                          .uid!;
+
+                      // final iconUrl =
+                      //     await uploadGroupIcon(XFile(selectedImage!.path), id);
                       ref.read(groupNotifierProvider.notifier).addGroup(
-                          AdminGroupModel(
-                              id: uuid.v7(),
+                          GroupModel(
+                              admins:
+                                  ref
+                                              .read(authProvider.notifier)
+                                              .user !=
+                                          null
+                                      ? [creatorId]
+                                      : [],
+                              members:
+                                  ref.read(authProvider.notifier).user !=
+                                          null
+                                      ? [creatorId]
+                                      : [],
+                              id: id,
+                              groupCode: generateGroupCode(),
                               groupName: gNameController.text.trim(),
+                              groupDescription:
+                                  gDescriptionController.text.trim(),
                               isPrivate: isPrivate,
-                              dateCreated: DateTime.now(),
-                              groupIcon: selectedImage!,
-                              isAdmin: true,
-                              members: members, color: selectedColor!));
+                              createdAt: DateTime.now(),
+                              createdBy: creatorId,
+                              groupIconUrl: '',
+                              membersCount: members,
+                              color: selectedColor!,
+                              groupIconThumbUrl: ''));
 
                       Get.back();
                     } catch (e) {
-                      print("$e");
+                      AppSnackbar.show(context, "Error creating group: $e");
                     }
                   }
-                }),
+                })
           ],
-        ),
+        )),
       )),
     );
   }

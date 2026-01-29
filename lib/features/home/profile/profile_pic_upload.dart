@@ -9,8 +9,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:productiv_mobile/model/profile_model.dart';
-import 'package:productiv_mobile/provider/profile_notifier.dart';
 import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/services/auth_services.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
@@ -28,7 +26,7 @@ class ProfilePicUploadPage extends ConsumerStatefulWidget {
   final String emailAddress;
   final String password;
   final String confirmPassword;
-  final File? profilePhoto;
+  final XFile? profilePhoto;
 
   const ProfilePicUploadPage({
     super.key,
@@ -49,7 +47,7 @@ class ProfilePicUploadPage extends ConsumerStatefulWidget {
 }
 
 class _ProfilePicUploadPageState extends ConsumerState<ProfilePicUploadPage> {
-  File? selectedImage;
+  XFile? selectedImage;
   final ImagePicker _picker = ImagePicker();
   final uuid = const Uuid();
   final _auth = AuthServices();
@@ -65,7 +63,7 @@ class _ProfilePicUploadPageState extends ConsumerState<ProfilePicUploadPage> {
       if (image != null) {
         final File file = File(image.path);
         if (await file.exists()) {
-          selectedImage = file;
+          selectedImage = XFile(file.path);
         } else {
           if (mounted) {
             AppSnackbar.show(context, "File does not exist!");
@@ -79,27 +77,32 @@ class _ProfilePicUploadPageState extends ConsumerState<ProfilePicUploadPage> {
     }
   }
 
-  Future<void> _selectProfilePictureFromGallery() async {
-    final XFile? image = await _picker.pickImage(
-        source: ImageSource.gallery,
-        maxWidth: 1800,
-        maxHeight: 1800,
-        imageQuality: 85);
-
+   Future<void> _selectProfilePictureFromGallery() async {
     try {
+      final XFile? image = await _picker.pickImage(
+          source: ImageSource.gallery,
+          maxWidth: 1800,
+          maxHeight: 1800,
+          imageQuality: 85);
+
       if (image != null) {
         final File file = File(image.path);
         if (await file.exists()) {
-          selectedImage = file;
+          setState(() {
+            selectedImage = XFile(file.path);
+            AppSnackbar.show(context, "Image selected");
+          });
         } else {
           if (mounted) {
-            AppSnackbar.show(context, "File does not exist!");
+            AppSnackbar.show(context, "File does not exist");
           }
         }
+      } else {
+        selectedImage = const AssetImage(noUser) as XFile;
       }
     } catch (e) {
       if (mounted) {
-        AppSnackbar.show(context, "Error fetching image: $e");
+        AppSnackbar.show(context, "$e");
       }
     }
   }
@@ -166,7 +169,7 @@ class _ProfilePicUploadPageState extends ConsumerState<ProfilePicUploadPage> {
                                 ),
                                 child: CircleAvatar(
                                     backgroundImage: selectedImage != null
-                                        ? FileImage(selectedImage!)
+                                        ? FileImage(File(selectedImage!.path))
                                         : const AssetImage(noUser)
                                             as ImageProvider)),
                             Positioned(
@@ -375,27 +378,34 @@ class _ProfilePicUploadPageState extends ConsumerState<ProfilePicUploadPage> {
                         SizedBox(height: 300.h),
                         ActionButton(
                           title: 'Register',
-                          onTap: ()  {
+                          onTap: () {
                             try {
-                              ref
-                                  .read(profileNotifierProvider.notifier)
-                                  .addProfile(ProfileModel(
-                                      id: uuid.v7(),
-                                      firstName: widget.firstName,
-                                      lastName: widget.lastName,
-                                      emailAddress: widget.emailAddress,
-                                      profilePhoto: widget.profilePhoto,
-                                      doB: widget.doB,
-                                      gender: widget.gender));
-                               _auth.registerWithEmailAndPassword(
-                                  widget.emailAddress, widget.password, widget.firstName);
+                              // ref
+                              //     .read(profileNotifierProvider.notifier)
+                              //     .addProfile(ProfileModel(
+                              //         id: uuid.v7(),
+                              //         firstName: widget.firstName,
+                              //         lastName: widget.lastName,
+                              //         emailAddress: widget.emailAddress,
+                              //         profilePhoto: widget.profilePhoto,
+                              //         doB: widget.doB,
+                              //         gender: widget.gender));
+                              _auth.registerWithEmailAndPassword(
+                                widget.emailAddress,
+                                widget.password,
+                                widget.firstName,
+                                widget.lastName,
+                                XFile(selectedImage!.path),
+                              );
+                              print(widget.firstName);
+                              print(widget.lastName);
                             } on FirebaseAuthException catch (e) {
                               if (mounted) {
                                 AppSnackbar.show(
                                     context, "Error registering: $e");
                               }
                             }
-                             Get.toNamed(AppRouter.login);
+                            Get.toNamed(AppRouter.login);
                           },
                         )
                       ],

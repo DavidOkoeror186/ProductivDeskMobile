@@ -14,24 +14,15 @@ class MemberActionTile extends StatelessWidget {
     final random = Random();
     final dark = HelperFunctions.isDarkMode(context);
     final List<Color> colors = [
-      dark ? AppColors.dustyRoseDark : AppColors.dustyRoseLight,
-      dark ? AppColors.oliveMistDark : AppColors.oliveMistLight,
-      dark ? AppColors.dustyLavenderDark : AppColors.dustyLavenderLight,
-      dark ? AppColors.warmSandDark : AppColors.warmSandLight,
-      dark ? AppColors.mutedCoralDark : AppColors.mutedCoralLight,
-      dark ? AppColors.softSageDark : AppColors.softSageLight,
-      dark ? AppColors.hazyBlueDark : AppColors.hazyBlueLight,
-      dark ? AppColors.fadedMauveDark : AppColors.fadedMauveLight,
-      dark ? AppColors.powderMintDark : AppColors.powderMintLight,
-      dark ? AppColors.palePeachDark : AppColors.palePeachLight,
-      dark ? AppColors.cocoaMistDark : AppColors.cocoaMistLight,
-      dark ? AppColors.mistyLilacDark : AppColors.mistyLilacLight,
-      dark ? AppColors.duskyTealDark : AppColors.duskyTealLight,
-      dark ? AppColors.smokyPlumDark : AppColors.smokyPlumLight,
-      dark ? AppColors.dustBlueDark : AppColors.dustBlueLight,
-      dark ? AppColors.paleButterDark : AppColors.paleButterLight,
-      dark ? AppColors.frostedLeafDark : AppColors.frostedLeafLight,
-      dark ? AppColors.creamClayDark : AppColors.creamClayLight,
+      dark ? AppColors.taskNeutralDark : AppColors.taskNeutralLight,
+      dark ? AppColors.taskBlueDark : AppColors.taskBlueLight,
+      dark ? AppColors.taskGreenDark : AppColors.taskGreenLight,
+      dark ? AppColors.taskOrangeDark : AppColors.taskOrangeLight,
+      dark ? AppColors.taskRedDark : AppColors.taskRedLight,
+      dark ? AppColors.taskPurpleDark : AppColors.taskPurpleLight,
+      dark ? AppColors.taskTealDark : AppColors.taskTealLight,
+      dark ? AppColors.taskIndigoDark : AppColors.taskIndigoLight,
+      dark ? AppColors.taskPinkDark : AppColors.taskPinkLight,
     ];
     return ListTile(
       dense: true,

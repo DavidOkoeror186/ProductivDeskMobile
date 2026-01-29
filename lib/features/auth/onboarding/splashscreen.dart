@@ -31,7 +31,7 @@ class _SplashScreenPageState extends State<SplashScreenPage>
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               ImageWidgets(
-                  asset: dark ? darkCheck : lightCheck,
+                  asset: dark ? logoDark : logoLight,
                   width: 50.w,
                   height: 50.h),
               ImageWidgets(

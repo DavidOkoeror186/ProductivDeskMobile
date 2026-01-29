@@ -21,7 +21,18 @@ class AppColors {
   // === Surfaces (Cards, Sheets) ===
   static const Color surfaceLight = Color(0xFFF5F5F5);
   static const Color surfaceDark = Color(0xFF1E1E1E);
-
+  
+  //priority Colors
+  static const Color criticalLight = Color(0xFFDC2626); // Red-600
+  static const Color highLight = Color(0xFFF97316);    // Orange-500
+  static const Color mediumLight = Color(0xFFEAB308);  // Yellow-500
+  static const Color lowLight = Color(0xFF10B981);     // Green-500
+  
+  // Dark Mode Colors (on #121212 background)
+  static const Color criticalDark = Color(0xFFEF4444); // Red-500 (brighter for dark mode)
+  static const Color highDark = Color(0xFFFB923C);     // Orange-400
+  static const Color mediumDark = Color(0xFFFACC15);   // Yellow-400
+  static const Color lowDark = Color(0xFF34D399);     
   // === Text Colors ===
   static const Color textPrimaryLight = Color(0xFF000000);
   static const Color textSecondaryLight = Color(0xFF4F4F4F);
@@ -37,7 +48,8 @@ class AppColors {
 
   // === Feedback Colors ===
   static const Color error = Color(0xFFEF5350);   // Red
-  static const Color success = Color(0xFF4CAF50); // Green
+  static const Color successLight = Color(0xFF4CAF50);
+  static const Color successDark = Color(0xFF81C784); // Green
   static const Color warning = Color(0xFFFFC107); // Yellow (also used for secondary)
 
   // === Optional Extra ===
@@ -52,44 +64,30 @@ class AppColors {
 
  /// Light Mode (slightly darker)
 // Light Mode (Darkened for better contrast with backgroundLight)
-static const Color dustyRoseLight = Color(0xFFD3A4A4);
-static const Color oliveMistLight = Color(0xFFB2C3AC);
-static const Color dustyLavenderLight = Color(0xFFBA9FCB);
-static const Color warmSandLight = Color(0xFFD2B68D);
-static const Color mutedCoralLight = Color(0xFFD5A892);
-static const Color softSageLight = Color(0xFFAFC3AC);
-static const Color hazyBlueLight = Color(0xFFA3B8D1);
-static const Color fadedMauveLight = Color(0xFFCCA6B2);
-static const Color powderMintLight = Color(0xFFAAD3C6);
-static const Color palePeachLight = Color(0xFFE8B598);
-static const Color cocoaMistLight = Color(0xFFC4A78E);
-static const Color mistyLilacLight = Color(0xFFBBA9D1);
-static const Color creamClayLight = Color(0xFFD3B291);
-static const Color duskyTealLight = Color(0xFFA7C6C2);
-static const Color smokyPlumLight = Color(0xFFC3A3AF);
-static const Color dustBlueLight = Color(0xFFAABED5);
-static const Color paleButterLight = Color(0xFFE6C986);
-static const Color frostedLeafLight = Color(0xFFABC9B9);
+// Task Colors – Light Mode
+static const Color taskNeutralDark   = Color(0xFF9E9E9E); // neutral/uncategorized
+static const Color taskBlueDark      = Color(0xFF1E88E5); // default / work
+static const Color taskGreenDark     = Color(0xFF43A047); // completed / success
+static const Color taskOrangeDark    = Color(0xFFFB8C00); // warning / upcoming
+static const Color taskRedDark       = Color(0xFFE53935); // urgent / overdue
+static const Color taskPurpleDark    = Color(0xFF8E24AA); // creative
+static const Color taskTealDark      = Color(0xFF00897B); // focus / productivity
+static const Color taskIndigoDark    = Color(0xFF3949AB); // personal / deep work
+static const Color taskPinkDark      = Color(0xFFD81B60); // personal / emotion
+
 
 // Dark Mode (unchanged)
-static const Color dustyRoseDark = Color(0xFF5A2D2D);
-static const Color oliveMistDark = Color(0xFF334D2E);
-static const Color dustyLavenderDark = Color(0xFF443257);
-static const Color warmSandDark = Color(0xFF5C4A26);
-static const Color mutedCoralDark = Color(0xFF603828);
-static const Color softSageDark = Color(0xFF2E4A33);
-static const Color hazyBlueDark = Color(0xFF2E3F52);
-static const Color fadedMauveDark = Color(0xFF4C2C3A);
-static const Color powderMintDark = Color(0xFF234840);
-static const Color palePeachDark = Color(0xFF5B3A26);
-static const Color cocoaMistDark = Color(0xFF4C392F);
-static const Color mistyLilacDark = Color(0xFF3E3555);
-static const Color creamClayDark = Color(0xFF604B2C);
-static const Color duskyTealDark = Color(0xFF2C4D4A);
-static const Color smokyPlumDark = Color(0xFF4A2E3B);
-static const Color dustBlueDark = Color(0xFF30465A);
-static const Color paleButterDark = Color(0xFF594C24);
-static const Color frostedLeafDark = Color(0xFF2F4B35);
+// Task Colors – Dark Mode
+static const Color taskNeutralLight   = Color(0xFFBDBDBD);
+static const Color taskBlueLight      = Color(0xFF64B5F6);
+static const Color taskGreenLight     = Color(0xFF81C784);
+static const Color taskOrangeLight    = Color(0xFFFFB74D);
+static const Color taskRedLight       = Color(0xFFEF5350);
+static const Color taskPurpleLight    = Color(0xFFBA68C8);
+static const Color taskTealLight      = Color(0xFF4DB6AC);
+static const Color taskIndigoLight    = Color(0xFF7986CB);
+static const Color taskPinkLight      = Color(0xFFF06292);
+
 
 // Group 
 static const privateGroupLight = Color(0xFF1E6F6B);

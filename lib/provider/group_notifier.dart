@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:productiv_mobile/enums/join_group-result.dart';
 import 'package:productiv_mobile/features/tasks/data/repositories/group_repository.dart';
 import 'package:productiv_mobile/model/group_model.dart';
 
@@ -78,37 +79,21 @@ class GroupNotifier extends Notifier<AsyncValue<List<GroupModel>>> {
     }
   }
 
-  Future<void> loadCreatedGroups(String uid) async {
-    state = const AsyncValue.loading();
-    try {
-      final groups = await _repository.fetchCreatedGroups(uid);
-      state = AsyncValue.data(groups);
-    } catch (e, st) {
-      state = AsyncValue.error(e, st);
-    }
-  }
-
-  Future<void> loadJoinedGroups(String uid) async {
-    state = const AsyncValue.loading();
-    try {
-      final groups = await _repository.fetchJoinedGroups(uid);
-      state = AsyncValue.data(groups);
-    } catch (e, st) {
-      state = AsyncValue.error(e, st);
-    }
-  }
-
-Future<void> joinGroup(String uid, GroupModel newGroup) async {
+  
+Future<JoinGroupResult> joinGroup(String uid, GroupModel newGroup) async {
   final current = state.valueOrNull ?? [];  
   state = const AsyncValue.loading();
 
   try {
-    await _repository.joinGroup(newGroup.id!, uid);
+    final result = await _repository.joinGroup(newGroup.id!, uid);
     state = AsyncValue.data([...current, newGroup]);
+    return result;
   } catch (e, st) {
     state = AsyncValue.error(e, st);
+    rethrow;
   }
 }
+ 
 
 }
 

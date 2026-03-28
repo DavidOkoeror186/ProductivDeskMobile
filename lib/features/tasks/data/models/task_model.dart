@@ -18,6 +18,7 @@ class TaskModel {
   final String? userId;
   final String? updatedBy;
   final List<TodoModel> todoList;
+  final List<dynamic>? assignedTo;
 
   const TaskModel({
     required this.todoList,
@@ -29,6 +30,7 @@ class TaskModel {
     required this.endDate,
     required this.createdAt,
     required this.updatedAt,
+    this.assignedTo,
     this.completedAt,
     required this.todoCount,
     this.priority,
@@ -55,6 +57,7 @@ class TaskModel {
     String? updatedBy,
     List<TodoModel>? todoList,
     String? priority,
+    List<dynamic>? assignedTo,
   }) {
     return TaskModel(
       id: id ?? this.id,
@@ -73,15 +76,15 @@ class TaskModel {
       updatedBy: updatedBy ?? this.updatedBy,
       completed: completed ?? this.completed,
       priority: priority ?? this.priority,
+      assignedTo: assignedTo ?? this.assignedTo,
     );
   }
 
-  
   Map<String, dynamic> toMap() {
     return {
       'title': title,
       'description': description,
-      'color': color.value, 
+      'color': color.value,
       'startDate': Timestamp.fromDate(startDate),
       'endDate': Timestamp.fromDate(endDate),
       'todoCount': todoCount,
@@ -93,11 +96,11 @@ class TaskModel {
       'groupId': groupId,
       'priority': priority,
       'userId': userId,
-      'todoList': todoList.map((t) => t.toMap()).toList(), 
+      'assignedTo': assignedTo,
+      'todoList': todoList.map((t) => t.toMap()).toList(),
     };
   }
 
-  
   factory TaskModel.fromMap(String id, Map<String, dynamic> map) {
     return TaskModel(
       id: id,
@@ -109,6 +112,7 @@ class TaskModel {
       completedAt: map['completedAt'] != null
           ? (map['completedAt'] as Timestamp).toDate()
           : null,
+      assignedTo: map['assignedTo'] ?? [],
       createdAt: (map['createdAt'] as Timestamp).toDate(),
       updatedAt: (map['updatedAt'] as Timestamp).toDate(),
       completed: map['completed'] ?? false,

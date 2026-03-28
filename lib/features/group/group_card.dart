@@ -9,10 +9,10 @@ import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:productiv_mobile/enums/group_role.dart';
 import 'package:productiv_mobile/features/group/group_settings.dart';
-import 'package:productiv_mobile/features/home/task_screen/admin/admin_task_screen.dart';
+import 'package:productiv_mobile/features/home/task_screen/admin/task_screen.dart';
 import 'package:productiv_mobile/features/home/views/widgets/members_list.dart';
-import 'package:productiv_mobile/features/tasks/data/repositories/group_repository.dart';
 import 'package:productiv_mobile/features/tasks/providers/auth_provider.dart';
 import 'package:productiv_mobile/model/group_model.dart';
 import 'package:productiv_mobile/provider/group_notifier.dart';
@@ -27,6 +27,7 @@ class GroupCard extends ConsumerStatefulWidget {
   final bool isPrivate;
   final String groupId;
   final List<dynamic>? admins;
+  final List<dynamic>? members;
   final String groupName;
   final File? groupIcon;
   final String? groupIconUrl;
@@ -37,6 +38,8 @@ class GroupCard extends ConsumerStatefulWidget {
   final bool? preview;
   final String? description;
   final VoidCallback? onIconTapped;
+  final bool? isMember;
+  final int? membersCount;
 
   final Color color;
   final bool? isListView;
@@ -50,8 +53,11 @@ class GroupCard extends ConsumerStatefulWidget {
     this.membersImages,
     this.groupIconUrl,
     this.dateJoined,
+    this.members,
+    this.membersCount,
     this.createdAt,
     this.onIconTapped,
+    this.isMember,
     required this.groupCode,
     this.admins,
     this.isListView,
@@ -72,7 +78,19 @@ class _GroupCardState extends ConsumerState<GroupCard> {
   OverlayEntry? _leaveOverlayGroup;
   final newNameController = TextEditingController();
   final bool _isTapped = false;
-  final GroupRepository _repository = GroupRepository();
+
+  GroupRole getUserRole(String? uid) {
+    if (uid == null) return GroupRole.guest;
+    final admins = widget.admins ?? const <String>[];
+    final members = widget.members ?? const <String>[];
+    if (admins.contains(uid)) {
+      return GroupRole.admin;
+    } else if (members.contains(uid)) {
+      return GroupRole.member;
+    }
+    return GroupRole.guest;
+  }
+
   String _formatDate(DateTime date) {
     const months = [
       "",
@@ -468,6 +486,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
 
   void _showGroupOptions(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
+    final uid = ref.read(authProvider.notifier).uid;
+    final role = getUserRole(uid);
 
     if (_groupOptionsOverlay != null) {
       return _removeOverlay();
@@ -509,9 +529,14 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                           children: [
                             IconButton(
                                 onPressed: () {
-                                  _removeOverlay();
-                                  _changeName(
-                                      context, newNameController.text.trim());
+                                  if (role == GroupRole.admin) {
+                                    _removeOverlay();
+                                    _changeName(
+                                        context, newNameController.text.trim());
+                                  } else {
+                                    AppSnackbar.show(context,
+                                        'Only group admins can perform this action');
+                                  }
                                 },
                                 icon: Icon(LucideIcons.pencilLine,
                                     color: dark
@@ -536,30 +561,30 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                           .withOpacity(0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
-                                    _showColors(context);
+                                    if (role == GroupRole.admin) {
+                                      _showColors(
+                                        context,
+                                      );
+                                    } else {
+                                      AppSnackbar.show(context,
+                                          'Only group admins can perform this action');
+                                    }
                                   },
                                 ),
                               ),
                             ),
                             IconButton(
                                 onPressed: () {
-                                  leaveGroup(
-                                      context,
-                                      'Are you sure you want to leave "${widget.groupName}?',
-                                      'Cancel',
-                                      'Leave');
-                                },
-                                icon: Icon(Iconsax.logout,
-                                    color: dark
-                                        ? AppColors.warmRed
-                                        : AppColors.warmRed.withOpacity(0.5))),
-                            IconButton(
-                                onPressed: () {
-                                  leaveGroup(
-                                      context,
-                                      'Are you sure you want to delete "${widget.groupName}"?',
-                                      'Cancel',
-                                      'Delete');
+                                  if (role == GroupRole.admin) {
+                                    leaveGroup(
+                                        context,
+                                        'Are you sure you want to delete "${widget.groupName}"?',
+                                        'Cancel',
+                                        'Delete');
+                                  } else {
+                                    AppSnackbar.show(context,
+                                        'Only group admins can perform this action');
+                                  }
                                 },
                                 icon: Icon(LucideIcons.trash,
                                     color: dark
@@ -570,12 +595,17 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                   _removeOverlay();
                                   Get.to(
                                       () => GroupSettingsPage(
+                                          groupId: widget.groupId,
+                                          membersCount: widget.membersCount,
+                                          admins: widget.admins,
+                                          members: widget.members,
                                           groupCode: widget.groupCode!,
                                           groupName: widget.groupName,
                                           groupColor: widget.color),
                                       transition: Transition.downToUp,
                                       duration:
                                           const Duration(milliseconds: 300));
+                                  print("${widget.membersCount}");
                                 },
                                 icon: Icon(Iconsax.more,
                                     color: dark
@@ -603,7 +633,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
     final uid = ref.read(authProvider.notifier).uid;
-    final groupNotifier = ref.watch(groupNotifierProvider);
+    final role = getUserRole(uid);
+
     return widget.preview!
         ? Container(
             width: double.infinity,
@@ -638,9 +669,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                   Align(
                     alignment: Alignment.centerRight,
                     child: IconButton(
-                        onPressed: () {
-                          widget.onIconTapped!;
-                        },
+                        onPressed: widget.onIconTapped!,
                         icon: Icon(
                           MdiIcons.close,
                           size: 20.sp,
@@ -701,7 +730,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                         isGrid: false,
                       ),
                       Text(
-                        '+${(widget.membersImages?.length)} members',
+                        '${widget.membersCount} members',
                         style: Theme.of(context)
                             .primaryTextTheme
                             .bodyMedium
@@ -745,24 +774,37 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                   ),
                   SizedBox(height: 10.h),
                   ActionButton(
-                    title: 'Join Group',
-                    onTap: () async {
-                      ref.read(groupNotifierProvider.notifier).joinGroup(
-                          uid!,
-                          GroupModel(
-                              id: widget.groupId,
-                              createdAt: DateFormat("dd MMMM yyyy").parse(widget.createdAt!),
-                              groupName: widget.groupName,
-                              groupDescription: widget.description?? '',
-                              isPrivate: widget.isPrivate,
-                              membersCount: widget.membersImages?.length ?? 0,
-                              groupCode: widget.groupCode!,
-                              color: widget.color,
-                              groupIconUrl: widget.groupIconUrl!,
-                              groupIconThumbUrl: widget.groupIconUrl!));
-                      print("Join Group tapped");
-                      _removeOverlay();
-                    },
+                    color: widget.isMember!
+                        ? (dark
+                            ? AppColors.greyDark.withOpacity(0.3)
+                            : AppColors.greyLight.withOpacity(0.3))
+                        : (dark ? AppColors.primaryDark : AppColors.primary),
+                    title: widget.isMember! ? 'Already a member' : 'Join Group',
+                    onTap: widget.isMember!
+                        ? null
+                        : () async {
+                            await ref
+                                .read(groupNotifierProvider.notifier)
+                                .joinGroup(
+                                    uid!,
+                                    GroupModel(
+                                        id: widget.groupId,
+                                        createdAt:
+                                            DateFormat("dd MMMM yyyy")
+                                                .parse(widget.createdAt!),
+                                        groupName: widget.groupName,
+                                        groupDescription:
+                                            widget.description ?? '',
+                                        isPrivate: widget.isPrivate,
+                                        membersCount: widget.membersCount ?? 0,
+                                        groupCode: widget.groupCode!,
+                                        color: widget.color,
+                                        groupIconUrl: widget.groupIconUrl!,
+                                        groupIconThumbUrl:
+                                            widget.groupIconUrl!));
+
+                            print("Join Group tapped");
+                          },
                   )
                 ],
               ),
@@ -774,15 +816,15 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                   _showGroupOptions(context);
                 },
                 onTap: () {
-                  print("Group ID: ${widget.groupId}");
-
                   Get.to(
-                    () => AdminTaskScreen(
+                    () => TaskScreen(
                         groupCode: widget.groupCode,
                         groupId: widget.groupId,
                         groupName: widget.groupName,
                         groupIcon: widget.groupIcon,
-                        members: widget.membersImages!.length,
+                        membersCount: widget.membersCount ?? 0,
+                        admins: widget.admins,
+                        members: widget.members,
                         color: widget.color),
                     transition: Transition.fadeIn,
                     duration: const Duration(milliseconds: 400),
@@ -862,25 +904,25 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                                       fontWeight:
                                                           FontWeight.w500),
                                             ),
-                                            // Text(
-                                            //   widget.admins!.contains(uid):
-                                            //       ? "Admin"
-                                            //       : "Member",
-                                            //   style: Theme.of(context)
-                                            //       .primaryTextTheme
-                                            //       .titleMedium
-                                            //       ?.copyWith(
-                                            //           fontWeight:
-                                            //               FontWeight.w400,
-                                            //           color: dark
-                                            //               ? AppColors
-                                            //                   .backgroundLight
-                                            //                   .withOpacity(0.7)
-                                            //               : AppColors
-                                            //                   .backgroundDark
-                                            //                   .withOpacity(
-                                            //                       0.7)),
-                                            // )
+                                            Text(
+                                              role == GroupRole.admin
+                                                  ? "Admin"
+                                                  : "Member",
+                                              style: Theme.of(context)
+                                                  .primaryTextTheme
+                                                  .titleMedium
+                                                  ?.copyWith(
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: dark
+                                                          ? AppColors
+                                                              .backgroundLight
+                                                              .withOpacity(0.7)
+                                                          : AppColors
+                                                              .backgroundDark
+                                                              .withOpacity(
+                                                                  0.7)),
+                                            ),
                                           ],
                                         ),
                                       ),
@@ -898,17 +940,17 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                   StatusCountTile(
                                       color: widget.color,
                                       status: 'Active',
-                                      count: 10),
+                                      count: 0),
                                   StatusCountTile(
                                       color: dark
                                           ? AppColors.backgroundLight
                                           : AppColors.backgroundDark,
                                       status: 'Completed',
-                                      count: 10),
+                                      count: 0),
                                   const StatusCountTile(
                                       color: AppColors.warmRed,
                                       status: 'Overdue',
-                                      count: 10),
+                                      count: 0),
                                 ],
                               )),
                               SizedBox(height: 10.h),
@@ -939,10 +981,12 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                   print("Group ID: ${widget.groupId}");
 
                   Get.to(
-                    () => AdminTaskScreen(
+                    () => TaskScreen(
                       groupName: widget.groupName,
                       groupIcon: widget.groupIcon,
-                      members: widget.membersImages!.length,
+                      membersCount: widget.membersCount!,
+                      admins: widget.admins,
+                      members: widget.members,
                       color: widget.color,
                       groupId: widget.groupId,
                     ),
@@ -1011,19 +1055,21 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                         .titleLarge
                                         ?.copyWith(fontWeight: FontWeight.w500),
                                   ),
-                                  // Text(
-                                  //   widget.isAdmin! ? "Admin" : "Member",
-                                  //   style: Theme.of(context)
-                                  //       .primaryTextTheme
-                                  //       .titleMedium
-                                  //       ?.copyWith(
-                                  //           fontWeight: FontWeight.w400,
-                                  //           color: dark
-                                  //               ? AppColors.backgroundLight
-                                  //                   .withOpacity(0.7)
-                                  //               : AppColors.backgroundDark
-                                  //                   .withOpacity(0.7)),
-                                  // ),
+                                  Text(
+                                    role == GroupRole.admin
+                                        ? "Admin"
+                                        : "Member",
+                                    style: Theme.of(context)
+                                        .primaryTextTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                            fontWeight: FontWeight.w400,
+                                            color: dark
+                                                ? AppColors.backgroundLight
+                                                    .withOpacity(0.7)
+                                                : AppColors.backgroundDark
+                                                    .withOpacity(0.7)),
+                                  ),
                                   SizedBox(height: 5.h),
                                   Row(
                                     mainAxisAlignment:

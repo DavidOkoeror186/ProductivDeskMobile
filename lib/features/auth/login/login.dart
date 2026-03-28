@@ -264,7 +264,7 @@ class _LoginPageState extends State<LoginPage> {
                                           const Duration(milliseconds: 2000));
                                 } else {
                                   if (!mounted) return;
-                                  AppSnackbar.show(context, 'Login Failed ❌');
+                                  AppSnackbar.show(context, 'Login Failed ');
                                 }
                               } on FirebaseAuthException catch (e) {
                                 AppSnackbar.show(context, "Error: $e");

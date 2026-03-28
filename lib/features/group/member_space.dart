@@ -6,7 +6,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:productiv_mobile/features/group/group_card.dart';
 import 'package:productiv_mobile/features/tasks/data/repositories/group_repository.dart';
 import 'package:productiv_mobile/features/tasks/providers/auth_provider.dart';
-import 'package:productiv_mobile/provider/group_notifier.dart';
+import 'package:productiv_mobile/provider/member_group_notifier.dart';
 
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
@@ -28,6 +28,9 @@ class _MemberPageState extends ConsumerState<MemberPage> {
   bool isTextfieldVisible = false;
   DocumentSnapshot<Object?>? foundGroup;
 
+
+  
+  
   String _formatDate(DateTime date) {
     const months = [
       "",
@@ -72,7 +75,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref
-          .read(groupNotifierProvider.notifier)
+          .read(memberGroupNotifierProvider.notifier)
           .loadJoinedGroups(ref.read(authProvider.notifier).uid!);
     });
   }
@@ -81,6 +84,9 @@ class _MemberPageState extends ConsumerState<MemberPage> {
     if (foundGroup != null) {
       final groupId = foundGroup!.id;
       final data = foundGroup!.data() as Map<String, dynamic>;
+      final members = List<String>.from(data['members']?? []);
+      final isMember = members.contains(ref.read(authProvider.notifier).uid);
+
 
       final dark = HelperFunctions.isDarkMode(context);
       previewGroupOverlay = OverlayEntry(
@@ -110,6 +116,8 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                         ? AppColors.backgroundDark
                         : AppColors.backgroundLight),
                 child: GroupCard(
+                
+                  isMember: isMember,
                     onIconTapped: _removeOverlay,
                     preview: true,
                     isPrivate: true,
@@ -121,6 +129,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                     membersImages: const [noUser, noUser, noUser],
                     groupName: data['groupName'],
                     groupCode: data['groupCode'],
+                    membersCount: data['membersCount'],
                     color: Color(data['color'])),
               ))
             ],
@@ -140,7 +149,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
-    final groupNotifier = ref.watch(groupNotifierProvider);
+    final groupNotifier = ref.watch(memberGroupNotifierProvider);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 12.h),

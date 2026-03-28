@@ -5,9 +5,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:productiv_mobile/enums/group_role.dart';
 import 'package:productiv_mobile/features/home/views/assigned_task_info.dart';
 import 'package:productiv_mobile/features/home/views/edit_task..dart';
 import 'package:productiv_mobile/features/tasks/data/models/task_model.dart';
+import 'package:productiv_mobile/features/tasks/providers/auth_provider.dart';
 import 'package:productiv_mobile/features/tasks/providers/task_notifier.dart';
 import 'package:productiv_mobile/features/tasks/providers/todo_notifier.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
@@ -27,9 +29,13 @@ class TaskCard extends ConsumerStatefulWidget {
   final DateTime? endDate;
   final String? priority;
   final String? groupId;
+  final List<dynamic>? admins;
+  final List<dynamic>? members;
   final String? completed;
   const TaskCard(
       {super.key,
+      this.admins,
+      this.members,
       this.taskTitle,
       this.groupId,
       this.taskId,
@@ -49,6 +55,18 @@ class TaskCard extends ConsumerStatefulWidget {
 
 class _TaskCardState extends ConsumerState<TaskCard> {
   OverlayEntry? _deleteOverlay;
+  GroupRole getUserRole(String? uid) {
+    if (uid == null) return GroupRole.guest;
+    final admins = widget.admins ?? const <String>[];
+    final members = widget.members ?? const <String>[];
+    if (admins.contains(uid)) {
+      return GroupRole.admin;
+    }
+    if (members.contains(uid)) {
+      return GroupRole.member;
+    }
+    return GroupRole.guest;
+  }
 
   void showDeleteOverlay(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
@@ -175,6 +193,8 @@ class _TaskCardState extends ConsumerState<TaskCard> {
     final dark = HelperFunctions.isDarkMode(context);
     final getTodoCount =
         ref.read(todoNotifierProvider.notifier).getCompletedTodoCount();
+    final uid = ref.read(authProvider.notifier).uid;
+    final role = getUserRole(uid);
 
     return Container(
       width: double.infinity,
@@ -220,66 +240,112 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                             : AppColors.backgroundDark.withOpacity(0.5),
                       ),
                       itemBuilder: (context) {
-                        return <PopupMenuEntry<String>>[
-                          PopupMenuItem<String>(
-                            value: 'Edit',
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                _getIcon(context, 'Edit'),
-                                Text(
-                                  'Edit',
-                                  style: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleMedium
-                                      ?.copyWith(
-                                          color: dark
-                                              ? AppColors.backgroundLight
-                                              : AppColors.backgroundDark),
+                        return role == GroupRole.admin
+                            ? <PopupMenuEntry<String>>[
+                                PopupMenuItem<String>(
+                                  value: 'Edit',
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      _getIcon(context, 'Edit'),
+                                      Text(
+                                        'Edit',
+                                        style: Theme.of(context)
+                                            .primaryTextTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                                color: dark
+                                                    ? AppColors.backgroundLight
+                                                    : AppColors.backgroundDark),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ],
-                            ),
-                          ),
-                          PopupMenuItem<String>(
-                            value: 'View',
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                _getIcon(context, 'View'),
-                                Text(
-                                  'View',
-                                  style: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleMedium
-                                      ?.copyWith(
-                                          color: dark
-                                              ? AppColors.backgroundLight
-                                              : AppColors.backgroundDark),
+                                PopupMenuItem<String>(
+                                  value: 'View',
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      _getIcon(context, 'View'),
+                                      Text(
+                                        'View',
+                                        style: Theme.of(context)
+                                            .primaryTextTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                                color: dark
+                                                    ? AppColors.backgroundLight
+                                                    : AppColors.backgroundDark),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ],
-                            ),
-                          ),
-                          PopupMenuItem<String>(
-                            value: 'Delete',
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                _getIcon(context, 'Delete'),
-                                Text(
-                                  'Delete',
-                                  style: Theme.of(context)
-                                      .primaryTextTheme
-                                      .titleMedium
-                                      ?.copyWith(
-                                          color: dark
-                                              ? AppColors.warmRed
-                                              : AppColors.warmRed
-                                                  .withOpacity(0.7)),
+                                PopupMenuItem<String>(
+                                  value: 'Delete',
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      _getIcon(context, 'Delete'),
+                                      Text(
+                                        'Delete',
+                                        style: Theme.of(context)
+                                            .primaryTextTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                                color: dark
+                                                    ? AppColors.warmRed
+                                                    : AppColors.warmRed
+                                                        .withOpacity(0.7)),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              ]
+                            : [
+                                PopupMenuItem<String>(
+                                  value: 'Edit',
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      _getIcon(context, 'Edit'),
+                                      Text(
+                                        'Edit',
+                                        style: Theme.of(context)
+                                            .primaryTextTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                                color: dark
+                                                    ? AppColors.backgroundLight
+                                                    : AppColors.backgroundDark),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ],
-                            ),
-                          )
-                        ];
+                                PopupMenuItem<String>(
+                                  value: 'View',
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      _getIcon(context, 'View'),
+                                      Text(
+                                        'View',
+                                        style: Theme.of(context)
+                                            .primaryTextTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                                color: dark
+                                                    ? AppColors.backgroundLight
+                                                    : AppColors.backgroundDark),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ];
                       },
                       onSelected: (value) {
                         switch (value) {

@@ -6,58 +6,68 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:productiv_mobile/enums/group_role.dart';
 import 'package:productiv_mobile/features/group/group_settings.dart';
 import 'package:productiv_mobile/features/group/view_members.dart';
 import 'package:productiv_mobile/features/home/task_screen/all_tasks.dart';
+import 'package:productiv_mobile/features/tasks/providers/auth_provider.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/horizontal_date_picker.dart';
 
-class AdminTaskScreen extends ConsumerStatefulWidget {
+class TaskScreen extends ConsumerStatefulWidget {
   final String? groupName;
   final String groupId;
   final File? groupIcon;
-  final int? members;
+  final int? membersCount;
   final Color? color;
   final String? groupCode;
+  final List<dynamic>? admins;
+  final List<dynamic>? members;
 
-  const AdminTaskScreen({
+  const TaskScreen({
     super.key,
     this.groupName,
     this.groupCode,
     this.groupIcon,
+    this.membersCount,
+    this.admins,
     this.members,
     this.color,
     required this.groupId,
   });
 
   @override
-  ConsumerState<AdminTaskScreen> createState() => _AdminTaskScreenState();
+  ConsumerState<TaskScreen> createState() => _TaskScreenState();
 }
 
-class _AdminTaskScreenState extends ConsumerState<AdminTaskScreen> {
+class _TaskScreenState extends ConsumerState<TaskScreen> {
   String formattedDate = '';
   Timer? _timer;
+
+  GroupRole getUserRole(String? uid) {
+    if (uid == null) return GroupRole.guest;
+    final admins = widget.admins ?? const <String>[];
+    final members = widget.members ?? const <String>[];
+    if (admins.contains(uid)) {
+      return GroupRole.admin;
+    } else if (members.contains(uid)) {
+      return GroupRole.member;
+    }
+    return GroupRole.guest;
+  }
+
   @override
   void initState() {
-    print("In Task screen with widget.groupId: ${widget.groupId}");
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   if (mounted) {
-    //     setState(() {
-
-    //     });
-    //   }
-    // });
-
     super.initState();
     _updateDate();
     _timer = Timer.periodic(const Duration(minutes: 1), (timer) {
       _updateDate();
     });
+   
   }
 
   @override
@@ -79,6 +89,8 @@ class _AdminTaskScreenState extends ConsumerState<AdminTaskScreen> {
   @override
   Widget build(BuildContext context) {
     final dark = HelperFunctions.isDarkMode(context);
+    final uid = ref.read(authProvider.notifier).uid;
+    final role = getUserRole(uid);
     return Scaffold(
       body: SafeArea(
         child: SizedBox(
@@ -141,7 +153,9 @@ class _AdminTaskScreenState extends ConsumerState<AdminTaskScreen> {
                                       _getIconType(context, "Group settings"),
                                       SizedBox(width: 20.w),
                                       Text(
-                                        "Group settings",
+                                        role == GroupRole.admin
+                                            ? "Group settings"
+                                            : "Group Info",
                                         style: Theme.of(context)
                                             .primaryTextTheme
                                             .titleMedium
@@ -158,7 +172,10 @@ class _AdminTaskScreenState extends ConsumerState<AdminTaskScreen> {
                                     children: [
                                       _getIconType(context, "Delete group"),
                                       SizedBox(width: 20.w),
-                                      Text('Delete group',
+                                      Text(
+                                          role == GroupRole.admin
+                                              ? 'Delete group'
+                                              : 'Request Removal',
                                           style: Theme.of(context)
                                               .primaryTextTheme
                                               .titleMedium
@@ -176,13 +193,17 @@ class _AdminTaskScreenState extends ConsumerState<AdminTaskScreen> {
                               case "Group settings":
                                 Get.to(
                                     () => GroupSettingsPage(
-                                      groupCode: widget.groupCode! ,
-                                        groupName: widget.groupName!,
-                                        groupColor: widget.color!),
+                                        groupId: widget.groupId,
+                                          membersCount: widget.membersCount,
+                                          admins: widget.admins,
+                                          members: widget.members,
+                                          groupCode: widget.groupCode!,
+                                          groupName: widget.groupName!,
+                                          groupColor: widget.color!),
                                     transition: Transition.downToUp,
                                     duration:
                                         const Duration(milliseconds: 400));
-                              case "Delete group":
+                              case "Delete group": 
                             }
                           },
                         )
@@ -197,7 +218,7 @@ class _AdminTaskScreenState extends ConsumerState<AdminTaskScreen> {
                             Material(
                               borderRadius: BorderRadius.circular(20.r),
                               child: Ink(
-                                width: 80.w,
+                                width: 200.w,
                                 height: 40.h,
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(20.r),
@@ -222,7 +243,7 @@ class _AdminTaskScreenState extends ConsumerState<AdminTaskScreen> {
                                           Icon(MdiIcons.accountMultiple),
                                           SizedBox(width: 20.w),
                                           Text(
-                                            widget.members.toString(),
+                                            widget.membersCount.toString(),
                                             style: Theme.of(context)
                                                 .primaryTextTheme
                                                 .titleMedium,
@@ -325,11 +346,11 @@ Widget _getIconType(BuildContext context, String value) {
   switch (value) {
     case "Group settings":
       return Icon(
-        Iconsax.setting,
+        MdiIcons.cogOutline,
         color: dark ? AppColors.backgroundLight : AppColors.backgroundDark,
       );
     case "Delete group":
-      return Icon(Iconsax.trash,
+      return Icon(MdiIcons.trashCan,
           color: dark ? AppColors.warmRed : AppColors.warmRed.withOpacity(0.8));
     default:
       return Container();

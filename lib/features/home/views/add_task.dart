@@ -14,6 +14,7 @@ import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/customdropdown.dart';
+import 'package:productiv_mobile/widget/member_action_tile.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:productiv_mobile/widget/todo_tile.dart';
@@ -202,7 +203,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
           Center(
             child: Container(
               width: 400.w,
-              height: 500.h,
+              height: 550.h,
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30.r),
                   color: dark
@@ -223,26 +224,31 @@ class _AddTaskState extends ConsumerState<AddTask> {
                     child: Column(
                       children: [
                         SizedBox(height: 20.h),
-                        CustomTextField(
-                          borderColor:
-                              dark ? AppColors.primaryDark : AppColors.primary,
-                          height: 60.h,
-                          hint: 'Search contributors...',
-                        ),
-                        SizedBox(height: 20.h),
                         Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 20.w, vertical: 12.h),
                           width: double.infinity,
-                          height: 320.h,
+                          height: 430.h,
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(30.r),
                               border: Border.all(
                                   color: dark
                                       ? AppColors.greyDark
                                       : AppColors.greyLight)),
+                          child: Material(
+                            child: ListView(
+                              children: const [
+                                 MemberActionTile(
+                              memberName: "Ayodele John",
+                              assignable: true,
+                            ),
+                              ],
+                            ),
+                          )
                         ),
                         SizedBox(height: 20.h),
                         ActionButton(
-                            title: 'Invite',
+                            title: 'Assign',
                             onTap: () {
                               _removeOverlay();
                             })
@@ -911,10 +917,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                         print(
                             'Task Created: ${titleController.text.trim()}, Priority: $selectedPriority, Todos: ${todoNotifier.length}');
 
-                        
-                      Get.back(
-                    
-                      );
+                        Get.back();
                       },
                       title: 'Create Task',
                     ),

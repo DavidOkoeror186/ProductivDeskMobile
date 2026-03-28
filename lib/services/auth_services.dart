@@ -57,15 +57,15 @@ class AuthServices {
       UserCredential result = await _auth.createUserWithEmailAndPassword(
           email: email, password: password);
       User? user = result.user;
-      String? profileImageUrl;
+      // String? profileImageUrl;
       await user!.updateDisplayName('$firstName $lastName');
-      if (profileImage != null) {
-        profileImageUrl =
-            await uploadProfileImage(XFile(profileImage.path), user.uid);
-      }
-      if (profileImageUrl != null) {
-        await user.updatePhotoURL(profileImageUrl);
-      }
+      // if (profileImage != null) {
+      //   profileImageUrl =
+      //       await uploadProfileImage(XFile(profileImage.path), user.uid);
+      // }
+      // if (profileImageUrl != null) {
+      //   await user.updatePhotoURL(profileImageUrl);
+     // }
       await _firestore.collection('users').doc(user.uid).set({
         'uid': user.uid,
         'email': email,

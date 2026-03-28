@@ -104,4 +104,8 @@ class GroupModel {
       groupIconThumbUrl: map['groupIconThumbUrl'] ?? '',
     );
   }
+
+
+
+  
 }

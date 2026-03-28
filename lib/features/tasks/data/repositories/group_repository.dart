@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
+import 'package:productiv_mobile/enums/join_group-result.dart';
 import 'package:productiv_mobile/model/group_model.dart';
-import 'package:productiv_mobile/utils/helpers.dart';
 
 class GroupRepository {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
@@ -101,21 +101,133 @@ class GroupRepository {
     return query.docs.first;
   }
 
-  Future<void> joinGroup(String groupId, String uid) async {
-    final doc = await _db.collection('groups').doc(groupId).get();
-    final List members = doc.data()?['members'];
-    if (members.contains(uid)) {
-      return;
-    }
+  Future<JoinGroupResult> joinGroup(String groupId, String uid) async {
     try {
-      await _db.collection('groups').doc(groupId).update({
-        'members': FieldValue.arrayUnion([uid]),
-        'membersCount': FieldValue.increment(1),
+      final docRef = _db.collection('groups').doc(groupId);
+      return await _db.runTransaction((tx) async {
+        final snap = await tx.get(docRef);
+        final members = List<String>.from(snap.data()?['members'] ?? []);
+
+        if (members.contains(uid)) {
+          return JoinGroupResult.alreadyMember;
+        }
+        tx.update(docRef, {
+          'members': FieldValue.arrayUnion([uid]),
+          'membersCount': FieldValue.increment(1),
+        });
+        return JoinGroupResult.success;
       });
-      print("User $uid joined group $groupId successfully.");
-      return;
     } catch (e) {
-      print("Error joining group: $e");
+      return JoinGroupResult.failure;
+    }
+  }
+
+  Future<bool> isMember(String uid) async {
+    try {
+      final query = await _db
+          .collection('groups')
+          .where('members', arrayContains: uid)
+          .get();
+      if (query.docs.isEmpty) {
+        return false;
+      }
+      return true;
+    } catch (e) {
+      throw Exception('Error checking membership : $e');
+    }
+  }
+
+  // Future<void> requestRemoval(StringgoupId, String uid) async {
+  //   try {
+  //     final docRef = _db.collection('groups').doc(groupId);
+  //     await docRef.update({
+  //       'removalRequests': FieldValue.arrayUnion([uid]),
+  //     });
+  //   } catch (e) {
+  //     print('Error requesting removal: $e');
+  //   }
+  // }
+
+  Future<void> requestRemoval(String groupId, String uid) async {
+    try {
+      await _db
+          .collection('groups')
+          .doc(groupId)
+          .collection('removalRequests')
+          .doc(uid)
+          .set({
+        'userId': uid,
+        'requestedAt': FieldValue.serverTimestamp(),
+        'status': 'pending'
+      });
+    } catch (e) {
+      print('Error requesting removal: $e');
+    }
+  }
+
+  Future<void> approveRemovalRequest(String groupId, String uid) async {
+    try {
+      await _db
+          .collection('groups')
+          .doc(groupId)
+          .collection('removalRequests')
+          .doc(uid)
+          .update({'status': 'appoved'});
+
+      await _db.collection('groups').doc(groupId).update({
+        'members': FieldValue.arrayRemove([uid]),
+      });
+    } catch (e) {
+      print('Error approving request: $e');
+    }
+  }
+
+  Future<void> withdrawRemovalRequest(String groupId, String uid) async {
+    try {
+      await _db
+          .collection('groups')
+          .doc(groupId)
+          .collection('removalRequests')
+          .doc(uid)
+          .delete();
+    } catch (e) {
+      print('Error canceling removal request: $e');
+    }
+  }
+
+  Future<bool> hasPendingRemovalRequests(String groupId) async {
+    try {
+      final s = await _db
+          .collection('groups')
+          .doc(groupId)
+          .collection('removalRequests')
+          .where("status", isEqualTo: "pending")
+          .get();
+      if (s.docs.isEmpty) {
+        print("No pending removal requests found");
+      }
+      return s.docs.isNotEmpty;
+    } catch (e) {
+      print('Error checking request sent: $e');
+      rethrow;
+    }
+  }
+
+
+
+  Future<List<String>> fetchRequesterIds(String groupId) async {
+    try {
+      final query = await _db
+          .collection('groups')
+          .doc(groupId)
+          .collection('removalRequests')
+          .where('status', isEqualTo: 'pending')
+          .orderBy('requestedAt', descending: true)
+          .limit(50)
+          .get();
+
+      return query.docs.map((doc) => doc['userId'] as String).toList();
+    } catch (e) {
       rethrow;
     }
   }

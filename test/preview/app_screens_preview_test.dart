@@ -11,6 +11,7 @@ import 'package:productiv_mobile/data/models/group.dart';
 import 'package:productiv_mobile/data/models/task.dart';
 import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/features/account/edit_profile_screen.dart';
+import 'package:productiv_mobile/features/account/photo_upload_screen.dart';
 import 'package:productiv_mobile/features/account/security_screen.dart';
 import 'package:productiv_mobile/features/account/settings_screen.dart';
 import 'package:productiv_mobile/features/groups/add_members_screen.dart';
@@ -180,6 +181,7 @@ void main() {
     'edit_task': () => TaskFormScreen(existing: _tasks.first),
     'all_tasks': () => const AllTasksScreen(),
     'edit_profile': () => const EditProfileScreen(),
+    'photo_upload': () => const PhotoUploadScreen(),
     'settings': () => const SettingsScreen(),
     'security': () => const SecurityScreen(),
   };

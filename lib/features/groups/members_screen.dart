@@ -91,7 +91,7 @@ class _MembersListState extends ConsumerState<MembersList> {
                       ),
                       child: Row(
                         children: [
-                          Avatar(name: m.displayName, seed: m.uid),
+                          Avatar(name: m.displayName, seed: m.uid, photoUrl: m.photoUrl),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(

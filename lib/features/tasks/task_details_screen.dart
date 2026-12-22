@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:productiv_mobile/data/models/app_user.dart';
 import 'package:productiv_mobile/data/models/group.dart';
 import 'package:productiv_mobile/data/models/task.dart';
 import 'package:productiv_mobile/data/providers.dart';
@@ -208,7 +209,7 @@ class _Body extends ConsumerWidget {
                     Text('No one yet', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: ink(context)))
                   else
                     AvatarStack(
-                      people: [for (final id in task.assigneeIds) (name: people[id]?.displayName ?? '?', seed: id)],
+                      people: [for (final id in task.assigneeIds) people[id] ?? AppUser(uid: id, displayName: '?')],
                       size: 30,
                     ),
                 ],

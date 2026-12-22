@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:productiv_mobile/data/models/app_user.dart';
 import 'package:productiv_mobile/data/models/group.dart';
 import 'package:productiv_mobile/data/models/task.dart';
 import 'package:productiv_mobile/data/providers.dart';
@@ -29,13 +30,7 @@ class TaskCard extends ConsumerWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(
-              width: 5,
-              decoration: BoxDecoration(
-                color: color,
-                borderRadius: const BorderRadius.horizontal(left: Radius.circular(20)),
-              ),
-            ),
+            Container(width: 5, color: color),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
@@ -84,7 +79,7 @@ class TaskCard extends ConsumerWidget {
                         ),
                         AvatarStack(
                           people: [
-                            for (final id in task.assigneeIds) (name: people[id]?.displayName ?? '?', seed: id),
+                            for (final id in task.assigneeIds) people[id] ?? AppUser(uid: id, displayName: '?'),
                           ],
                           size: 26,
                           max: 2,

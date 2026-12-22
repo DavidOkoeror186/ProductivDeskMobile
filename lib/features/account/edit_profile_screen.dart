@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/data/providers.dart';
+import 'package:productiv_mobile/features/account/photo_picker.dart';
 import 'package:productiv_mobile/features/auth/widgets/auth_widgets.dart';
 import 'package:productiv_mobile/ui/common.dart';
 
@@ -56,7 +57,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(authStateProvider).valueOrNull;
-    final name = '${_first.text} ${_last.text}'.trim();
     return Scaffold(
       body: SafeArea(
         child: Form(
@@ -66,9 +66,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             children: [
               const ScreenHeader(leading: BackSquareButton(), title: 'My profile'),
               const SizedBox(height: 24),
-              Center(child: Avatar(name: name.isEmpty ? '?' : name, seed: user?.uid ?? '', size: 88)),
+              const Center(child: EditableAvatar()),
               const SizedBox(height: 8),
-              Text('Photos are coming soon',
+              Text('Tap to change your photo',
                   textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: muted(context))),
               const SizedBox(height: 24),
               LabeledField(

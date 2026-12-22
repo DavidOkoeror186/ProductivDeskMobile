@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/features/account/edit_profile_screen.dart';
+import 'package:productiv_mobile/features/account/photo_picker.dart';
 import 'package:productiv_mobile/features/account/settings_screen.dart';
 import 'package:productiv_mobile/features/auth/widgets/logout_dialog.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
@@ -29,7 +30,7 @@ class AccountScreen extends ConsumerWidget {
         children: [
           const ScreenHeader(title: 'Account'),
           const SizedBox(height: 20),
-          Center(child: Avatar(name: name.isEmpty ? '?' : name, seed: user?.uid ?? '', size: 88)),
+          const Center(child: EditableAvatar()),
           const SizedBox(height: 12),
           Text(name,
               textAlign: TextAlign.center,

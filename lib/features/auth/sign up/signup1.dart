@@ -34,6 +34,7 @@ class _SignUpPage1State extends ConsumerState<SignUpPage1> {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
+    ref.read(photoStepPendingProvider.notifier).state = true;
     try {
       await ref.read(authRepositoryProvider).signUp(
             displayName: '${_first.text.trim()} ${_last.text.trim()}',
@@ -41,6 +42,7 @@ class _SignUpPage1State extends ConsumerState<SignUpPage1> {
             password: _password.text,
           );
     } on AuthFailure catch (e) {
+      ref.read(photoStepPendingProvider.notifier).state = false;
       if (mounted) showErrorSnack(context, e.message);
     } catch (e) {
       if (mounted) showErrorSnack(context, 'Your account was created, but saving your profile failed.');

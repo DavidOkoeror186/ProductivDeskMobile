@@ -312,10 +312,7 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
                                     AvatarStack(
                                       people: [
                                         for (final id in _assignees)
-                                          (
-                                            name: members.where((m) => m.uid == id).firstOrNull?.displayName ?? '?',
-                                            seed: id
-                                          )
+                                          members.where((m) => m.uid == id).firstOrNull ?? AppUser(uid: id, displayName: '?')
                                       ],
                                       size: 26,
                                     ),
@@ -583,7 +580,7 @@ class _AssignPeopleSheetState extends ConsumerState<AssignPeopleSheet> {
                             contentPadding: EdgeInsets.zero,
                             activeColor: AppColors.primary,
                             checkboxShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-                            secondary: Avatar(name: m.displayName, seed: m.uid),
+                            secondary: Avatar(name: m.displayName, seed: m.uid, photoUrl: m.photoUrl),
                             title: Text(m.uid == uid ? '${m.displayName} (you)' : m.displayName,
                                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: ink(context))),
                             subtitle: Text(group?.isOwner(m.uid) == true ? 'Owner' : 'Member',

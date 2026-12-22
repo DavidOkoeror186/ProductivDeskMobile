@@ -1,11 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart' show FirebaseStorage;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:productiv_mobile/data/models/app_user.dart';
 import 'package:productiv_mobile/data/models/group.dart';
 import 'package:productiv_mobile/data/models/task.dart';
 import 'package:productiv_mobile/data/repositories/auth_repository.dart';
 import 'package:productiv_mobile/data/repositories/group_repository.dart';
+import 'package:productiv_mobile/data/repositories/photo_repository.dart';
 import 'package:productiv_mobile/data/repositories/task_repository.dart';
 import 'package:productiv_mobile/data/repositories/user_repository.dart';
 
@@ -17,6 +19,10 @@ final authRepositoryProvider =
     Provider((ref) => AuthRepository(ref.watch(firebaseAuthProvider), ref.watch(userRepositoryProvider)));
 final groupRepositoryProvider = Provider((ref) => GroupRepository(ref.watch(firestoreProvider)));
 final taskRepositoryProvider = Provider((ref) => TaskRepository(ref.watch(firestoreProvider)));
+final firebaseStorageProvider = Provider<FirebaseStorage>((_) => FirebaseStorage.instance);
+final photoRepositoryProvider = Provider((ref) => PhotoRepository(
+    ref.watch(firebaseStorageProvider), ref.watch(firebaseAuthProvider), ref.watch(userRepositoryProvider)));
+final photoStepPendingProvider = StateProvider<bool>((_) => false);
 
 final authStateProvider = StreamProvider<User?>((ref) => ref.watch(authRepositoryProvider).authStateChanges());
 

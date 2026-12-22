@@ -12,21 +12,14 @@ class TaskRepository {
   List<Task> _toTasks(QuerySnapshot<Map<String, dynamic>> s) =>
       s.docs.map((d) => Task.fromMap(d.id, d.data())).toList();
 
-  /// All tasks in a group, newest first.
-  Stream<List<Task>> watchGroupTasks(String groupId) => _tasks(groupId)
-      .orderBy('createdAt', descending: true)
-      .snapshots()
-      .map(_toTasks);
+  Stream<List<Task>> watchGroupTasks(String groupId) =>
+      _tasks(groupId).orderBy('createdAt', descending: true).snapshots().map(_toTasks);
 
-  Stream<Task?> watchTask(String groupId, String taskId) => _tasks(groupId)
-      .doc(taskId)
-      .snapshots()
-      .map((s) => s.exists ? Task.fromMap(s.id, s.data()!) : null);
+  Stream<Task?> watchTask(String groupId, String taskId) =>
+      _tasks(groupId).doc(taskId).snapshots().map((s) => s.exists ? Task.fromMap(s.id, s.data()!) : null);
 
-  /// Tasks assigned to the user across all groups, soonest due first.
-  /// Needs the collection-group index in firestore.indexes.json.
   Stream<List<Task>> watchMyTasks(String uid) => _db
-      .collectionGroup('tasks') 
+      .collectionGroup('tasks')
       .where('assigneeIds', arrayContains: uid)
       .orderBy('dueDate')
       .snapshots()
@@ -39,15 +32,13 @@ class TaskRepository {
 
   Future<void> updateTask(Task task) => _tasks(task.groupId).doc(task.id).update(task.toUpdateMap());
 
-  Future<void> setCompleted(Task task, bool completed) =>
-      _tasks(task.groupId).doc(task.id).update({
+  Future<void> setCompleted(Task task, bool completed) => _tasks(task.groupId).doc(task.id).update({
         'completed': completed,
         'completedAt': completed ? FieldValue.serverTimestamp() : null,
         'updatedAt': FieldValue.serverTimestamp(),
       });
 
-  Future<void> setChecklist(Task task, List<ChecklistItem> checklist) =>
-      _tasks(task.groupId).doc(task.id).update({
+  Future<void> setChecklist(Task task, List<ChecklistItem> checklist) => _tasks(task.groupId).doc(task.id).update({
         'checklist': checklist.map((c) => c.toMap()).toList(),
         'updatedAt': FieldValue.serverTimestamp(),
       });

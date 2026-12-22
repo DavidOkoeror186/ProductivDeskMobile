@@ -1,5 +1,3 @@
-// Renders the auth screens to PNGs for a quick visual check:
-//   flutter test test/preview --update-goldens
 @Tags(['preview'])
 library;
 
@@ -24,7 +22,6 @@ Future<void> loadFonts() async {
     poppins.addFont(Future.value(ByteData.sublistView(File('assets/fonts/Poppins-$w.ttf').readAsBytesSync())));
   }
   await poppins.load();
-  // Lucide icons ship as a font inside the package.
   final lucide = File('${Directory.current.path}/.dart_tool/package_config.json').readAsStringSync();
   final m = RegExp(r'"name":\s*"lucide_icons_flutter",\s*"rootUri":\s*"([^"]+)"').firstMatch(lucide);
   if (m != null) {
@@ -71,8 +68,8 @@ void main() {
           ),
         ));
         await tester.pumpAndSettle();
-        await expectLater(find.byType(MaterialApp),
-            matchesGoldenFile('../../build/preview/${e.key}_${dark ? 'dark' : 'light'}.png'));
+        await expectLater(
+            find.byType(MaterialApp), matchesGoldenFile('../../build/preview/${e.key}_${dark ? 'dark' : 'light'}.png'));
       });
     }
   }

@@ -1,14 +1,5 @@
 rules_version = '2';
 
-// ProductivDesk security rules — written for the refurbished schema
-// (docs/AUDIT_AND_PLAN.md, Phase 3). Deployed in ticket 2; do NOT deploy
-// before the app's data layer is switched to this schema.
-//
-// users/{uid}                     { displayName, createdAt }            (email stays in Auth only)
-// groups/{groupId}                { name, description, color, code, ownerId, memberIds[], createdAt, updatedAt }
-// groupCodes/{code}               { groupId }                           (get-only lookup for joining)
-// groups/{groupId}/tasks/{taskId} { groupId, title, description, priority, dueDate, assigneeIds[],
-//                                   createdBy, completed, completedAt, createdAt, updatedAt, checklist[] }
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -40,9 +31,7 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
 
-    // ---------------------------------------------------------------- users
     match /users/{userId} {
-      // Display names are shown to group mates; the doc holds nothing else sensitive.
       allow read: if signedIn();
       allow create, update: if signedIn() && uid() == userId
         && request.resource.data.keys().hasOnly(['displayName', 'createdAt', 'updatedAt'])
@@ -52,11 +41,7 @@ service cloud.firestore {
       allow delete: if signedIn() && uid() == userId;
     }
 
-    // --------------------------------------------------------------- groups
     match /groups/{groupId} {
-      // get: anyone signed in who knows the id (the join preview needs it; ids are unguessable
-      //      and only reachable through groupCodes or membership).
-      // list: only queries constrained to groups the caller belongs to.
       allow get: if signedIn();
       allow list: if signedIn() && uid() in resource.data.memberIds;
 
@@ -67,11 +52,9 @@ service cloud.firestore {
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 40;
 
-      // Owner may edit anything except ownership, and must stay a member.
       allow update: if isOwnerOf(resource)
           && request.resource.data.ownerId == resource.data.ownerId
           && uid() in request.resource.data.memberIds
-        // Anyone else may only add or remove themselves.
         || (signedIn() && onlyChanges(['memberIds', 'updatedAt'])
             && request.resource.data.memberIds.toSet().difference(resource.data.memberIds.toSet())
                  .union(resource.data.memberIds.toSet().difference(request.resource.data.memberIds.toSet()))
@@ -79,7 +62,6 @@ service cloud.firestore {
 
       allow delete: if isOwnerOf(resource);
 
-      // ------------------------------------------------------------- tasks
       match /tasks/{taskId} {
         allow read: if isMember(groupId);
 
@@ -89,8 +71,6 @@ service cloud.firestore {
           && request.resource.data.title is string
           && request.resource.data.title.size() > 0;
 
-        // Creator or group owner: full edit (createdBy/groupId fixed).
-        // Any other member: tick checklist items and complete/reopen only.
         allow update: if isMember(groupId)
           && request.resource.data.createdBy == resource.data.createdBy
           && request.resource.data.groupId == resource.data.groupId
@@ -102,16 +82,13 @@ service cloud.firestore {
       }
     }
 
-    // "My tasks" collection-group query: tasks assigned to the caller.
     match /{path=**}/tasks/{taskId} {
       allow read: if signedIn() && uid() in resource.data.assigneeIds;
     }
 
-    // ----------------------------------------------------------- groupCodes
     match /groupCodes/{code} {
       allow get: if signedIn();
       allow list: if false;
-      // Written in the same batch as the group (create) or by its owner (regenerate / delete).
       allow create: if signedIn()
         && getAfter(/databases/$(database)/documents/groups/$(request.resource.data.groupId)).data.ownerId == uid();
       allow delete: if signedIn() && isOwner(resource.data.groupId);

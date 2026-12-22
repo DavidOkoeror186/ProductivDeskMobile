@@ -34,7 +34,6 @@ class ChecklistItem {
       ChecklistItem(id: id, title: title ?? this.title, done: done ?? this.done);
 }
 
-/// `groups/{groupId}/tasks/{id}`.
 class Task {
   const Task({
     required this.id,
@@ -68,8 +67,7 @@ class Task {
 
   bool isAssignedTo(String uid) => assigneeIds.contains(uid);
 
-  bool isOverdue([DateTime? now]) =>
-      !completed && dueDate != null && dueDate!.isBefore(now ?? DateTime.now());
+  bool isOverdue([DateTime? now]) => !completed && dueDate != null && dueDate!.isBefore(now ?? DateTime.now());
 
   int get checklistDone => checklist.where((c) => c.done).length;
 
@@ -109,8 +107,6 @@ class Task {
         'updatedAt': FieldValue.serverTimestamp(),
       };
 
-  /// Full edit by the creator or the group owner. Keeps createdBy, groupId
-  /// and createdAt untouched (the rules reject changes to the first two).
   Map<String, dynamic> toUpdateMap() => {
         'title': title,
         'description': description,

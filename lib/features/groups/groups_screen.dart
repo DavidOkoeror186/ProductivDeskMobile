@@ -182,8 +182,6 @@ class GroupCard extends ConsumerWidget {
 Color _green(BuildContext context) => isDark(context) ? const Color(0xFF6EE7B7) : const Color(0xFF047857);
 Color _red(BuildContext context) => isDark(context) ? const Color(0xFFFCA5A5) : const Color(0xFFC81E1E);
 
-// ---------------------------------------------------------------- join sheet
-
 Future<void> showJoinGroupSheet(BuildContext context) => showModalBottomSheet(
       context: context,
       isScrollControlled: true,

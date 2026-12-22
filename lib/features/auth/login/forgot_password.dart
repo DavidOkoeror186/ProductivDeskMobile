@@ -34,7 +34,6 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       await ref.read(authRepositoryProvider).sendPasswordReset(_email.text);
       if (mounted) setState(() => _sent = true);
     } on AuthFailure catch (e) {
-      // Don't reveal whether an account exists for this email.
       if (e.message == AuthRepository.messageFor('user-not-found')) {
         if (mounted) setState(() => _sent = true);
       } else if (mounted) {

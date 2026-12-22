@@ -4,8 +4,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 
-/// "Log out?" confirmation from the design. Signing out needs no navigation:
-/// the AuthGate pops everything and shows the login screen.
 Future<void> showLogoutDialog(BuildContext context) async {
   final confirmed = await showDialog<bool>(
     context: context,
@@ -24,8 +22,7 @@ Future<void> showLogoutDialog(BuildContext context) async {
                 child: Icon(LucideIcons.logOut, color: Color(0xFFC81E1E), size: 26),
               ),
               const SizedBox(height: 14),
-              Text('Log out?',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: scheme.onSurface)),
+              Text('Log out?', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: scheme.onSurface)),
               const SizedBox(height: 14),
               Text('You can always sign back in later. Your groups and tasks will be here.',
                   textAlign: TextAlign.center,

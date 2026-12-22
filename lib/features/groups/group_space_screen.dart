@@ -221,7 +221,9 @@ class _Content extends ConsumerWidget {
                 );
               }
               return Column(
-                children: [for (final t in shown) ...[TaskRow(task: t), const SizedBox(height: 10)]],
+                children: [
+                  for (final t in shown) ...[TaskRow(task: t), const SizedBox(height: 10)]
+                ],
               );
             },
           ),
@@ -232,7 +234,6 @@ class _Content extends ConsumerWidget {
   }
 }
 
-/// "K7P-4QX" chip; tap copies the code.
 class CodeChip extends StatelessWidget {
   const CodeChip({super.key, required this.code});
   final String code;

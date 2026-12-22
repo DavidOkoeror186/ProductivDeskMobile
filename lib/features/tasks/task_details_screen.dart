@@ -32,9 +32,7 @@ class TaskDetailsScreen extends ConsumerWidget {
                 leading: const BackSquareButton(),
                 title: 'Task details',
                 centered: true,
-                trailing: canEdit
-                    ? _OptionsButton(task: task, group: group)
-                    : const SizedBox(width: 44),
+                trailing: canEdit ? _OptionsButton(task: task, group: group) : const SizedBox(width: 44),
               ),
             ),
             Expanded(
@@ -146,7 +144,8 @@ class _Body extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final people = ref.watch(profilesProvider(profilesKey([...task.assigneeIds, task.createdBy]))).valueOrNull ?? const {};
+    final people =
+        ref.watch(profilesProvider(profilesKey([...task.assigneeIds, task.createdBy]))).valueOrNull ?? const {};
     final uid = ref.watch(currentUidProvider);
     final due = task.dueDate;
     final overdue = task.isOverdue();
@@ -304,7 +303,9 @@ class _InfoCell extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(label,
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: muted(context))),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11, color: muted(context))),
                 Text(value,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

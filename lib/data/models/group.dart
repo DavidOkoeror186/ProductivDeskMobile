@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:productiv_mobile/data/models/firestore_parsing.dart';
 
-/// `groups/{id}`. A single owner; members join with the group code.
 class Group {
   const Group({
     required this.id,
@@ -19,10 +18,8 @@ class Group {
   final String name;
   final String description;
 
-  /// ARGB colour, e.g. 0xFF24A19C. Tasks in the group inherit it.
   final int colorValue;
 
-  /// Join code, also the id of `groupCodes/{code}`.
   final String code;
   final String ownerId;
   final List<String> memberIds;
@@ -46,7 +43,6 @@ class Group {
         updatedAt: readDate(map['updatedAt']),
       );
 
-  /// Map for a new document. The rules require memberIds == [ownerId].
   Map<String, dynamic> toCreateMap() => {
         'name': name,
         'description': description,
@@ -58,7 +54,6 @@ class Group {
         'updatedAt': FieldValue.serverTimestamp(),
       };
 
-  /// Owner-editable fields only. Never touches createdAt, ownerId or members.
   Map<String, dynamic> toUpdateMap() => {
         'name': name,
         'description': description,

@@ -32,9 +32,7 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     try {
-      await ref
-          .read(authRepositoryProvider)
-          .changePassword(currentPassword: _current.text, newPassword: _new.text);
+      await ref.read(authRepositoryProvider).changePassword(currentPassword: _current.text, newPassword: _new.text);
       if (mounted) {
         showSnack(context, 'Password updated');
         Navigator.of(context).pop();

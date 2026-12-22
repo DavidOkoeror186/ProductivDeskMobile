@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 
-/// Shared validators for the auth screens.
 class AuthValidators {
   static String? email(String? v) {
     final value = v?.trim() ?? '';
@@ -26,7 +25,6 @@ class AuthValidators {
   }
 }
 
-/// Field label above an outlined input, as in the design.
 class LabeledField extends StatelessWidget {
   const LabeledField({
     super.key,
@@ -95,7 +93,6 @@ class PasswordField extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
   final ValueChanged<String>? onChanged;
 
-  /// Replaces the show/hide button (e.g. a "passwords match" tick).
   final Widget? suffix;
 
   @override
@@ -142,17 +139,14 @@ class _Labeled extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(label,
-              style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  color: Theme.of(context).colorScheme.onSurface)),
+              style:
+                  TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Theme.of(context).colorScheme.onSurface)),
           const SizedBox(height: 8),
           child,
         ],
       );
 }
 
-/// Title + subtitle block used at the top of each auth screen.
 class AuthHeader extends StatelessWidget {
   const AuthHeader({super.key, required this.title, required this.subtitle});
   final String title;
@@ -166,11 +160,7 @@ class AuthHeader extends StatelessWidget {
       children: [
         Text(title,
             style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w600,
-                letterSpacing: -0.5,
-                height: 1.25,
-                color: scheme.onSurface)),
+                fontSize: 28, fontWeight: FontWeight.w600, letterSpacing: -0.5, height: 1.25, color: scheme.onSurface)),
         const SizedBox(height: 8),
         Text(subtitle, style: TextStyle(fontSize: 15, height: 1.5, color: scheme.onSurfaceVariant)),
       ],
@@ -178,7 +168,6 @@ class AuthHeader extends StatelessWidget {
   }
 }
 
-/// "Question? Action" footer line.
 class AuthFooterLink extends StatelessWidget {
   const AuthFooterLink({super.key, required this.question, required this.action, required this.onTap});
   final String question;
@@ -192,8 +181,7 @@ class AuthFooterLink extends StatelessWidget {
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text('$question ',
-            style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+        Text('$question ', style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(6),
@@ -201,9 +189,7 @@ class AuthFooterLink extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
             child: Text(action,
                 style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: dark ? AppColors.linkDark : AppColors.link)),
+                    fontSize: 14, fontWeight: FontWeight.w600, color: dark ? AppColors.linkDark : AppColors.link)),
           ),
         ),
       ],
@@ -211,7 +197,6 @@ class AuthFooterLink extends StatelessWidget {
   }
 }
 
-/// Filled 56px button with a spinner while [loading].
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({super.key, required this.label, required this.onPressed, this.loading = false});
   final String label;
@@ -234,8 +219,6 @@ void showErrorSnack(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
-/// Four-segment strength bar from the design. A rough guide, not a policy:
-/// the only hard rule is Firebase's 6-character minimum.
 class PasswordStrengthMeter extends StatelessWidget {
   const PasswordStrengthMeter({super.key, required this.password});
   final String password;

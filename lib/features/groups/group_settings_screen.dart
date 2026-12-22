@@ -45,8 +45,9 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     try {
-      await ref.read(groupRepositoryProvider).updateGroup(
-          g.copyWith(name: _name.text.trim(), description: _description.text.trim(), colorValue: _color));
+      await ref
+          .read(groupRepositoryProvider)
+          .updateGroup(g.copyWith(name: _name.text.trim(), description: _description.text.trim(), colorValue: _color));
       if (mounted) showSnack(context, 'Group updated');
     } catch (e) {
       if (mounted) showSnack(context, friendlyError(e));
@@ -121,8 +122,8 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
                               style: FilledButton.styleFrom(
                                 minimumSize: const Size(72, 40),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                textStyle: const TextStyle(
-                                    fontFamily: 'Poppins', fontSize: 14, fontWeight: FontWeight.w600),
+                                textStyle:
+                                    const TextStyle(fontFamily: 'Poppins', fontSize: 14, fontWeight: FontWeight.w600),
                               ),
                               onPressed: _saving ? null : () => _save(g),
                               child: const Text('Save'),
@@ -150,8 +151,7 @@ class _GroupSettingsScreenState extends ConsumerState<GroupSettingsScreen> {
                                   maxLength: 40,
                                   bold: true,
                                   onChanged: (_) => setState(() {}),
-                                  validator: (v) =>
-                                      (v == null || v.trim().isEmpty) ? 'Give the group a name' : null,
+                                  validator: (v) => (v == null || v.trim().isEmpty) ? 'Give the group a name' : null,
                                 ),
                               ),
                             ],

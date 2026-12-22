@@ -6,8 +6,6 @@ import 'package:productiv_mobile/data/repositories/auth_repository.dart';
 import 'package:productiv_mobile/features/auth/widgets/auth_widgets.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 
-/// Single-step sign-up: name, email, password. (Date of birth, gender,
-/// country and profile photo were cut; see docs/AUDIT_AND_PLAN.md.)
 class SignUpPage1 extends ConsumerStatefulWidget {
   const SignUpPage1({super.key});
 
@@ -37,7 +35,6 @@ class _SignUpPage1State extends ConsumerState<SignUpPage1> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
     try {
-      // On success the AuthGate pops this page and shows the home screen.
       await ref.read(authRepositoryProvider).signUp(
             displayName: '${_first.text.trim()} ${_last.text.trim()}',
             email: _email.text,
@@ -46,7 +43,6 @@ class _SignUpPage1State extends ConsumerState<SignUpPage1> {
     } on AuthFailure catch (e) {
       if (mounted) showErrorSnack(context, e.message);
     } catch (e) {
-      // Account created but the profile write failed (e.g. offline).
       if (mounted) showErrorSnack(context, 'Your account was created, but saving your profile failed.');
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -151,4 +147,3 @@ class _SignUpPage1State extends ConsumerState<SignUpPage1> {
     );
   }
 }
-

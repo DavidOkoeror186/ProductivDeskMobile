@@ -21,7 +21,6 @@ dependencies:
   uuid: ^4.5.1
   shared_preferences: ^2.5.0
 
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -37,7 +36,7 @@ flutter:
       fonts:
         - asset: assets/fonts/Poppins-BoldItalic.ttf
           style: italic
-        - asset: assets/fonts/Poppins-ExtraBold.ttf 
+        - asset: assets/fonts/Poppins-ExtraBold.ttf
           weight: 800
         - asset: assets/fonts/Poppins-ExtraBoldItalic.ttf
           style: italic
@@ -80,4 +79,3 @@ flutter:
     - family: Righteous
       fonts:
         - asset: assets/fonts/Righteous-Regular.ttf
-  

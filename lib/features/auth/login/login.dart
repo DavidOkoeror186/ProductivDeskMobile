@@ -34,7 +34,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
     try {
-      // On success the AuthGate swaps to the home screen.
       await ref.read(authRepositoryProvider).signIn(email: _email.text, password: _password.text);
     } on AuthFailure catch (e) {
       if (mounted) showErrorSnack(context, e.message);

@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/ui/common.dart';
 
-/// Push notifications are deferred, so the inbox is an honest empty state.
 class InboxScreen extends StatelessWidget {
   const InboxScreen({super.key, this.standalone = false});
 
-  /// True when pushed from the bell (shows a back button and its own Scaffold).
   final bool standalone;
 
   @override

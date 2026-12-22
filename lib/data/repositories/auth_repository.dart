@@ -1,8 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:productiv_mobile/data/repositories/user_repository.dart';
 
-/// Thin wrapper over Firebase Auth. Errors are thrown as [AuthFailure] with a
-/// message that can be shown to the user as-is.
 class AuthRepository {
   AuthRepository(this._auth, this._users);
 
@@ -14,30 +12,24 @@ class AuthRepository {
   User? get currentUser => _auth.currentUser;
 
   Future<void> signIn({required String email, required String password}) =>
-      _guard(() => _auth.signInWithEmailAndPassword(
-          email: email.trim(), password: password));
+      _guard(() => _auth.signInWithEmailAndPassword(email: email.trim(), password: password));
 
-  /// Creates the Auth account, sets its display name and writes the public
-  /// `users/{uid}` profile.
   Future<void> signUp({
     required String displayName,
     required String email,
     required String password,
   }) =>
       _guard(() async {
-        final cred = await _auth.createUserWithEmailAndPassword(
-            email: email.trim(), password: password);
+        final cred = await _auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
         final user = cred.user!;
         await user.updateDisplayName(displayName);
         await _users.createProfile(user.uid, displayName);
       });
 
-  Future<void> sendPasswordReset(String email) =>
-      _guard(() => _auth.sendPasswordResetEmail(email: email.trim()));
+  Future<void> sendPasswordReset(String email) => _guard(() => _auth.sendPasswordResetEmail(email: email.trim()));
 
   Future<void> signOut() => _auth.signOut();
 
-  /// Updates the name on the Auth account and the public profile.
   Future<void> updateDisplayName(String displayName) => _guard(() async {
         final user = _auth.currentUser!;
         await user.updateDisplayName(displayName);
@@ -45,9 +37,7 @@ class AuthRepository {
         await user.reload();
       });
 
-  /// Re-authenticates with the current password, then sets the new one.
-  Future<void> changePassword({required String currentPassword, required String newPassword}) =>
-      _guard(() async {
+  Future<void> changePassword({required String currentPassword, required String newPassword}) => _guard(() async {
         final user = _auth.currentUser!;
         final cred = EmailAuthProvider.credential(email: user.email!, password: currentPassword);
         await user.reauthenticateWithCredential(cred);

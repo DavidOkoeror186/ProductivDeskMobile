@@ -5,22 +5,16 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/data/models/task.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 
-/// Shared building blocks for the refurbished screens (design: Dec 2026).
-
 bool isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 
-/// Surface for cards: white in light mode, #1C2020 in dark.
 Color cardColor(BuildContext context) => Theme.of(context).colorScheme.surface;
 
-/// Muted fill for chips, stat tiles and segmented controls.
 Color chipFill(BuildContext context) => Theme.of(context).colorScheme.surfaceContainerHighest;
 
 Color ink(BuildContext context) => Theme.of(context).colorScheme.onSurface;
 Color muted(BuildContext context) => Theme.of(context).colorScheme.onSurfaceVariant;
 Color borderColor(BuildContext context) => Theme.of(context).colorScheme.outline;
 Color linkColor(BuildContext context) => isDark(context) ? AppColors.linkDark : AppColors.link;
-
-// ------------------------------------------------------------------- colours
 
 const avatarPalette = [
   Color(0xFF1565C0),
@@ -33,7 +27,6 @@ const avatarPalette = [
   Color(0xFF19807B),
 ];
 
-/// Stable colour for a person, from their uid.
 Color avatarColor(String seed) {
   var h = 0;
   for (final c in seed.codeUnits) {
@@ -42,7 +35,6 @@ Color avatarColor(String seed) {
   return avatarPalette[h % avatarPalette.length];
 }
 
-/// Colours a group can pick; tasks inherit their group's colour.
 const groupPalette = [
   Color(0xFF24A19C),
   Color(0xFF1565C0),
@@ -86,7 +78,6 @@ TagStyle priorityTag(BuildContext context, TaskPriority p) {
   return TagStyle(p.label, isDark(context) ? Color.lerp(fg, Colors.white, 0.35)! : fg, bg);
 }
 
-/// Status tag for a task row: Done, Overdue, else its priority.
 TagStyle taskTag(BuildContext context, Task t) {
   if (t.completed) {
     return TagStyle('Done', isDark(context) ? const Color(0xFF6EE7B7) : _low,
@@ -98,8 +89,6 @@ TagStyle taskTag(BuildContext context, Task t) {
   }
   return priorityTag(context, t.priority);
 }
-
-// --------------------------------------------------------------------- dates
 
 String shortDate(DateTime d) => DateFormat('MMM d').format(d);
 String longDate(DateTime d) => DateFormat('EEE, MMM d').format(d);
@@ -131,9 +120,6 @@ String initialsOf(String name) {
   return (parts.first[0] + parts.last[0]).toUpperCase();
 }
 
-// ------------------------------------------------------------------- widgets
-
-/// 44px outlined square icon button used in headers.
 class SquareIconButton extends StatelessWidget {
   const SquareIconButton({super.key, required this.icon, required this.tooltip, this.onPressed, this.filled = false});
   final IconData icon;
@@ -172,7 +158,6 @@ class BackSquareButton extends StatelessWidget {
       SquareIconButton(icon: icon, tooltip: tooltip, onPressed: () => Navigator.of(context).maybePop());
 }
 
-/// Header row: optional leading, a title, optional trailing.
 class ScreenHeader extends StatelessWidget {
   const ScreenHeader(
       {super.key, this.leading, required this.title, this.subtitle, this.trailing, this.centered = false});
@@ -251,7 +236,6 @@ class Tag extends StatelessWidget {
       );
 }
 
-/// Teal "brand" pill (group name, Owner badge).
 TagStyle brandTag(BuildContext context, String label) => TagStyle(
     label, linkColor(context), isDark(context) ? AppColors.primary.withValues(alpha: 0.2) : AppColors.tintLight);
 
@@ -277,7 +261,6 @@ class Avatar extends StatelessWidget {
       );
 }
 
-/// Overlapping avatars with an optional "+N".
 class AvatarStack extends StatelessWidget {
   const AvatarStack({super.key, required this.people, this.size = 28, this.max = 3, this.ring});
   final List<({String name, String seed})> people;
@@ -313,7 +296,6 @@ class AvatarStack extends StatelessWidget {
   }
 }
 
-/// Rounded-square initials tile for a group.
 class GroupBadge extends StatelessWidget {
   const GroupBadge({super.key, required this.name, required this.color, this.size = 46});
   final String name;
@@ -352,7 +334,6 @@ class SearchField extends StatelessWidget {
       );
 }
 
-/// Pill filter chips ("All · 4", "Owner · 2"...).
 class FilterChips<T> extends StatelessWidget {
   const FilterChips({super.key, required this.options, required this.selected, required this.onSelected});
   final List<(T, String)> options;
@@ -412,7 +393,6 @@ class _Chip extends StatelessWidget {
   }
 }
 
-/// iOS-style segmented control (group tabs, theme picker labels).
 class Segmented<T> extends StatelessWidget {
   const Segmented({super.key, required this.options, required this.selected, required this.onSelected});
   final List<(T, String)> options;
@@ -459,7 +439,6 @@ class Segmented<T> extends StatelessWidget {
       );
 }
 
-/// Small number-over-label tile (Active / Completed / Overdue).
 class StatTile extends StatelessWidget {
   const StatTile({super.key, required this.value, required this.label, this.color});
   final String value;
@@ -477,7 +456,6 @@ class StatTile extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    // Brand reds and greens are too dark on the dark surface; lift them.
                     color: color == null
                         ? ink(context)
                         : (isDark(context) ? Color.lerp(color, Colors.white, 0.4) : color))),
@@ -501,7 +479,6 @@ class SectionLabel extends StatelessWidget {
       );
 }
 
-/// Grouped settings-style row inside an [AppCard].
 class ListRow extends StatelessWidget {
   const ListRow({
     super.key,
@@ -602,7 +579,6 @@ class EmptyState extends StatelessWidget {
       );
 }
 
-/// Shows a loading spinner or an error message for an AsyncValue.
 class AsyncBody<T> extends StatelessWidget {
   const AsyncBody({super.key, required this.value, required this.builder});
   final AsyncValue<T> value;
@@ -626,7 +602,6 @@ String friendlyError(Object e) {
   return 'Something went wrong. Please try again.';
 }
 
-/// Fixed bottom bar holding the screen's main button.
 class BottomActionBar extends StatelessWidget {
   const BottomActionBar({super.key, required this.child});
   final Widget child;
@@ -648,7 +623,6 @@ void showSnack(BuildContext context, String message) {
     ..showSnackBar(SnackBar(content: Text(message)));
 }
 
-/// Two-button confirmation dialog in the design's style.
 Future<bool> confirmDialog(
   BuildContext context, {
   required IconData icon,
@@ -713,8 +687,6 @@ Future<bool> confirmDialog(
 Future<T?> push<T>(BuildContext context, Widget screen) =>
     Navigator.of(context).push<T>(MaterialPageRoute(builder: (_) => screen));
 
-/// Borderless input for text that sits directly inside a card. Unlike
-/// InputDecoration.collapsed, it also clears the theme's enabled/focused borders.
 InputDecoration bareInput(String hint, {TextStyle? hintStyle}) => InputDecoration(
       hintText: hint,
       hintStyle: hintStyle,

@@ -11,15 +11,12 @@ class UserRepository {
   Future<void> createProfile(String uid, String displayName) =>
       _users.doc(uid).set(AppUser(uid: uid, displayName: displayName).toCreateMap());
 
-  Future<void> updateDisplayName(String uid, String displayName) => _users
-      .doc(uid)
-      .update({'displayName': displayName, 'updatedAt': FieldValue.serverTimestamp()});
+  Future<void> updateDisplayName(String uid, String displayName) =>
+      _users.doc(uid).update({'displayName': displayName, 'updatedAt': FieldValue.serverTimestamp()});
 
-  Stream<AppUser?> watchUser(String uid) => _users.doc(uid).snapshots().map(
-      (s) => s.exists ? AppUser.fromMap(s.id, s.data()!) : null);
+  Stream<AppUser?> watchUser(String uid) =>
+      _users.doc(uid).snapshots().map((s) => s.exists ? AppUser.fromMap(s.id, s.data()!) : null);
 
-  /// Profiles for a list of uids (e.g. group members). Firestore `whereIn`
-  /// takes at most 30 values, so larger lists are fetched in chunks.
   Future<List<AppUser>> getUsers(List<String> uids) async {
     if (uids.isEmpty) return const [];
     final result = <AppUser>[];

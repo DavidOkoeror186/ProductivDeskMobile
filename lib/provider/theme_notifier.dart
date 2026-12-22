@@ -3,9 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:productiv_mobile/enums/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Loaded once in main() and injected with an override, so reads are sync.
-final sharedPreferencesProvider = Provider<SharedPreferences>(
-    (_) => throw UnimplementedError('Override sharedPreferencesProvider in main()'));
+final sharedPreferencesProvider =
+    Provider<SharedPreferences>((_) => throw UnimplementedError('Override sharedPreferencesProvider in main()'));
 
 class ThemeNotifier extends StateNotifier<ThemeMode> {
   ThemeNotifier(this._prefs) : super(_read(_prefs));
@@ -34,10 +33,9 @@ class ThemeNotifier extends StateNotifier<ThemeMode> {
   }
 }
 
-final themeModeProvider = StateNotifierProvider<ThemeNotifier, ThemeMode>(
-    (ref) => ThemeNotifier(ref.watch(sharedPreferencesProvider)));
+final themeModeProvider =
+    StateNotifierProvider<ThemeNotifier, ThemeMode>((ref) => ThemeNotifier(ref.watch(sharedPreferencesProvider)));
 
-/// Whether the onboarding carousel has been completed or skipped.
 class OnboardingSeenNotifier extends StateNotifier<bool> {
   OnboardingSeenNotifier(this._prefs) : super(_prefs.getBool(_key) ?? false);
 

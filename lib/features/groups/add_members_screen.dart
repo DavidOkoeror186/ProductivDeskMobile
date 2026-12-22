@@ -7,8 +7,6 @@ import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/ui/common.dart';
 
-/// Owner adds people they already share another group with. Everyone else
-/// joins with the group code (emails aren't stored, so there's no lookup).
 class AddMembersScreen extends ConsumerStatefulWidget {
   const AddMembersScreen({super.key, required this.groupId});
   final String groupId;
@@ -43,8 +41,6 @@ class _AddMembersScreenState extends ConsumerState<AddMembersScreen> {
     final myGroups = ref.watch(myGroupsProvider).valueOrNull ?? const <Group>[];
     final uid = ref.watch(currentUidProvider) ?? '';
 
-    // Everyone from your other groups who isn't in this one yet, with the
-    // groups you share so the list says where you know them from.
     final sharedIn = <String, List<String>>{};
     for (final g in myGroups) {
       if (g.id == widget.groupId) continue;

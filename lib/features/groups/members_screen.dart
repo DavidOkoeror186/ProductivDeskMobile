@@ -7,7 +7,6 @@ import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/features/groups/add_members_screen.dart';
 import 'package:productiv_mobile/ui/common.dart';
 
-/// Standalone members page (from group settings).
 class MembersScreen extends ConsumerWidget {
   const MembersScreen({super.key, required this.groupId});
   final String groupId;
@@ -34,7 +33,6 @@ class MembersScreen extends ConsumerWidget {
   }
 }
 
-/// Member rows with open-task counts; the owner can remove people.
 class MembersList extends ConsumerStatefulWidget {
   const MembersList({super.key, required this.group, this.searchable = false});
   final Group group;
@@ -75,7 +73,6 @@ class _MembersListState extends ConsumerState<MembersList> {
         AsyncBody<List<AppUser>>(
           value: membersAsync,
           builder: (members) {
-            // Owner first, then you, then alphabetical.
             final shown = members.where((m) => m.displayName.toLowerCase().contains(_query)).toList()
               ..sort((a, b) {
                 int rank(AppUser m) => group.isOwner(m.uid) ? 0 : (m.uid == uid ? 1 : 2);
@@ -90,9 +87,7 @@ class _MembersListState extends ConsumerState<MembersList> {
                     Container(
                       constraints: const BoxConstraints(minHeight: 62),
                       decoration: BoxDecoration(
-                        border: i == shown.length - 1
-                            ? null
-                            : Border(bottom: BorderSide(color: borderColor(context))),
+                        border: i == shown.length - 1 ? null : Border(bottom: BorderSide(color: borderColor(context))),
                       ),
                       child: Row(
                         children: [
@@ -106,8 +101,7 @@ class _MembersListState extends ConsumerState<MembersList> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: ink(context))),
-                                Text(_openLabel(openFor(m.uid)),
-                                    style: TextStyle(fontSize: 12, color: muted(context))),
+                                Text(_openLabel(openFor(m.uid)), style: TextStyle(fontSize: 12, color: muted(context))),
                               ],
                             ),
                           ),

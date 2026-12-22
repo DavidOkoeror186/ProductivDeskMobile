@@ -27,7 +27,6 @@ void main() {
 
     test('toCreateMap -> fromMap round-trips the editable fields', () {
       final map = sample().toCreateMap();
-      // Server timestamps are sentinels on write; simulate what comes back.
       map['createdAt'] = Timestamp.fromDate(DateTime(2026, 12, 1));
       map['updatedAt'] = Timestamp.fromDate(DateTime(2026, 12, 1));
       final back = Task.fromMap('t1', map);
@@ -50,7 +49,6 @@ void main() {
       expect(keys, isNot(contains('groupId')));
       expect(keys, isNot(contains('createdAt')));
       expect(keys, isNot(contains('completed')));
-      // ...but keeps the fields the old edit screen dropped.
       expect(keys, containsAll(['priority', 'assigneeIds', 'dueDate', 'checklist']));
     });
 
@@ -60,8 +58,11 @@ void main() {
         'priority': 'URGENT',
         'dueDate': null,
         'assigneeIds': ['u1', 7, null],
-        'createdAt': null, // pending server timestamp
-        'checklist': ['bad', {'id': 'c', 'title': 'ok'}],
+        'createdAt': null,
+        'checklist': [
+          'bad',
+          {'id': 'c', 'title': 'ok'}
+        ],
       });
       expect(t.title, 'Untitled task');
       expect(t.priority, TaskPriority.medium);
@@ -137,8 +138,6 @@ void main() {
   });
 }
 
-/// generateCode() doesn't touch Firestore, so any instance works; this
-/// avoids initialising Firebase in a unit test.
 class FakeFirestorePlaceholder implements FirebaseFirestore {
   FakeFirestorePlaceholder._();
   static final instance = FakeFirestorePlaceholder._();

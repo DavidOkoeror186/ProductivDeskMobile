@@ -1,8 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:productiv_mobile/data/models/firestore_parsing.dart';
 
-/// Public profile stored at `users/{uid}`. Readable by any signed-in user,
-/// so it holds only what teammates need to see. Email stays in Firebase Auth.
 class AppUser {
   const AppUser({required this.uid, required this.displayName, this.createdAt});
 
@@ -21,7 +19,6 @@ class AppUser {
         'createdAt': FieldValue.serverTimestamp(),
       };
 
-  /// Initials for avatars: up to two letters, uppercase.
   String get initials {
     final parts = displayName.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty);
     if (parts.isEmpty) return '?';

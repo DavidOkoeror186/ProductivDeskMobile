@@ -8,7 +8,6 @@ import 'package:productiv_mobile/ui/common.dart';
 
 enum _Filter { all, open, overdue, completed }
 
-/// Every task assigned to you, across all your groups.
 class AllTasksScreen extends ConsumerStatefulWidget {
   const AllTasksScreen({super.key});
 
@@ -69,9 +68,8 @@ class _AllTasksScreenState extends ConsumerState<AllTasksScreen> {
                   EmptyState(
                     icon: _query.isEmpty ? LucideIcons.listChecks : LucideIcons.searchX,
                     title: _query.isEmpty ? 'Nothing here' : 'No matching tasks',
-                    message: _query.isEmpty
-                        ? 'Tasks assigned to you will appear here.'
-                        : 'Try a different word or filter.',
+                    message:
+                        _query.isEmpty ? 'Tasks assigned to you will appear here.' : 'Try a different word or filter.',
                   )
                 else
                   AppCard(

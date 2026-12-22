@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 
-/// The ProductivDesk mark: three stacked cards with a check and two lines.
-/// Drawn from the design's 120x120 SVG, so it needs no image asset.
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.size = 56});
 
@@ -22,8 +20,7 @@ class _MarkPainter extends CustomPainter {
     canvas.scale(s);
 
     void card(double x, double y, Color c) => canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTWH(x, y, 72, 50), const Radius.circular(13)),
-        Paint()..color = c);
+        RRect.fromRectAndRadius(Rect.fromLTWH(x, y, 72, 50), const Radius.circular(13)), Paint()..color = c);
 
     card(33, 26, AppColors.tealDeep);
     card(24, 35, AppColors.tealLight);

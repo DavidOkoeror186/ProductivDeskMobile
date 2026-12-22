@@ -8,7 +8,6 @@ import 'package:productiv_mobile/features/tasks/task_form_screen.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/ui/common.dart';
 
-/// Signed-in root: Home · Groups · (+ new task) · Inbox · Account.
 class AppShell extends StatefulWidget {
   const AppShell({super.key, this.initialIndex = 0});
   final int initialIndex;

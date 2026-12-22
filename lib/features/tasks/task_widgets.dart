@@ -8,13 +8,11 @@ import 'package:productiv_mobile/features/tasks/task_details_screen.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/ui/common.dart';
 
-/// Groups the user belongs to, by id (for task colours and names).
 final myGroupsByIdProvider = Provider<Map<String, Group>>((ref) {
   final groups = ref.watch(myGroupsProvider).valueOrNull ?? const [];
   return {for (final g in groups) g.id: g};
 });
 
-/// Rich card used on Home: group pill, title, priority, checklist, dates, people.
 class TaskCard extends ConsumerWidget {
   const TaskCard({super.key, required this.task});
   final Task task;
@@ -86,8 +84,7 @@ class TaskCard extends ConsumerWidget {
                         ),
                         AvatarStack(
                           people: [
-                            for (final id in task.assigneeIds)
-                              (name: people[id]?.displayName ?? '?', seed: id),
+                            for (final id in task.assigneeIds) (name: people[id]?.displayName ?? '?', seed: id),
                           ],
                           size: 26,
                           max: 2,
@@ -105,8 +102,6 @@ class TaskCard extends ConsumerWidget {
   }
 }
 
-/// Compact row used in group and "all tasks" lists. Tapping the circle
-/// completes or reopens the task (any member may).
 class TaskRow extends ConsumerWidget {
   const TaskRow({super.key, required this.task, this.showGroup = false});
   final Task task;
@@ -158,7 +153,8 @@ class TaskRow extends ConsumerWidget {
                     height: 24,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: isDark(context) ? AppColors.borderDark : const Color(0xFFC9D5D4), width: 2),
+                      border:
+                          Border.all(color: isDark(context) ? AppColors.borderDark : const Color(0xFFC9D5D4), width: 2),
                     ),
                   ),
           ),
@@ -203,7 +199,6 @@ class TaskRow extends ConsumerWidget {
   }
 }
 
-/// Sort: open tasks first (soonest due, undated last), then completed.
 List<Task> sortTasks(Iterable<Task> tasks) {
   final list = tasks.toList();
   list.sort((a, b) {

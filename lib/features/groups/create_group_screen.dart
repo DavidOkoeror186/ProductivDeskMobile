@@ -8,8 +8,6 @@ import 'package:productiv_mobile/features/groups/group_space_screen.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/ui/common.dart';
 
-/// Create a group: name, description, colour. Members join with the code
-/// shown afterwards (icons and private/public groups were cut).
 class CreateGroupScreen extends ConsumerStatefulWidget {
   const CreateGroupScreen({super.key});
 
@@ -53,7 +51,9 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen> {
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
         builder: (context) => _ShareCodeSheet(name: group!.name, code: group.code),
       );
-      if (mounted) Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => GroupSpaceScreen(groupId: id)));
+      if (mounted) {
+        Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => GroupSpaceScreen(groupId: id)));
+      }
     } catch (e) {
       if (mounted) showSnack(context, friendlyError(e));
     } finally {
@@ -213,8 +213,7 @@ class _ShareCodeSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('$name is ready',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: ink(context))),
+              Text('$name is ready', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: ink(context))),
               const SizedBox(height: 6),
               Text('Share this code so your teammates can join.',
                   style: TextStyle(fontSize: 14, color: muted(context))),
@@ -228,7 +227,8 @@ class _ShareCodeSheet extends StatelessWidget {
                 child: Text(
                   GroupRepository.formatCode(code),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 34, fontWeight: FontWeight.w600, letterSpacing: 4, color: linkColor(context)),
+                  style:
+                      TextStyle(fontSize: 34, fontWeight: FontWeight.w600, letterSpacing: 4, color: linkColor(context)),
                 ),
               ),
               const SizedBox(height: 20),

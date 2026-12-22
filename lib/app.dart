@@ -33,10 +33,6 @@ class MainApp extends ConsumerWidget {
   }
 }
 
-/// Chooses the root screen from auth state. Screens never navigate after
-/// signing in, signing up or signing out: when the uid changes, anything
-/// pushed on top of the root (login, sign-up, settings...) is popped and the
-/// root swaps to the right screen.
 class AuthGate extends ConsumerWidget {
   const AuthGate({super.key});
 
@@ -82,7 +78,11 @@ class _Splash extends StatelessWidget {
                     TextSpan(text: 'Desk', style: TextStyle(color: dark ? AppColors.linkDark : AppColors.link)),
                   ]),
                   style: TextStyle(
-                      fontSize: 30, fontWeight: FontWeight.w600, letterSpacing: -0.6, height: 1, color: scheme.onSurface),
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.6,
+                      height: 1,
+                      color: scheme.onSurface),
                 ),
                 const SizedBox(height: 18),
                 Text('Get things done, together.', style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant)),

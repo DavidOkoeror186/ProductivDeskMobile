@@ -1,5 +1,3 @@
-// Renders the signed-in screens with sample data to PNGs for a visual check:
-//   flutter test test/preview --update-goldens --run-skipped
 @Tags(['preview'])
 library;
 
@@ -102,7 +100,10 @@ final _tasks = [
     assigneeIds: const ['me', 'u2'],
     createdBy: 'u2',
     dueDate: _today,
-    checklist: const [ChecklistItem(id: 'c1', title: 'Pick photos', done: true), ChecklistItem(id: 'c2', title: 'Layout')],
+    checklist: const [
+      ChecklistItem(id: 'c1', title: 'Pick photos', done: true),
+      ChecklistItem(id: 'c2', title: 'Layout')
+    ],
   ),
   Task(
     id: 't3',
@@ -145,8 +146,7 @@ List<Override> _overrides(SharedPreferences sp) => [
       myGroupsProvider.overrideWith((ref) => Stream.value(_groups)),
       myTasksProvider.overrideWith((ref) => Stream.value(_tasks)),
       groupProvider.overrideWith((ref, id) => Stream.value(_groups.firstWhere((g) => g.id == id))),
-      groupTasksProvider.overrideWith(
-          (ref, id) => Stream.value(_tasks.where((t) => t.groupId == id).toList())),
+      groupTasksProvider.overrideWith((ref, id) => Stream.value(_tasks.where((t) => t.groupId == id).toList())),
       taskProvider.overrideWith((ref, key) => Stream.value(_tasks.firstWhere((t) => t.id == key.taskId))),
       groupMembersProvider.overrideWith((ref, id) async {
         final g = _groups.firstWhere((g) => g.id == id);
@@ -154,7 +154,10 @@ List<Override> _overrides(SharedPreferences sp) => [
       }),
       profilesProvider.overrideWith((ref, key) async {
         final ids = key.split(',');
-        return {for (final p in _people) if (ids.contains(p.uid)) p.uid: p};
+        return {
+          for (final p in _people)
+            if (ids.contains(p.uid)) p.uid: p
+        };
       }),
     ];
 
@@ -204,7 +207,6 @@ void main() {
           ),
         ));
         await tester.pumpAndSettle();
-        // Let the members tab / async profile loads finish.
         await tester.pump(const Duration(milliseconds: 50));
         await tester.pumpAndSettle();
         await expectLater(find.byType(MaterialApp),

@@ -41,9 +41,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     try {
-      await ref
-          .read(authRepositoryProvider)
-          .updateDisplayName('${_first.text.trim()} ${_last.text.trim()}'.trim());
+      await ref.read(authRepositoryProvider).updateDisplayName('${_first.text.trim()} ${_last.text.trim()}'.trim());
       if (mounted) {
         showSnack(context, 'Profile updated');
         Navigator.of(context).pop();

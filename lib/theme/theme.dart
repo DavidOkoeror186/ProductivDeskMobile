@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 
-/// Light and dark themes from the refurbished design: Poppins, teal brand,
-/// 14px-radius outlined inputs, 16px-radius filled buttons.
 class AppTheme {
   static ThemeData get lightTheme => _build(Brightness.light);
   static ThemeData get darkTheme => _build(Brightness.dark);
@@ -57,8 +55,7 @@ class AppTheme {
         backgroundColor: background,
         foregroundColor: ink,
         centerTitle: false,
-        titleTextStyle: TextStyle(
-            fontFamily: fontFamily, color: ink, fontSize: 20, fontWeight: FontWeight.w600),
+        titleTextStyle: TextStyle(fontFamily: fontFamily, color: ink, fontSize: 20, fontWeight: FontWeight.w600),
         iconTheme: IconThemeData(color: ink, size: 22),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -66,8 +63,7 @@ class AppTheme {
         fillColor: surface,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         hintStyle: TextStyle(fontFamily: fontFamily, color: hint, fontSize: 15),
-        prefixIconColor: WidgetStateColor.resolveWith(
-            (s) => s.contains(WidgetState.focused) ? link : hint),
+        prefixIconColor: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.focused) ? link : hint),
         suffixIconColor: hint,
         errorStyle: const TextStyle(fontFamily: fontFamily, fontSize: 12),
         errorMaxLines: 2,
@@ -75,7 +71,8 @@ class AppTheme {
         enabledBorder: OutlineInputBorder(borderRadius: radius14, borderSide: BorderSide(color: border, width: 1.5)),
         focusedBorder: OutlineInputBorder(
             borderRadius: radius14, borderSide: const BorderSide(color: AppColors.primary, width: 1.5)),
-        errorBorder: OutlineInputBorder(borderRadius: radius14, borderSide: BorderSide(color: scheme.error, width: 1.5)),
+        errorBorder:
+            OutlineInputBorder(borderRadius: radius14, borderSide: BorderSide(color: scheme.error, width: 1.5)),
         focusedErrorBorder:
             OutlineInputBorder(borderRadius: radius14, borderSide: BorderSide(color: scheme.error, width: 1.5)),
       ),
@@ -120,8 +117,8 @@ class AppTheme {
     );
   }
 
-  static TextStyle _s(Color c, double size, FontWeight w, double height) => TextStyle(
-      fontFamily: fontFamily, color: c, fontSize: size.sp, fontWeight: w, height: height);
+  static TextStyle _s(Color c, double size, FontWeight w, double height) =>
+      TextStyle(fontFamily: fontFamily, color: c, fontSize: size.sp, fontWeight: w, height: height);
 
   static TextTheme _textTheme(Color c) => TextTheme(
         displayLarge: _s(c, 57, FontWeight.w400, 1.12),

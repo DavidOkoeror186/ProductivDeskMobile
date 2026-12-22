@@ -37,7 +37,6 @@ class _OnboardingState extends ConsumerState<Onboarding> {
     super.dispose();
   }
 
-  // The AuthGate swaps to the login screen once this is set.
   void _finish() => ref.read(onboardingSeenProvider.notifier).markSeen();
 
   void _next() {
@@ -122,7 +121,6 @@ class _OnboardingState extends ConsumerState<Onboarding> {
   }
 }
 
-/// Soft teal panel with the mark and floating "task" chips.
 class _HeroPanel extends StatelessWidget {
   const _HeroPanel({required this.index, required this.dark});
   final int index;
@@ -181,9 +179,16 @@ class _HeroPanel extends StatelessWidget {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip.done(this.title, this.subtitle) : kind = 0, icon = null;
-  const _Chip.badge(this.title, this.subtitle) : kind = 1, icon = null;
-  const _Chip.avatars(this.title) : kind = 2, subtitle = null, icon = null;
+  const _Chip.done(this.title, this.subtitle)
+      : kind = 0,
+        icon = null;
+  const _Chip.badge(this.title, this.subtitle)
+      : kind = 1,
+        icon = null;
+  const _Chip.avatars(this.title)
+      : kind = 2,
+        subtitle = null,
+        icon = null;
   const _Chip.icon(this.icon, this.title, this.subtitle) : kind = 3;
 
   final int kind;
@@ -202,19 +207,16 @@ class _Chip extends StatelessWidget {
         leading = Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(color: const Color(0xFFFFF0E5), borderRadius: BorderRadius.circular(999)),
-          child: Text(title,
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFFC2410C))),
+          child:
+              Text(title, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFFC2410C))),
         );
       case 2:
         leading = SizedBox(
           width: 64,
           height: 28,
           child: Stack(children: [
-            for (final (i, (t, c)) in const [
-              ('AJ', Color(0xFF1565C0)),
-              ('EA', Color(0xFF8E24AA)),
-              ('TB', Color(0xFFB45309))
-            ].indexed)
+            for (final (i, (t, c))
+                in const [('AJ', Color(0xFF1565C0)), ('EA', Color(0xFF8E24AA)), ('TB', Color(0xFFB45309))].indexed)
               Positioned(
                 left: i * 18.0,
                 child: Container(
@@ -226,7 +228,8 @@ class _Chip extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(color: dark ? AppColors.surfaceDark : Colors.white, width: 2),
                   ),
-                  child: Text(t, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white)),
+                  child:
+                      Text(t, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white)),
                 ),
               ),
           ]),
@@ -252,7 +255,9 @@ class _Chip extends StatelessWidget {
       decoration: BoxDecoration(
         color: dark ? AppColors.surfaceDark : Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: AppColors.ink.withValues(alpha: 0.10), blurRadius: 24, offset: const Offset(0, 8))],
+        boxShadow: [
+          BoxShadow(color: AppColors.ink.withValues(alpha: 0.10), blurRadius: 24, offset: const Offset(0, 8))
+        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

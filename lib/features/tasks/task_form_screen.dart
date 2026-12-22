@@ -9,8 +9,6 @@ import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/ui/common.dart';
 import 'package:uuid/uuid.dart';
 
-/// New task (no [existing]) or edit task. Start dates were cut; a task has
-/// a due date only. Tasks take their group's colour.
 class TaskFormScreen extends ConsumerStatefulWidget {
   const TaskFormScreen({super.key, this.existing, this.groupId});
   final Task? existing;
@@ -61,7 +59,6 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
       helpText: 'Due date',
     );
     if (picked != null) {
-      // End of the chosen day, so "due today" isn't overdue at noon.
       setState(() => _due = DateTime(picked.year, picked.month, picked.day, 23, 59));
     }
   }
@@ -534,7 +531,6 @@ class _PriorityPicker extends StatelessWidget {
       );
 }
 
-/// Bottom sheet: pick assignees from the group's members.
 class AssignPeopleSheet extends ConsumerStatefulWidget {
   const AssignPeopleSheet({super.key, required this.groupId, required this.initial});
   final String groupId;

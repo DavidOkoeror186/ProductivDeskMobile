@@ -47,20 +47,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           final overdue = open.where((t) => t.isOverdue(now)).length;
           final today = _day(now);
 
-          // Checklist progress across today's tasks, or all open tasks if none are due today.
           final dueToday = tasks.where((t) => t.dueDate != null && _sameDay(t.dueDate!, today)).toList();
           final pool = dueToday.isEmpty ? open : dueToday;
           final items = pool.fold<int>(0, (s, t) => s + t.checklist.length);
           final ticked = pool.fold<int>(0, (s, t) => s + t.checklistDone);
-          final pct = items == 0
-              ? (pool.isEmpty ? 0.0 : pool.where((t) => t.completed).length / pool.length)
-              : ticked / items;
+          final pct =
+              items == 0 ? (pool.isEmpty ? 0.0 : pool.where((t) => t.completed).length / pool.length) : ticked / items;
 
           var shown = tasks.where((t) => t.dueDate != null && _sameDay(t.dueDate!, _selected));
           if (_selected == today) {
-            // Today also shows anything overdue so it doesn't get lost.
-            shown = tasks.where((t) =>
-                (t.dueDate != null && _sameDay(t.dueDate!, today)) || t.isOverdue(now));
+            shown = tasks.where((t) => (t.dueDate != null && _sameDay(t.dueDate!, today)) || t.isOverdue(now));
           }
           if (_query.isNotEmpty) {
             shown = tasks.where((t) => t.title.toLowerCase().contains(_query));

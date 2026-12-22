@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/features/auth/login/login.dart';
 import 'package:productiv_mobile/features/auth/onboarding/onboarding.dart';
-import 'package:productiv_mobile/features/home/views/navbar.dart';
+import 'package:productiv_mobile/features/shell/app_shell.dart';
 import 'package:productiv_mobile/provider/theme_notifier.dart';
-import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/theme.dart';
 import 'package:productiv_mobile/widget/brand_mark.dart';
 
@@ -22,14 +20,13 @@ class MainApp extends ConsumerWidget {
       designSize: const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (context, _) => GetMaterialApp(
+      builder: (context, _) => MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'ProductivDesk',
         themeMode: themeMode,
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         home: const AuthGate(),
-        getPages: AppRouter.routes,
       ),
     );
   }
@@ -55,7 +52,7 @@ class AuthGate extends ConsumerWidget {
       loading: () => const _Splash(),
       error: (_, __) => const LoginPage(),
       data: (user) {
-        if (user != null) return const Navbar();
+        if (user != null) return const AppShell();
         return ref.watch(onboardingSeenProvider) ? const LoginPage() : const Onboarding();
       },
     );

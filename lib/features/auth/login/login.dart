@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:get/get.dart';
+import 'package:productiv_mobile/ui/common.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/data/repositories/auth_repository.dart';
@@ -84,7 +84,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
-                            onPressed: () => Get.to(() => ForgotPasswordPage(initialEmail: _email.text)),
+                            onPressed: () => push(context, ForgotPasswordPage(initialEmail: _email.text)),
                             child: const Text('Forgot password?'),
                           ),
                         ),
@@ -95,7 +95,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         AuthFooterLink(
                           question: 'New to ProductivDesk?',
                           action: 'Create an account',
-                          onTap: () => Get.to(() => const SignUpPage1()),
+                          onTap: () => push(context, const SignUpPage1()),
                         ),
                       ],
                     ),

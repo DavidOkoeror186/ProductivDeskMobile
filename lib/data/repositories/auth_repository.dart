@@ -37,6 +37,23 @@ class AuthRepository {
 
   Future<void> signOut() => _auth.signOut();
 
+  /// Updates the name on the Auth account and the public profile.
+  Future<void> updateDisplayName(String displayName) => _guard(() async {
+        final user = _auth.currentUser!;
+        await user.updateDisplayName(displayName);
+        await _users.updateDisplayName(user.uid, displayName);
+        await user.reload();
+      });
+
+  /// Re-authenticates with the current password, then sets the new one.
+  Future<void> changePassword({required String currentPassword, required String newPassword}) =>
+      _guard(() async {
+        final user = _auth.currentUser!;
+        final cred = EmailAuthProvider.credential(email: user.email!, password: currentPassword);
+        await user.reauthenticateWithCredential(cred);
+        await user.updatePassword(newPassword);
+      });
+
   Future<T> _guard<T>(Future<T> Function() action) async {
     try {
       return await action();
@@ -51,6 +68,8 @@ class AuthRepository {
         return 'That email address doesn\'t look right.';
       case 'user-disabled':
         return 'This account has been disabled.';
+      case 'requires-recent-login':
+        return 'For security, log out and back in, then try again.';
       case 'user-not-found':
       case 'wrong-password':
       case 'invalid-credential':

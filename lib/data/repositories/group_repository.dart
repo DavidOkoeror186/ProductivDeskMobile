@@ -53,6 +53,15 @@ class GroupRepository {
 
   Future<void> updateGroup(Group group) => _groups.doc(group.id).update(group.toUpdateMap());
 
+  /// The group a code points to, without joining it (for the join preview).
+  Future<Group?> previewCode(String rawCode) async {
+    final codeSnap = await _codes.doc(normalizeCode(rawCode)).get();
+    final groupId = codeSnap.data()?['groupId'];
+    if (groupId is! String) return null;
+    final groupSnap = await _groups.doc(groupId).get();
+    return groupSnap.exists ? Group.fromMap(groupSnap.id, groupSnap.data()!) : null;
+  }
+
   /// Looks up a code and adds the user to that group.
   Future<JoinResult> joinWithCode(String rawCode, String uid) async {
     final code = normalizeCode(rawCode);

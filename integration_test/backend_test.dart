@@ -15,7 +15,7 @@ import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/data/repositories/group_repository.dart';
 import 'package:productiv_mobile/features/auth/login/login.dart';
 import 'package:productiv_mobile/features/auth/onboarding/onboarding.dart';
-import 'package:productiv_mobile/features/home/views/navbar.dart';
+import 'package:productiv_mobile/features/shell/app_shell.dart';
 import 'package:productiv_mobile/firebase_options.dart';
 import 'package:productiv_mobile/provider/theme_notifier.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,7 +29,7 @@ Future<void> pumpUntil(WidgetTester tester, Finder finder, {Duration timeout = c
   final visible = find.byType(Text).evaluate().map((e) => (e.widget as Text).data).whereType<String>();
   final snacks = find.byType(SnackBar, skipOffstage: false).evaluate().length;
   fail('Timed out waiting for $finder. Signed in: ${FirebaseAuth.instance.currentUser?.email}. '
-      'Snackbars: $snacks. Navbar offstage: ${find.byType(Navbar, skipOffstage: false).evaluate().length}. '
+      'Snackbars: $snacks. AppShell offstage: ${find.byType(AppShell, skipOffstage: false).evaluate().length}. '
       'Visible text: ${visible.join(' | ')}');
 }
 
@@ -118,10 +118,10 @@ void main() {
     tester.widget<FilledButton>(createButton).onPressed!();
 
     // The gate pops sign-up and shows home without any manual navigation.
-    await pumpUntil(tester, find.byType(Navbar));
+    await pumpUntil(tester, find.byType(AppShell));
     expect(find.byType(LoginPage), findsNothing);
 
-    final container = ProviderScope.containerOf(tester.element(find.byType(Navbar)));
+    final container = ProviderScope.containerOf(tester.element(find.byType(AppShell)));
     final uid = FirebaseAuth.instance.currentUser!.uid;
     final db = FirebaseFirestore.instance;
 
@@ -194,7 +194,7 @@ void main() {
     await container.read(authRepositoryProvider).signOut();
     await pumpUntil(tester, find.byType(LoginPage));
     await container.read(authRepositoryProvider).signIn(email: email, password: password);
-    await pumpUntil(tester, find.byType(Navbar));
+    await pumpUntil(tester, find.byType(AppShell));
 
     // Remove the throwaway account.
     await db.collection('users').doc(uid).delete();

@@ -121,7 +121,7 @@ class _SignUpPage1State extends ConsumerState<SignUpPage1> {
                     onChanged: (_) => setState(() {}),
                   ),
                   const SizedBox(height: 8),
-                  _StrengthMeter(password: _password.text),
+                  PasswordStrengthMeter(password: _password.text),
                   const SizedBox(height: 16),
                   PasswordField(
                     label: 'Confirm password',
@@ -152,53 +152,3 @@ class _SignUpPage1State extends ConsumerState<SignUpPage1> {
   }
 }
 
-/// Four-segment strength bar from the design. A rough guide, not a policy:
-/// the only hard rule is Firebase's 6-character minimum.
-class _StrengthMeter extends StatelessWidget {
-  const _StrengthMeter({required this.password});
-  final String password;
-
-  static int score(String p) {
-    if (p.length < 6) return p.isEmpty ? 0 : 1;
-    var s = 1;
-    if (p.length >= 10) s++;
-    if (RegExp(r'[0-9]').hasMatch(p) && RegExp(r'[A-Za-z]').hasMatch(p)) s++;
-    if (RegExp(r'[^A-Za-z0-9]').hasMatch(p) || RegExp(r'[A-Z]').hasMatch(p)) s++;
-    return s.clamp(0, 4);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final s = score(password);
-    final scheme = Theme.of(context).colorScheme;
-    final (label, color) = switch (s) {
-      0 => ('At least 6 characters', scheme.onSurfaceVariant),
-      1 => ('Too short · at least 6 characters', scheme.error),
-      2 => ('Okay password', AppColors.mediumLight),
-      _ => ('Strong password', AppColors.success),
-    };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            for (var i = 0; i < 4; i++) ...[
-              if (i > 0) const SizedBox(width: 4),
-              Expanded(
-                child: Container(
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: i < s ? color : scheme.outline,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-        const SizedBox(height: 6),
-        Text(label, style: TextStyle(fontSize: 12, color: color)),
-      ],
-    );
-  }
-}

@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get/get.dart';
 import 'package:productiv_mobile/app.dart';
 import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/data/repositories/auth_repository.dart';
@@ -40,7 +39,7 @@ Future<Widget> app(FakeAuthRepository repo, {Map<String, Object> prefs = const {
     ],
     child: ScreenUtilInit(
       designSize: const Size(375, 812),
-      builder: (context, _) => GetMaterialApp(theme: AppTheme.lightTheme, home: const AuthGate()),
+      builder: (context, _) => MaterialApp(theme: AppTheme.lightTheme, home: const AuthGate()),
     ),
   );
 }

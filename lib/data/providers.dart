@@ -48,11 +48,21 @@ final myGroupsProvider = StreamProvider<List<Group>>((ref) {
 final groupProvider = StreamProvider.family<Group?, String>(
     (ref, groupId) => ref.watch(groupRepositoryProvider).watchGroup(groupId));
 
+/// Public profiles for a set of uids, keyed by uid. The family key is the
+/// sorted, comma-joined uid list so equal sets share one fetch.
+final profilesProvider = FutureProvider.family<Map<String, AppUser>, String>((ref, key) async {
+  final uids = key.isEmpty ? <String>[] : key.split(',');
+  final users = await ref.watch(userRepositoryProvider).getUsers(uids);
+  return {for (final u in users) u.uid: u};
+});
+
+String profilesKey(Iterable<String> uids) => (uids.toSet().toList()..sort()).join(',');
+
 /// Public profiles of a group's members, refreshed when membership changes.
 final groupMembersProvider = FutureProvider.family<List<AppUser>, String>((ref, groupId) async {
-  final memberIds = ref.watch(groupProvider(groupId).select((g) => g.valueOrNull?.memberIds));
-  if (memberIds == null) return const [];
-  return ref.watch(userRepositoryProvider).getUsers(memberIds);
+  final key = ref.watch(groupProvider(groupId).select((g) => profilesKey(g.valueOrNull?.memberIds ?? const [])));
+  final map = await ref.watch(profilesProvider(key).future);
+  return map.values.toList()..sort((a, b) => a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase()));
 });
 
 // --------------------------------------------------------------------- tasks

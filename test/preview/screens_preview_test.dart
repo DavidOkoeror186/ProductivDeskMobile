@@ -10,7 +10,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get/get.dart';
 import 'package:productiv_mobile/features/auth/login/forgot_password.dart';
 import 'package:productiv_mobile/features/auth/login/login.dart';
 import 'package:productiv_mobile/features/auth/onboarding/onboarding.dart';
@@ -62,7 +61,7 @@ void main() {
           overrides: [sharedPreferencesProvider.overrideWithValue(sp)],
           child: ScreenUtilInit(
             designSize: const Size(375, 812),
-            builder: (context, _) => GetMaterialApp(
+            builder: (context, _) => MaterialApp(
               debugShowCheckedModeBanner: false,
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
@@ -72,7 +71,7 @@ void main() {
           ),
         ));
         await tester.pumpAndSettle();
-        await expectLater(find.byType(GetMaterialApp),
+        await expectLater(find.byType(MaterialApp),
             matchesGoldenFile('../../build/preview/${e.key}_${dark ? 'dark' : 'light'}.png'));
       });
     }

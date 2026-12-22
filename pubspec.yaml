@@ -12,20 +12,13 @@ dependencies:
   firebase_auth: ^5.6.0
   firebase_core: ^3.14.0
   cloud_firestore: ^5.6.9
-  firebase_storage: 12.4.7
-  get: ^4.7.2
   flutter_screenutil: ^5.9.3
   lucide_icons_flutter: ^4.0.5
-  smooth_page_indicator: ^1.2.0+3
-  iconsax: ^0.0.8
-  flutter_datetime_picker_plus: ^2.2.0
   intl: ^0.20.2
   dropdown_button2: ^2.3.9
   email_validator: ^3.0.0
-  auto_size_text: ^3.0.0
   flutter_riverpod: ^2.6.1
   uuid: ^4.5.1
-  image_picker: ^1.0.4
   shared_preferences: ^2.5.0
 
 
@@ -88,5 +81,3 @@ flutter:
       fonts:
         - asset: assets/fonts/Righteous-Regular.ttf
   
-  assets:
-    - assets/images/

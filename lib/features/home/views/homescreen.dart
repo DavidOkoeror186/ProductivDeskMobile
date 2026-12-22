@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
 import 'package:productiv_mobile/features/home/views/widgets/assigned_tasks.dart';
 import 'package:productiv_mobile/features/notification/notitfication.dart';
@@ -154,7 +154,7 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                             transition: Transition.rightToLeftWithFade,
                             duration: const Duration(milliseconds: 500));
                       },
-                      child: Icon(MdiIcons.bellOutline,
+                      child: Icon(LucideIcons.bell,
                           size: 24.sp,
                           color: dark
                               ? AppColors.backgroundLight
@@ -244,7 +244,7 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                               shape: BoxShape.circle),
                           child: Center(
                             child: Icon(
-                              MdiIcons.clockOutline,
+                              LucideIcons.clock,
                               color: dark
                                   ? AppColors.primary
                                   : AppColors.primaryDark,
@@ -265,7 +265,7 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                     hint: "Search Tasks",
                     height: 50.h,
                     prefixIcon: Icon(
-                      MdiIcons.magnify,
+                      LucideIcons.search,
                       color: dark ? AppColors.greyDark : AppColors.greyLight,
                     ),
                   ),
@@ -301,8 +301,8 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                         },
                         child: Icon(
                           isGrid
-                              ? MdiIcons.formatListBulleted
-                              : MdiIcons.gridLarge,
+                              ? LucideIcons.list
+                              : LucideIcons.layoutGrid,
                           size: 24.sp,
                         ),
                       ),

@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
 import 'package:productiv_mobile/features/auth/profile/account.dart';
 import 'package:productiv_mobile/router/get.router.dart';
@@ -103,7 +103,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         children: [
                           SizedBox(height: 30.h),
                           MePageContent(
-                              icon: MdiIcons.lockOutline,
+                              icon: LucideIcons.lock,
                               title: 'Security',
                               subTitle: "Manage your security prferences",
                               onPressed: () {
@@ -114,7 +114,7 @@ class _SettingsPageState extends State<SettingsPage> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               MePageContent(
-                                  icon: MdiIcons.bellOutline,
+                                  icon: LucideIcons.bell,
                                   title: 'Notifications',
                                   subTitle: "Enable push notifications",
                                   onPressed: () {
@@ -143,7 +143,7 @@ class _SettingsPageState extends State<SettingsPage> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 MePageContent(
-                                    icon: MdiIcons.themeLightDark,
+                                    icon: LucideIcons.sunMoon,
                                     title: 'Theme',
                                     subTitle: "Select your preferred theme",
                                     onPressed: () {

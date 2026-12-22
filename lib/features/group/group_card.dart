@@ -8,7 +8,6 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:productiv_mobile/enums/group_role.dart';
 import 'package:productiv_mobile/features/group/group_settings.dart';
 import 'package:productiv_mobile/features/home/task_screen/admin/task_screen.dart';
@@ -671,7 +670,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                     child: IconButton(
                         onPressed: widget.onIconTapped!,
                         icon: Icon(
-                          MdiIcons.close,
+                          LucideIcons.x,
                           size: 20.sp,
                         )),
                   ),
@@ -754,7 +753,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Icon(MdiIcons.calendarOutline,
+                        Icon(LucideIcons.calendar,
                             size: 18.sp,
                             color: dark
                                 ? AppColors.greyDark.withOpacity(0.7)

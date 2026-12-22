@@ -10,7 +10,6 @@ import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dar
 import 'package:productiv_mobile/features/tasks/data/models/task_model.dart';
 import 'package:productiv_mobile/features/tasks/providers/task_notifier.dart';
 import 'package:productiv_mobile/features/tasks/providers/todo_notifier.dart';
-import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
@@ -456,7 +455,7 @@ class _EditTaskState extends ConsumerState<EditTask> {
                       alignment: Alignment.centerRight,
                       child: CustomIconButton(
                         onPressed: () {
-                          Get.toNamed(AppRouter.addTodo);
+                          AppSnackbar.show(context, "Not available yet");
                         },
                         icon: Icon(
                           CupertinoIcons.add,
@@ -514,7 +513,7 @@ class _EditTaskState extends ConsumerState<EditTask> {
                       alignment: Alignment.centerRight,
                       child: CustomIconButton(
                         onPressed: () {
-                          Get.toNamed(AppRouter.addContributors);
+                          AppSnackbar.show(context, "Not available yet");
                         },
                         icon: Icon(
                           CupertinoIcons.add,

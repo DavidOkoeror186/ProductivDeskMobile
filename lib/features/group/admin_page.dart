@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/group/group_card.dart';
 import 'package:productiv_mobile/features/tasks/providers/auth_provider.dart';
 import 'package:productiv_mobile/provider/admin_group_notifier.dart';
@@ -69,7 +69,7 @@ class _AdminPageState extends ConsumerState<AdminPage> {
                     // Delete logic
                   },
                   child: Icon(
-                    MdiIcons.trashCanOutline,
+                    LucideIcons.trash2,
                     color: dark
                         ? AppColors.warmRed
                         : AppColors.warmRed.withOpacity(0.5),
@@ -84,8 +84,8 @@ class _AdminPageState extends ConsumerState<AdminPage> {
                   },
                   child: Icon(
                     isListView
-                        ? MdiIcons.gridLarge
-                        : MdiIcons.formatListBulleted,
+                        ? LucideIcons.layoutGrid
+                        : LucideIcons.list,
                     color: dark
                         ? AppColors.backgroundLight
                         : AppColors.backgroundDark,
@@ -244,7 +244,7 @@ class _AdminPageState extends ConsumerState<AdminPage> {
                 },
                 child: Center(
                   child: Icon(
-                    MdiIcons.plus,
+                    LucideIcons.plus,
                     size: 26.sp,
                     color: dark
                         ? AppColors.backgroundLight

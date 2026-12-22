@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
@@ -144,7 +144,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                                   horizontal: 20.w, vertical: 12.h),
                               child: Column(
                                 children: [
-                                  Icon(MdiIcons.cameraOutline,
+                                  Icon(LucideIcons.camera,
                                       color: dark
                                           ? AppColors.backgroundLight
                                           : AppColors.backgroundDark),
@@ -183,7 +183,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                                   horizontal: 20.w, vertical: 12.h),
                               child: Column(
                                 children: [
-                                  Icon(MdiIcons.imageOutline,
+                                  Icon(LucideIcons.image,
                                       color: dark
                                           ? AppColors.backgroundLight
                                           : AppColors.backgroundDark),
@@ -496,7 +496,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                                         },
                                         child: Center(
                                           child: Icon(
-                                            MdiIcons.cameraOutline,
+                                            LucideIcons.camera,
                                             size: 26.sp,
                                             color: dark
                                                 ? AppColors.backgroundDark

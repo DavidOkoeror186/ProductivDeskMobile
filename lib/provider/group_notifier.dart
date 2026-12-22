@@ -35,13 +35,6 @@ class GroupNotifier extends Notifier<AsyncValue<List<GroupModel>>> {
         state.value!.where((group) => group.id != groupId).toList());
   }
 
-  void deleteAllGroups() {
-    state = const AsyncValue.loading();
-
-    _repository.deleteAllGroups();
-    state = const AsyncValue.data([]);
-  }
-
   void updateGroupColor(String groupId, Color newColor) async {
     final updatedColor = state.value!.map((group) {
       if (group.id == groupId) {

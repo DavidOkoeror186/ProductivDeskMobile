@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/group/group_card.dart';
 import 'package:productiv_mobile/features/tasks/data/repositories/group_repository.dart';
 import 'package:productiv_mobile/features/tasks/providers/auth_provider.dart';
@@ -183,7 +183,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Icon(
-                            MdiIcons.pound,
+                            LucideIcons.hash,
                             color: dark
                                 ? AppColors.primaryDark
                                 : AppColors.primary,
@@ -274,7 +274,7 @@ class _MemberPageState extends ConsumerState<MemberPage> {
               : ActionButton(
                   title: "Join Group with ID",
                   iconPresent: true,
-                  icon: MdiIcons.plus,
+                  icon: LucideIcons.plus,
                   onTap: () {
                     setState(() {
                       isTextfieldVisible = !isTextfieldVisible;
@@ -303,8 +303,8 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                     borderRadius: BorderRadius.circular(20.r),
                     child: Icon(
                       isListView
-                          ? MdiIcons.gridLarge
-                          : MdiIcons.formatListBulleted,
+                          ? LucideIcons.layoutGrid
+                          : LucideIcons.list,
                       color: dark
                           ? AppColors.backgroundLight
                           : AppColors.backgroundDark,

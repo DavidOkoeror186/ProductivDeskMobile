@@ -2,7 +2,6 @@ import 'dart:core';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:productiv_mobile/features/tasks/data/models/task_model.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 class TodoNotifier extends Notifier<List<TodoModel>> {
   final Set<String> completedTodos = {};

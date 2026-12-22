@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/enums/group_role.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
 import 'package:productiv_mobile/features/group/removal_request.dart';
@@ -451,8 +451,8 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                                                         Column(
                                                                       children: [
                                                                         Icon(
-                                                                          MdiIcons
-                                                                              .cameraOutline,
+                                                                          LucideIcons
+                                                                              .camera,
                                                                           color: dark
                                                                               ? AppColors.backgroundLight
                                                                               : AppColors.backgroundDark,
@@ -521,8 +521,8 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                                                         Column(
                                                                       children: [
                                                                         Icon(
-                                                                          MdiIcons
-                                                                              .imageOutline,
+                                                                          LucideIcons
+                                                                              .image,
                                                                           color: dark
                                                                               ? AppColors.backgroundLight
                                                                               : AppColors.backgroundDark,
@@ -561,7 +561,7 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                             shape: BoxShape.circle),
                                         child: Center(
                                           child: Icon(
-                                            MdiIcons.cameraOutline,
+                                            LucideIcons.camera,
                                             color: dark
                                                 ? AppColors.backgroundLight
                                                 : AppColors.backgroundDark,
@@ -699,7 +699,7 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                               : AppColors.taskBlueLight
                                                   .withOpacity(0.1)),
                                       child: Center(
-                                        child: Icon(MdiIcons.shieldOutline,
+                                        child: Icon(LucideIcons.shield,
                                             size: 28.sp,
                                             color: dark
                                                 ? AppColors.taskBlueDark
@@ -778,7 +778,7 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                                     .withOpacity(0.1)),
                                         child: Center(
                                           child: Icon(
-                                              MdiIcons.accountGroupOutline,
+                                              LucideIcons.users,
                                               size: 28.sp,
                                               color: dark
                                                   ? AppColors.taskPurpleDark
@@ -830,7 +830,7 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                               : AppColors.taskGreenLight
                                                   .withOpacity(0.1)),
                                       child: Center(
-                                        child: Icon(MdiIcons.contentCopy,
+                                        child: Icon(LucideIcons.copy,
                                             size: 28.sp,
                                             color: dark
                                                 ? AppColors.taskGreenDark
@@ -867,7 +867,7 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                         onPressed: () {
                                           copyGroupID(widget.groupCode);
                                         },
-                                        icon: Icon(MdiIcons.contentCopy,
+                                        icon: Icon(LucideIcons.copy,
                                             size: 18.sp,
                                             color: dark
                                                 ? AppColors.backgroundLight
@@ -988,8 +988,8 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                                                     0.1)),
                                                     child: Center(
                                                       child: Icon(
-                                                          MdiIcons
-                                                              .accountMinusOutline,
+                                                          LucideIcons
+                                                              .userMinus,
                                                           size: 28.sp,
                                                           color: dark
                                                               ? AppColors
@@ -1064,8 +1064,8 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                         child: Center(
                                           child: Icon(
                                               role == GroupRole.admin
-                                                  ? MdiIcons.trashCan
-                                                  : MdiIcons.logout,
+                                                  ? LucideIcons.trash2
+                                                  : LucideIcons.logOut,
                                               size: 28.sp,
                                               color: dark
                                                   ? AppColors.taskRedDark

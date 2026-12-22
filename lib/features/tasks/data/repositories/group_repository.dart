@@ -47,19 +47,6 @@ class GroupRepository {
     }
   }
 
-  void deleteAllGroups() async {
-    try {
-      final snapshots = await _db.collection("groups").get();
-      final batch = _db.batch();
-      for (final doc in snapshots.docs) {
-        batch.delete(doc.reference);
-      }
-      await batch.commit();
-    } catch (e, st) {
-      print("Error deleting all groups: $e $st");
-    }
-  }
-
   Future<List<GroupModel>> fetchCreatedGroups(String uid) async {
     final query = await _db
         .collection('groups')

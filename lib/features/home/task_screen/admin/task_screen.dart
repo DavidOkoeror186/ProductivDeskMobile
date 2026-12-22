@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/enums/group_role.dart';
 import 'package:productiv_mobile/features/group/group_settings.dart';
 import 'package:productiv_mobile/features/group/view_members.dart';
@@ -138,7 +138,7 @@ class _TaskScreenState extends ConsumerState<TaskScreen> {
                               ? AppColors.backgroundDark
                               : AppColors.backgroundLight,
                           icon: Icon(
-                            MdiIcons.dotsVertical,
+                            LucideIcons.ellipsisVertical,
                             color: dark
                                 ? AppColors.backgroundLight
                                 : AppColors.backgroundDark,
@@ -240,7 +240,7 @@ class _TaskScreenState extends ConsumerState<TaskScreen> {
                                       padding: const EdgeInsets.all(8.0),
                                       child: Row(
                                         children: [
-                                          Icon(MdiIcons.accountMultiple),
+                                          Icon(LucideIcons.users),
                                           SizedBox(width: 20.w),
                                           Text(
                                             widget.membersCount.toString(),
@@ -255,7 +255,7 @@ class _TaskScreenState extends ConsumerState<TaskScreen> {
                             ),
                           ],
                         ),
-                        Icon(MdiIcons.crownOutline)
+                        Icon(LucideIcons.crown)
                       ],
                     ),
                   ],
@@ -346,11 +346,11 @@ Widget _getIconType(BuildContext context, String value) {
   switch (value) {
     case "Group settings":
       return Icon(
-        MdiIcons.cogOutline,
+        LucideIcons.settings,
         color: dark ? AppColors.backgroundLight : AppColors.backgroundDark,
       );
     case "Delete group":
-      return Icon(MdiIcons.trashCan,
+      return Icon(LucideIcons.trash2,
           color: dark ? AppColors.warmRed : AppColors.warmRed.withOpacity(0.8));
     default:
       return Container();

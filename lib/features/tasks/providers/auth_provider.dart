@@ -21,4 +21,4 @@ class AuthProvider extends StateNotifier<User?> {
 
 final authProvider = StateNotifierProvider<AuthProvider, User?>((ref) {
   return AuthProvider();
-});
+}); 

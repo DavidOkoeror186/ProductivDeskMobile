@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/tasks/data/repositories/group_repository.dart';
 import 'package:productiv_mobile/provider/group_notifier.dart';
 import 'package:productiv_mobile/provider/removal_request_notifier.dart';
@@ -81,7 +81,7 @@ class _RemovalRequestsPageState extends ConsumerState<RemovalRequestsPage> {
                             },
                             child: Center(
                               child: Icon(
-                                MdiIcons.arrowLeft,
+                                LucideIcons.arrowLeft,
                                 size: 26.sp,
                                 color: dark
                                     ? AppColors.backgroundLight
@@ -131,7 +131,7 @@ class _RemovalRequestsPageState extends ConsumerState<RemovalRequestsPage> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Icon(
-                                      MdiIcons.inbox,
+                                      LucideIcons.inbox,
                                       size: 50.sp,
                                       color: dark
                                           ? AppColors.primaryDark
@@ -238,7 +238,7 @@ class _RemovalRequestsPageState extends ConsumerState<RemovalRequestsPage> {
                                                 Row(
                                                   children: [
                                                     Icon(
-                                                      MdiIcons.clockOutline,
+                                                      LucideIcons.clock,
                                                       size: 16.sp,
                                                       color: dark
                                                           ? AppColors.greyDark

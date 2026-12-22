@@ -1,7 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 
@@ -147,19 +147,19 @@ Widget _getIcon(BuildContext context, String value) {
   switch (value) {
     case 'Overdue':
       return Icon(
-        MdiIcons.calendarAlertOutline,
+        LucideIcons.calendarClock,
         size: 16.sp,
         color: dark ? AppColors.taskRedDark : AppColors.taskRedLight,
       );
     case 'Due Today':
       return Icon(
-        MdiIcons.clockOutline,
+        LucideIcons.clock,
         size: 16.sp,
         color: dark ? AppColors.taskOrangeDark : AppColors.taskOrangeLight,
       );
     case 'Due Tomorrow':
       return Icon(
-        MdiIcons.calendarOutline,
+        LucideIcons.calendar,
         size: 16.sp,
         color: dark ? AppColors.taskBlueDark : AppColors.taskBlueLight,
       );

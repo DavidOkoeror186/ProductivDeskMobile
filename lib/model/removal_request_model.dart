@@ -13,7 +13,7 @@ class RemovalRequestModel {
   RemovalRequestModel copyWith(
       {String? userId,
       String? status,
-      DateTime? requestedAt,
+      DateTime? requestedAt, 
       String? groupId}) {
     return RemovalRequestModel(
         userId: userId ?? this.userId,

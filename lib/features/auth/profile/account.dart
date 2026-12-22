@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/services/auth_services.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
@@ -177,7 +177,7 @@ class _AccountPageState extends State<AccountPage> {
                           ),
                           SizedBox(height: 10.h),
                           MePageContent(
-                            icon: MdiIcons.accountOutline,
+                            icon: LucideIcons.user,
                             title: 'My Profile',
                             subTitle: "View and edit your profile",
                             onPressed: () {
@@ -186,7 +186,7 @@ class _AccountPageState extends State<AccountPage> {
                           ),
                           SizedBox(height: 20.h),
                           MePageContent(
-                            icon: MdiIcons.chartBoxOutline,
+                            icon: LucideIcons.chartColumn,
                             title: 'Statistics',
                             subTitle: "View your activity stats",
                             onPressed: () {
@@ -195,7 +195,7 @@ class _AccountPageState extends State<AccountPage> {
                           ),
                           SizedBox(height: 20.h),
                           MePageContent(
-                            icon: MdiIcons.cogOutline,
+                            icon: LucideIcons.settings,
                             title: 'Settings',
                             subTitle: "Manage your preferences",
                             onPressed: () {
@@ -217,7 +217,7 @@ class _AccountPageState extends State<AccountPage> {
                           ),
                           SizedBox(height: 10.h),
                           MePageContent(
-                            icon: MdiIcons.headset,
+                            icon: LucideIcons.headset,
                             title: 'Help Cantre',
                             subTitle: "Get assistance and find FAQs",
                             onPressed: () {
@@ -226,7 +226,7 @@ class _AccountPageState extends State<AccountPage> {
                           ),
                           SizedBox(height: 10.h),
                           MePageContent(
-                            icon: MdiIcons.applicationOutline,
+                            icon: LucideIcons.appWindow,
                             title: 'About',
                             subTitle: "App info and versions",
                             onPressed: () {
@@ -239,7 +239,7 @@ class _AccountPageState extends State<AccountPage> {
                               showLogoutOverlay(context);
                             },
                             title: 'Logout',
-                            icon: MdiIcons.logout,
+                            icon: LucideIcons.logOut,
                             iconPresent: true,
                             color: dark
                                 ? AppColors.warmRed

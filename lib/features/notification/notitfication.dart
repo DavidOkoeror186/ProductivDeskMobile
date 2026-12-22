@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/notification_container.dart';
@@ -45,7 +45,7 @@ class NotificationPage extends StatelessWidget {
                             },
                             child: Center(
                               child: Icon(
-                                MdiIcons.arrowLeft,
+                                LucideIcons.arrowLeft,
                                 size: 26.sp,
                                 color: dark
                                     ? AppColors.backgroundLight

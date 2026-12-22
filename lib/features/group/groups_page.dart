@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/group/admin_page.dart';
 import 'package:productiv_mobile/features/group/member_space.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
@@ -37,7 +37,7 @@ class _GroupsPageState extends State<GroupsPage> with TickerProviderStateMixin {
                         iconPressed: () => setState(() {
                               isSearch = !isSearch;
                             }),
-                        prefixIcon: Icon(MdiIcons.arrowLeft))
+                        prefixIcon: Icon(LucideIcons.arrowLeft))
                     : Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -77,7 +77,7 @@ class _GroupsPageState extends State<GroupsPage> with TickerProviderStateMixin {
                                 },
                                 child: Center(
                                   child: Icon(
-                                    MdiIcons.magnify,
+                                    LucideIcons.search,
                                     size: 26.sp,
                                     color: dark
                                         ? AppColors.backgroundLight
@@ -102,8 +102,8 @@ class _GroupsPageState extends State<GroupsPage> with TickerProviderStateMixin {
                   tabs: [
                     Tab(
                         icon:
-                            Icon(MdiIcons.accountMultipleOutline, size: 26.sp)),
-                    Tab(icon: Icon(MdiIcons.crownOutline, size: 26.sp)),
+                            Icon(LucideIcons.users, size: 26.sp)),
+                    Tab(icon: Icon(LucideIcons.crown, size: 26.sp)),
                   ],
                 ),
                 const Expanded(

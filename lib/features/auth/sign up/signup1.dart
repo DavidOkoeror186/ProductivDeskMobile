@@ -44,9 +44,7 @@ class _SignUpPage1State extends State<SignUpPage1> {
         maxTime: DateTime.now(),
         currentTime: DateTime.now(),
         onConfirm: (DateTime selectedDate) => setState(() {
-              selectedDate != null
-                  ? dateOfBirth = selectedDate
-                  : DateTime.now();
+              dateOfBirth = selectedDate;
             }),
         theme: _getThemeForDatePicker());
   }

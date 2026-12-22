@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 
@@ -57,7 +57,7 @@ class _MemberActionTileState extends State<MemberActionTile> {
                 });
               },
               icon: Icon(
-                isSelected ? MdiIcons.radioboxMarked: MdiIcons.radioboxBlank,
+                isSelected ? LucideIcons.circleDot: LucideIcons.circle,
                 color: dark ? AppColors.primaryDark : AppColors.primary,
               ))
           : PopupMenuButton<String>(

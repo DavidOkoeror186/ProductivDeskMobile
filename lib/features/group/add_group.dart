@@ -10,7 +10,6 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:productiv_mobile/features/group/add_members.dart';
 import 'package:productiv_mobile/features/tasks/data/repositories/group_repository.dart';
 import 'package:productiv_mobile/features/tasks/providers/auth_provider.dart';
@@ -149,7 +148,7 @@ class _AddGroupPageState extends ConsumerState<AddGroupPage> {
                       },
                       child: Center(
                         child: Icon(
-                          MdiIcons.arrowLeft,
+                          LucideIcons.arrowLeft,
                           size: 26.sp,
                           color: dark
                               ? AppColors.backgroundLight

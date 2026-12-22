@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/features/auth/controllers/navbar_controller.dart';
 import 'package:productiv_mobile/features/group/groups_page.dart';
 import 'package:productiv_mobile/features/home/views/homescreen.dart';
@@ -68,8 +68,8 @@ class _NavbarState extends State<Navbar> {
                       NavigationDestination(
                         icon: Icon(
                           navController.selectedIndex.value == 0
-                              ? MdiIcons.home
-                              : MdiIcons.homeOutline,
+                              ? LucideIcons.house
+                              : LucideIcons.house,
                           size:
                               navController.selectedIndex.value == 0 ? 30 : 25,
                           color: navController.selectedIndex.value == 0
@@ -85,8 +85,8 @@ class _NavbarState extends State<Navbar> {
                       NavigationDestination(
                         icon: Icon(
                           navController.selectedIndex.value == 1
-                              ? MdiIcons.accountGroup
-                              : MdiIcons.accountGroupOutline,
+                              ? LucideIcons.users
+                              : LucideIcons.users,
                             
                           size:
                               navController.selectedIndex.value == 1 ? 30 : 25,
@@ -104,8 +104,8 @@ class _NavbarState extends State<Navbar> {
                       NavigationDestination(
                         icon: Icon(
                           navController.selectedIndex.value == 2
-                              ? MdiIcons.account
-                              : MdiIcons.accountOutline,
+                              ? LucideIcons.user
+                              : LucideIcons.user,
                           size:
                               navController.selectedIndex.value == 2? 30 : 25,
                           color: navController.selectedIndex.value == 2

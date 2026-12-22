@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 
@@ -23,7 +23,7 @@ class PriorityBadge extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              MdiIcons.flagOutline,
+              LucideIcons.flag,
               color: _gettextColor(context, priority),
             ),
             SizedBox(width: 5.w),

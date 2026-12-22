@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
-import 'package:productiv_mobile/router/get.router.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
 import 'package:productiv_mobile/widget/custom_button.dart';
@@ -103,7 +102,7 @@ class _AddMembersPageState extends State<AddMembersPage> {
                             alignment: Alignment.centerRight,
                             child: CustomIconButton(
                               onPressed: () {
-                                Get.toNamed(AppRouter.addContributors);
+                                AppSnackbar.show(context, "Not available yet");
                               },
                               icon: Icon(
                                 Iconsax.add,
@@ -133,7 +132,7 @@ class _AddMembersPageState extends State<AddMembersPage> {
                             alignment: Alignment.centerRight,
                             child: CustomIconButton(
                               onPressed: () {
-                                Get.toNamed(AppRouter.addContributors);
+                                AppSnackbar.show(context, "Not available yet");
                               },
                               icon: Icon(
                                 Iconsax.add,

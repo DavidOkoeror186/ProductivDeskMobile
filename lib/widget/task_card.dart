@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:productiv_mobile/enums/group_role.dart';
 import 'package:productiv_mobile/features/home/views/assigned_task_info.dart';
 import 'package:productiv_mobile/features/home/views/edit_task..dart';
@@ -234,7 +233,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                       ),
                       offset: const Offset(0, 50),
                       icon: Icon(
-                        MdiIcons.dotsVertical,
+                        LucideIcons.ellipsisVertical,
                         color: dark
                             ? AppColors.backgroundLight.withOpacity(0.5)
                             : AppColors.backgroundDark.withOpacity(0.5),
@@ -455,7 +454,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     Icon(
-                      MdiIcons.calendarOutline,
+                      LucideIcons.calendar,
                       color: dark ? AppColors.greyDark : AppColors.greyLight,
                     ),
                     Text(widget.taskDateRange!,
@@ -467,7 +466,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                                     ? AppColors.greyDark
                                     : AppColors.greyLight)),
                     Icon(
-                      MdiIcons.accountMultipleOutline,
+                      LucideIcons.users,
                       color: dark ? AppColors.greyDark : AppColors.greyLight,
                     ),
                     Text(

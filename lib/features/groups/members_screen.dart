@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/data/models/app_user.dart';
 import 'package:productiv_mobile/data/models/group.dart';
 import 'package:productiv_mobile/data/providers.dart';
+import 'package:productiv_mobile/features/groups/add_members_screen.dart';
 import 'package:productiv_mobile/ui/common.dart';
 
 /// Standalone members page (from group settings).
@@ -62,6 +63,14 @@ class _MembersListState extends ConsumerState<MembersList> {
         if (widget.searchable) ...[
           SearchField(hint: 'Search members', onChanged: (v) => setState(() => _query = v.toLowerCase())),
           const SizedBox(height: 16),
+        ],
+        if (isOwner) ...[
+          OutlinedButton.icon(
+            icon: const Icon(LucideIcons.userPlus, size: 18),
+            label: const Text('Add members'),
+            onPressed: () => push(context, AddMembersScreen(groupId: group.id)),
+          ),
+          const SizedBox(height: 12),
         ],
         AsyncBody<List<AppUser>>(
           value: membersAsync,

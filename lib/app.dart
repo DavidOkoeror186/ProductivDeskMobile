@@ -6,6 +6,7 @@ import 'package:productiv_mobile/features/auth/login/login.dart';
 import 'package:productiv_mobile/features/auth/onboarding/onboarding.dart';
 import 'package:productiv_mobile/features/shell/app_shell.dart';
 import 'package:productiv_mobile/provider/theme_notifier.dart';
+import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/theme/theme.dart';
 import 'package:productiv_mobile/widget/brand_mark.dart';
 
@@ -63,6 +64,47 @@ class _Splash extends StatelessWidget {
   const _Splash();
 
   @override
-  Widget build(BuildContext context) =>
-      const Scaffold(body: Center(child: BrandMark(size: 72)));
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final dark = scheme.brightness == Brightness.dark;
+    return Scaffold(
+      body: Stack(
+        children: [
+          Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const BrandMark(size: 132),
+                const SizedBox(height: 18),
+                Text.rich(
+                  TextSpan(children: [
+                    const TextSpan(text: 'Productiv'),
+                    TextSpan(text: 'Desk', style: TextStyle(color: dark ? AppColors.linkDark : AppColors.link)),
+                  ]),
+                  style: TextStyle(
+                      fontSize: 30, fontWeight: FontWeight.w600, letterSpacing: -0.6, height: 1, color: scheme.onSurface),
+                ),
+                const SizedBox(height: 18),
+                Text('Get things done, together.', style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant)),
+              ],
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 64,
+            child: Center(
+              child: SizedBox(
+                width: 120,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(2),
+                  child: LinearProgressIndicator(minHeight: 4, backgroundColor: scheme.outline),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

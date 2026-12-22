@@ -15,6 +15,7 @@ import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/features/account/edit_profile_screen.dart';
 import 'package:productiv_mobile/features/account/security_screen.dart';
 import 'package:productiv_mobile/features/account/settings_screen.dart';
+import 'package:productiv_mobile/features/groups/add_members_screen.dart';
 import 'package:productiv_mobile/features/groups/create_group_screen.dart';
 import 'package:productiv_mobile/features/groups/group_settings_screen.dart';
 import 'package:productiv_mobile/features/groups/group_space_screen.dart';
@@ -169,6 +170,7 @@ void main() {
     'group_settings': () => const GroupSettingsScreen(groupId: 'g1'),
     'group_settings_member': () => const GroupSettingsScreen(groupId: 'g2'),
     'members': () => const MembersScreen(groupId: 'g1'),
+    'add_members': () => const AddMembersScreen(groupId: 'g2'),
     'create_group': () => const CreateGroupScreen(),
     'task_details': () => const TaskDetailsScreen(groupId: 'g1', taskId: 't1'),
     'new_task': () => const TaskFormScreen(groupId: 'g1'),

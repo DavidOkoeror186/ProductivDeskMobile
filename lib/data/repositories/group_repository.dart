@@ -85,6 +85,12 @@ class GroupRepository {
         'updatedAt': FieldValue.serverTimestamp(),
       });
 
+  /// Owner only (enforced by rules). Adds people directly, without the code.
+  Future<void> addMembers(String groupId, Iterable<String> uids) => _groups.doc(groupId).update({
+        'memberIds': FieldValue.arrayUnion(uids.toList()),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+
   /// Owner only (enforced by rules).
   Future<void> removeMember(String groupId, String memberId) => leaveGroup(groupId, memberId);
 

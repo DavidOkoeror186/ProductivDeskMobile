@@ -75,7 +75,7 @@ class GroupModel {
       'createdAt': Timestamp.fromDate(createdAt!),
       'groupIconUrl': groupIconUrl,
       'groupIconThumbUrl': groupIconThumbUrl,
-      'color': color.value,
+      'color': color.toARGB32(),
       'membersCount': membersCount,
       'isPrivate': isPrivate,
       'groupCode': groupCode,

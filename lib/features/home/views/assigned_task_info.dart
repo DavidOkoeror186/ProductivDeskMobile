@@ -228,7 +228,7 @@ class _AssignedTaskInfoState extends ConsumerState<AssignedTaskInfo> {
                               borderRadius: BorderRadius.circular(20.r),
                               value: progress,
                               backgroundColor:
-                                  widget.taskColor!.withOpacity(0.5),
+                                  widget.taskColor!.withValues(alpha: 0.5),
                               valueColor: AlwaysStoppedAnimation<Color>(
                                   widget.taskColor!),
                             ),

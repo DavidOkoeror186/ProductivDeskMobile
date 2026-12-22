@@ -223,8 +223,8 @@ class _EditTaskState extends ConsumerState<EditTask> {
                     child: InkWell(
                       radius: 40.r,
                       splashColor: dark
-                          ? AppColors.greyDark.withOpacity(0.5)
-                          : AppColors.greyLight.withOpacity(0.5),
+                          ? AppColors.greyDark.withValues(alpha: 0.5)
+                          : AppColors.greyLight.withValues(alpha: 0.5),
                       splashFactory: InkSparkle.splashFactory,
                       borderRadius: BorderRadius.circular(50.r),
                       onTap: () {
@@ -312,8 +312,8 @@ class _EditTaskState extends ConsumerState<EditTask> {
                                             : AppColors.greyLight)),
                                 child: InkWell(
                                   splashColor: dark
-                                      ? AppColors.greyDark.withOpacity(0.5)
-                                      : AppColors.greyLight.withOpacity(0.5),
+                                      ? AppColors.greyDark.withValues(alpha: 0.5)
+                                      : AppColors.greyLight.withValues(alpha: 0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
                                     _selectStartDate();
@@ -372,8 +372,8 @@ class _EditTaskState extends ConsumerState<EditTask> {
                                             : AppColors.greyLight)),
                                 child: InkWell(
                                   splashColor: dark
-                                      ? AppColors.greyDark.withOpacity(0.5)
-                                      : AppColors.greyLight.withOpacity(0.5),
+                                      ? AppColors.greyDark.withValues(alpha: 0.5)
+                                      : AppColors.greyLight.withValues(alpha: 0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
                                     _selectEndDate();

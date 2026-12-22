@@ -37,7 +37,7 @@ class _GroupsPageState extends State<GroupsPage> with TickerProviderStateMixin {
                         iconPressed: () => setState(() {
                               isSearch = !isSearch;
                             }),
-                        prefixIcon: Icon(LucideIcons.arrowLeft))
+                        prefixIcon: const Icon(LucideIcons.arrowLeft))
                     : Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -66,8 +66,8 @@ class _GroupsPageState extends State<GroupsPage> with TickerProviderStateMixin {
                               child: InkWell(
                                 radius: 40.r,
                                 splashColor: dark
-                                    ? AppColors.greyDark.withOpacity(0.5)
-                                    : AppColors.greyLight.withOpacity(0.5),
+                                    ? AppColors.greyDark.withValues(alpha: 0.5)
+                                    : AppColors.greyLight.withValues(alpha: 0.5),
                                 splashFactory: InkSparkle.splashFactory,
                                 borderRadius: BorderRadius.circular(50.r),
                                 onTap: () {

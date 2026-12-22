@@ -76,8 +76,8 @@ class NotificationContainer extends StatelessWidget {
                     decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: dark
-                            ? AppColors.primaryDark.withOpacity(0.3)
-                            : AppColors.primary.withOpacity(0.3)),
+                            ? AppColors.primaryDark.withValues(alpha: 0.3)
+                            : AppColors.primary.withValues(alpha: 0.3)),
                     child: Center(
                         child: Text('EP',
                             style: Theme.of(context)

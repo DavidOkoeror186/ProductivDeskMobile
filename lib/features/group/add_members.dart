@@ -41,8 +41,8 @@ class _AddMembersPageState extends State<AddMembersPage> {
                       child: InkWell(
                         radius: 40.r,
                         splashColor: dark
-                            ? AppColors.greyDark.withOpacity(0.5)
-                            : AppColors.greyLight.withOpacity(0.5),
+                            ? AppColors.greyDark.withValues(alpha: 0.5)
+                            : AppColors.greyLight.withValues(alpha: 0.5),
                         splashFactory: InkSparkle.splashFactory,
                         borderRadius: BorderRadius.circular(50.r),
                         onTap: () {
@@ -158,7 +158,7 @@ class _AddMembersPageState extends State<AddMembersPage> {
                 height: MediaQuery.of(context).size.height,
                 decoration: BoxDecoration(
                     shape: BoxShape.rectangle,
-                    color: AppColors.backgroundDark.withOpacity(0.7)),
+                    color: AppColors.backgroundDark.withValues(alpha: 0.7)),
                 child: Center(
                   child: Container(
                     width: 400.w,
@@ -170,7 +170,7 @@ class _AddMembersPageState extends State<AddMembersPage> {
                             : AppColors.backgroundLight,
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.5),
+                            color: Colors.black.withValues(alpha: 0.5),
                             blurRadius: 2,
                             spreadRadius: 3,
                             offset: const Offset(0, 5),

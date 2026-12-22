@@ -62,7 +62,7 @@ class _AllTasksState extends ConsumerState<AllTasks> {
                   Iconsax.trash,
                   color: dark
                       ? AppColors.warmRed
-                      : AppColors.warmRed.withOpacity(0.5),
+                      : AppColors.warmRed.withValues(alpha: 0.5),
                   size: 28.sp,
                 ),
               ),

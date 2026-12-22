@@ -38,7 +38,7 @@ class ThemeOverlay extends ConsumerWidget {
               decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
-                        color: AppColors.backgroundDark.withOpacity(0.3),
+                        color: AppColors.backgroundDark.withValues(alpha: 0.3),
                         blurRadius: 5.r,
                         spreadRadius: 2.r,
                         offset: Offset(0, 4.h))

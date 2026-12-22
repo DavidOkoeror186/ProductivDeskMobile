@@ -45,24 +45,24 @@ class PriorityBadge extends StatelessWidget {
     switch (value) {
       case 'Critical':
         return dark
-            ? AppColors.criticalDark.withOpacity(0.1)
-            : AppColors.criticalLight.withOpacity(0.1);
+            ? AppColors.criticalDark.withValues(alpha: 0.1)
+            : AppColors.criticalLight.withValues(alpha: 0.1);
       case 'High':
         return dark
-            ? AppColors.highDark.withOpacity(0.1)
-            : AppColors.highLight.withOpacity(0.1);
+            ? AppColors.highDark.withValues(alpha: 0.1)
+            : AppColors.highLight.withValues(alpha: 0.1);
       case 'Medium':
         return dark
-            ? AppColors.mediumDark.withOpacity(0.1)
-            : AppColors.mediumLight.withOpacity(0.1);
+            ? AppColors.mediumDark.withValues(alpha: 0.1)
+            : AppColors.mediumLight.withValues(alpha: 0.1);
       case 'Low':
         return dark
-            ? AppColors.lowDark.withOpacity(0.1)
-            : AppColors.lowLight.withOpacity(0.1);
+            ? AppColors.lowDark.withValues(alpha: 0.1)
+            : AppColors.lowLight.withValues(alpha: 0.1);
       default:
         return dark
-            ? AppColors.mediumDark.withOpacity(0.1)
-            : AppColors.mediumLight.withOpacity(0.1);
+            ? AppColors.mediumDark.withValues(alpha: 0.1)
+            : AppColors.mediumLight.withValues(alpha: 0.1);
     }
   }
 

@@ -72,7 +72,7 @@ class _AdminPageState extends ConsumerState<AdminPage> {
                     LucideIcons.trash2,
                     color: dark
                         ? AppColors.warmRed
-                        : AppColors.warmRed.withOpacity(0.5),
+                        : AppColors.warmRed.withValues(alpha: 0.5),
                     size: 24.sp,
                   ),
                 ),
@@ -235,8 +235,8 @@ class _AdminPageState extends ConsumerState<AdminPage> {
               child: InkWell(
                 radius: 40.r,
                 splashColor: dark
-                    ? AppColors.greyDark.withOpacity(0.5)
-                    : AppColors.greyLight.withOpacity(0.5),
+                    ? AppColors.greyDark.withValues(alpha: 0.5)
+                    : AppColors.greyLight.withValues(alpha: 0.5),
                 splashFactory: InkSparkle.splashFactory,
                 borderRadius: BorderRadius.circular(50.r),
                 onTap: () {

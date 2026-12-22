@@ -1,6 +1,26 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
+  // === Design tokens (refurbished design, Dec 2026) ===
+  static const Color ink = Color(0xFF102A29); // primary text, light
+  static const Color inkDark = Color(0xFFF1F5F5); // primary text, dark
+  static const Color muted = Color(0xFF5A6B6A); // secondary text, light
+  static const Color mutedDark = Color(0xFFA9B5B4);
+  static const Color hint = Color(0xFF657574); // icons / placeholders, light
+  static const Color hintDark = Color(0xFF8C9998);
+  static const Color border = Color(0xFFE3E9E9);
+  static const Color borderDark = Color(0xFF2E3434);
+  static const Color button = Color(0xFF19807B); // filled buttons (both modes)
+  static const Color link = Color(0xFF1A7F7B);
+  static const Color linkDark = Color(0xFF4DCFCB);
+  static const Color tealLight = Color(0xFF4DCFCB);
+  static const Color tealDeep = Color(0xFF278B88);
+  static const Color tintLight = Color(0xFFE4F4F3); // soft teal panels
+  static const Color chipLight = Color(0xFFEEF3F3);
+  static const Color chipDark = Color(0xFF252A2A);
+  static const Color danger = Color(0xFFB91C1C);
+  static const Color success = Color(0xFF047857);
+
   // // === Brand Colors ===
   // static const Color primaryDark = Color(0xFF24C68C); // Vibrant Green (Checkmark)
   // static const Color primary= Color(0xFF19875E); // Deep green
@@ -13,14 +33,14 @@ class AppColors {
 
   // === Backgrounds ===
   //static const Color backgroundLight = Color(0xFFE9E1D3); // White
-  static const Color backgroundLight = Color(0Xffffafafa); // White
-  static const Color backgroundDark = Color(0xFF121212); // Dark gray/black
+  static const Color backgroundLight = Color(0xFFF6F8F8);
+  static const Color backgroundDark = Color(0xFF121414);
   // static const Color backgroundLight = Color(0XFFE5E5E5); // White
   // static const Color backgroundDark = Color(0xFF1B1A17); // Dark gray/black
 
   // === Surfaces (Cards, Sheets) ===
-  static const Color surfaceLight = Color(0xFFF5F5F5);
-  static const Color surfaceDark = Color(0xFF1E1E1E);
+  static const Color surfaceLight = Color(0xFFFFFFFF);
+  static const Color surfaceDark = Color(0xFF1C2020);
   
   //priority Colors
   static const Color criticalLight = Color(0xFFDC2626); // Red-600

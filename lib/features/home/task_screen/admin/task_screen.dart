@@ -183,7 +183,7 @@ class _TaskScreenState extends ConsumerState<TaskScreen> {
                                                   color: dark
                                                       ? AppColors.warmRed
                                                       : AppColors.warmRed
-                                                          .withOpacity(0.8))),
+                                                          .withValues(alpha: 0.8))),
                                     ],
                                   )),
                             ];
@@ -233,14 +233,14 @@ class _TaskScreenState extends ConsumerState<TaskScreen> {
                                               milliseconds: 1000));
                                     },
                                     splashColor: dark
-                                        ? AppColors.greyDark.withOpacity(0.2)
-                                        : AppColors.greyLight.withOpacity(0.2),
+                                        ? AppColors.greyDark.withValues(alpha: 0.2)
+                                        : AppColors.greyLight.withValues(alpha: 0.2),
                                     splashFactory: InkRipple.splashFactory,
                                     child: Padding(
                                       padding: const EdgeInsets.all(8.0),
                                       child: Row(
                                         children: [
-                                          Icon(LucideIcons.users),
+                                          const Icon(LucideIcons.users),
                                           SizedBox(width: 20.w),
                                           Text(
                                             widget.membersCount.toString(),
@@ -255,7 +255,7 @@ class _TaskScreenState extends ConsumerState<TaskScreen> {
                             ),
                           ],
                         ),
-                        Icon(LucideIcons.crown)
+                        const Icon(LucideIcons.crown)
                       ],
                     ),
                   ],
@@ -351,7 +351,7 @@ Widget _getIconType(BuildContext context, String value) {
       );
     case "Delete group":
       return Icon(LucideIcons.trash2,
-          color: dark ? AppColors.warmRed : AppColors.warmRed.withOpacity(0.8));
+          color: dark ? AppColors.warmRed : AppColors.warmRed.withValues(alpha: 0.8));
     default:
       return Container();
   }

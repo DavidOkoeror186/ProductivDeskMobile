@@ -99,7 +99,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                           borderColor: dark
                                               ? AppColors.warmRed
                                               : AppColors.warmRed
-                                                  .withOpacity(0.5)),
+                                                  .withValues(alpha: 0.5)),
                                       SizedBox(height: 5.h),
                                       Text("$count/20 chaacters",
                                           style: Theme.of(context)
@@ -109,7 +109,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                                   color: dark
                                                       ? AppColors.warmRed
                                                       : AppColors.warmRed
-                                                          .withOpacity(0.5)))
+                                                          .withValues(alpha: 0.5)))
                                     ],
                                   )
                                 : Column(
@@ -130,10 +130,10 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                               ?.copyWith(
                                                   color: dark
                                                       ? AppColors.greyDark
-                                                          .withOpacity(0.5)
+                                                          .withValues(alpha: 0.5)
                                                       : AppColors.greyLight
-                                                          .withOpacity(0.5)
-                                                          .withOpacity(0.5)))
+                                                          .withValues(alpha: 0.5)
+                                                          .withValues(alpha: 0.5)))
                                     ],
                                   );
                           }),
@@ -164,8 +164,8 @@ class _AddTaskState extends ConsumerState<AddTask> {
                       SizedBox(height: 10.h),
                       ActionButton(
                           color: dark
-                              ? AppColors.greyDark.withOpacity(0.4)
-                              : AppColors.greyLight.withOpacity(0.4),
+                              ? AppColors.greyDark.withValues(alpha: 0.4)
+                              : AppColors.greyLight.withValues(alpha: 0.4),
                           title: 'Cancel',
                           onTap: () {
                             _removeOverlay();
@@ -211,7 +211,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                       : AppColors.backgroundLight,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.5),
+                      color: Colors.black.withValues(alpha: 0.5),
                       blurRadius: 2,
                       spreadRadius: 3,
                       offset: const Offset(0, 5),
@@ -395,8 +395,8 @@ class _AddTaskState extends ConsumerState<AddTask> {
                     child: InkWell(
                       radius: 40.r,
                       splashColor: dark
-                          ? AppColors.greyDark.withOpacity(0.5)
-                          : AppColors.greyLight.withOpacity(0.5),
+                          ? AppColors.greyDark.withValues(alpha: 0.5)
+                          : AppColors.greyLight.withValues(alpha: 0.5),
                       splashFactory: InkSparkle.splashFactory,
                       borderRadius: BorderRadius.circular(50.r),
                       onTap: () {
@@ -471,8 +471,8 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                             : AppColors.greyLight)),
                                 child: InkWell(
                                   splashColor: dark
-                                      ? AppColors.greyDark.withOpacity(0.5)
-                                      : AppColors.greyLight.withOpacity(0.5),
+                                      ? AppColors.greyDark.withValues(alpha: 0.5)
+                                      : AppColors.greyLight.withValues(alpha: 0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
                                     _selectStartDate();
@@ -531,8 +531,8 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                             : AppColors.greyLight)),
                                 child: InkWell(
                                   splashColor: dark
-                                      ? AppColors.greyDark.withOpacity(0.5)
-                                      : AppColors.greyLight.withOpacity(0.5),
+                                      ? AppColors.greyDark.withValues(alpha: 0.5)
+                                      : AppColors.greyLight.withValues(alpha: 0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
                                     _selectEndDate();
@@ -587,7 +587,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                         borderColor: dark
                                             ? AppColors.warmRed
                                             : AppColors.warmRed
-                                                .withOpacity(0.5),
+                                                .withValues(alpha: 0.5),
                                         controller: titleController,
                                         borderRadius:
                                             BorderRadius.circular(20.r),
@@ -602,7 +602,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                               color: dark
                                                   ? AppColors.warmRed
                                                   : AppColors.warmRed
-                                                      .withOpacity(0.5)),
+                                                      .withValues(alpha: 0.5)),
                                     )
                                   ],
                                 )
@@ -623,9 +623,9 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                           ?.copyWith(
                                               color: dark
                                                   ? AppColors.greyDark
-                                                      .withOpacity(0.5)
+                                                      .withValues(alpha: 0.5)
                                                   : AppColors.greyLight
-                                                      .withOpacity(0.5)),
+                                                      .withValues(alpha: 0.5)),
                                     ),
                                   ],
                                 );
@@ -659,7 +659,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                         borderColor: dark
                                             ? AppColors.warmRed
                                             : AppColors.warmRed
-                                                .withOpacity(0.5),
+                                                .withValues(alpha: 0.5),
                                         controller: descriptionController,
                                         borderRadius:
                                             BorderRadius.circular(20.r),
@@ -676,7 +676,7 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                               color: dark
                                                   ? AppColors.warmRed
                                                   : AppColors.warmRed
-                                                      .withOpacity(0.5)),
+                                                      .withValues(alpha: 0.5)),
                                     ),
                                   ],
                                 )
@@ -699,9 +699,9 @@ class _AddTaskState extends ConsumerState<AddTask> {
                                           ?.copyWith(
                                               color: dark
                                                   ? AppColors.greyDark
-                                                      .withOpacity(0.5)
+                                                      .withValues(alpha: 0.5)
                                                   : AppColors.greyLight
-                                                      .withOpacity(0.5)),
+                                                      .withValues(alpha: 0.5)),
                                     ),
                                   ],
                                 );

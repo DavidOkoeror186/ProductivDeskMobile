@@ -32,8 +32,8 @@ class _StatusCountTileState extends ConsumerState<StatusCountTile> {
           color: (widget.color == AppColors.warmRed ||
                   widget.color == AppColors.backgroundDark ||
                   widget.color == AppColors.backgroundLight)
-              ? widget.color.withOpacity(0.05)
-              : widget.color.withOpacity(0.1),
+              ? widget.color.withValues(alpha: 0.05)
+              : widget.color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(20.r)),
       padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 8.h),
       child: Center(

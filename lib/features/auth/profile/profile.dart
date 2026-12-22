@@ -485,9 +485,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                                         radius: 40.r,
                                         splashColor: dark
                                             ? AppColors.greyDark
-                                                .withOpacity(0.5)
+                                                .withValues(alpha: 0.5)
                                             : AppColors.greyLight
-                                                .withOpacity(0.5),
+                                                .withValues(alpha: 0.5),
                                         splashFactory: InkSparkle.splashFactory,
                                         borderRadius:
                                             BorderRadius.circular(50.r),

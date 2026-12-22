@@ -40,8 +40,8 @@ class ActionButton extends StatelessWidget {
               borderRadius: borderRadius ?? BorderRadius.circular(20.r),
               splashFactory: InkSparkle.splashFactory,
               splashColor: dark
-                  ? AppColors.greyDark.withOpacity(0.5)
-                  : AppColors.greyLight.withOpacity(0.5),
+                  ? AppColors.greyDark.withValues(alpha: 0.5)
+                  : AppColors.greyLight.withValues(alpha: 0.5),
               onTap: onTap,
               child: Center(
                   child: isLoading
@@ -105,8 +105,8 @@ class CustomIconButton extends StatelessWidget {
         child: InkWell(
             borderRadius: BorderRadius.circular(50.r),
             splashColor: dark
-                ? AppColors.greyDark.withOpacity(0.4)
-                : AppColors.greyLight.withOpacity(0.4),
+                ? AppColors.greyDark.withValues(alpha: 0.4)
+                : AppColors.greyLight.withValues(alpha: 0.4),
             splashFactory: InkSparkle.splashFactory,
             onTap: onPressed,
             child: icon),

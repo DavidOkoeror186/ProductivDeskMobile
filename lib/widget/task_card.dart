@@ -120,8 +120,8 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                             height: 40.w,
                             child: ActionButton(
                                 color: dark
-                                    ? AppColors.greyLight.withOpacity(0.3)
-                                    : AppColors.greyLight.withOpacity(0.3),
+                                    ? AppColors.greyLight.withValues(alpha: 0.3)
+                                    : AppColors.greyLight.withValues(alpha: 0.3),
                                 title: 'Cancel',
                                 onTap: () {
                                   _removeOverlay();
@@ -133,7 +133,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                             child: ActionButton(
                                 color: dark
                                     ? AppColors.warmRed
-                                    : AppColors.warmRed.withOpacity(0.3),
+                                    : AppColors.warmRed.withValues(alpha: 0.3),
                                 title: 'Delete',
                                 onTap: () {
                                   try {
@@ -199,7 +199,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
       width: double.infinity,
       height: 250.h,
       decoration: BoxDecoration(
-          color: widget.taskColor?.withOpacity(0.2),
+          color: widget.taskColor?.withValues(alpha: 0.2),
           border: Border(
             left: BorderSide(
               color: widget.taskColor!,
@@ -235,8 +235,8 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                       icon: Icon(
                         LucideIcons.ellipsisVertical,
                         color: dark
-                            ? AppColors.backgroundLight.withOpacity(0.5)
-                            : AppColors.backgroundDark.withOpacity(0.5),
+                            ? AppColors.backgroundLight.withValues(alpha: 0.5)
+                            : AppColors.backgroundDark.withValues(alpha: 0.5),
                       ),
                       itemBuilder: (context) {
                         return role == GroupRole.admin
@@ -297,7 +297,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                                                 color: dark
                                                     ? AppColors.warmRed
                                                     : AppColors.warmRed
-                                                        .withOpacity(0.7)),
+                                                        .withValues(alpha: 0.7)),
                                       ),
                                     ],
                                   ),
@@ -439,8 +439,8 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                   borderRadius: BorderRadius.circular(20.r),
                   value: getTodoCount / widget.todoCount,
                   backgroundColor: dark
-                      ? AppColors.backgroundLight.withOpacity(0.2)
-                      : AppColors.backgroundDark.withOpacity(0.2),
+                      ? AppColors.backgroundLight.withValues(alpha: 0.2)
+                      : AppColors.backgroundDark.withValues(alpha: 0.2),
                   valueColor: AlwaysStoppedAnimation<Color>(widget.taskColor!),
                 ),
               ),
@@ -501,7 +501,7 @@ Widget _getIcon(BuildContext context, String value) {
       return Icon(LucideIcons.eye, color: taskColor);
     case 'Delete':
       return Icon(LucideIcons.trash,
-          color: dark ? AppColors.warmRed : AppColors.warmRed.withOpacity(0.7));
+          color: dark ? AppColors.warmRed : AppColors.warmRed.withValues(alpha: 0.7));
     default:
       return Container();
   }

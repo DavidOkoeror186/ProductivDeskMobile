@@ -1,0 +1,5 @@
+tags:
+  preview:
+    # Renders screens to build/preview/*.png for a visual check. Opt-in:
+    #   flutter test test/preview --update-goldens --run-skipped
+    skip: "Visual preview only"

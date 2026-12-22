@@ -84,7 +84,7 @@ class TaskModel {
     return {
       'title': title,
       'description': description,
-      'color': color.value,
+      'color': color.toARGB32(),
       'startDate': Timestamp.fromDate(startDate),
       'endDate': Timestamp.fromDate(endDate),
       'todoCount': todoCount,

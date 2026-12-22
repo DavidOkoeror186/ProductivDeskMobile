@@ -8,7 +8,7 @@ import 'package:productiv_mobile/widget/custom_button.dart';
 import 'package:productiv_mobile/widget/textformfield.dart';
 
 class SecurityPage extends StatefulWidget {
-  const SecurityPage({super.key});
+  const SecurityPage({super.key}); 
 
   @override
   State<SecurityPage> createState() => _SecurityPageState();

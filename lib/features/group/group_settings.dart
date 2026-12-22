@@ -140,8 +140,8 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                 boxShadow: [
                   BoxShadow(
                     color: dark
-                        ? AppColors.greyDark.withOpacity(0.2)
-                        : AppColors.greyLight.withOpacity(0.4),
+                        ? AppColors.greyDark.withValues(alpha: 0.2)
+                        : AppColors.greyLight.withValues(alpha: 0.4),
                     blurRadius: 10.r,
                     spreadRadius: 2.r,
                     offset: Offset(0.w, 4.h),
@@ -174,8 +174,8 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(30.r),
                               color: dark
-                                  ? AppColors.greyDark.withOpacity(0.1)
-                                  : AppColors.greyLight.withOpacity(0.1),
+                                  ? AppColors.greyDark.withValues(alpha: 0.1)
+                                  : AppColors.greyLight.withValues(alpha: 0.1),
                             ),
                             child: Center(
                               child: Text(
@@ -201,7 +201,7 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                         child: ActionButton(
                           color: dark
                               ? AppColors.warmRed
-                              : AppColors.warmRed.withOpacity(0.7),
+                              : AppColors.warmRed.withValues(alpha: 0.7),
                           title: "Leave",
                           onTap: () => _removeOverlay(),
                         ),
@@ -262,8 +262,8 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                       child: InkWell(
                         radius: 40.r,
                         splashColor: dark
-                            ? AppColors.greyDark.withOpacity(0.5)
-                            : AppColors.greyLight.withOpacity(0.5),
+                            ? AppColors.greyDark.withValues(alpha: 0.5)
+                            : AppColors.greyLight.withValues(alpha: 0.5),
                         splashFactory: InkSparkle.splashFactory,
                         borderRadius: BorderRadius.circular(50.r),
                         onTap: () {
@@ -304,8 +304,8 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                             child: InkWell(
                               radius: 40.r,
                               splashColor: dark
-                                  ? AppColors.greyDark.withOpacity(0.5)
-                                  : AppColors.greyLight.withOpacity(0.5),
+                                  ? AppColors.greyDark.withValues(alpha: 0.5)
+                                  : AppColors.greyLight.withValues(alpha: 0.5),
                               splashFactory: InkSparkle.splashFactory,
                               borderRadius: BorderRadius.circular(50.r),
                               onTap: () {
@@ -360,7 +360,7 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                             height: 100.h,
                                             decoration: BoxDecoration(
                                               color: widget.groupColor
-                                                  .withOpacity(0.2),
+                                                  .withValues(alpha: 0.2),
                                               shape: BoxShape.circle,
                                             ),
                                             child: Center(
@@ -424,11 +424,11 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                                                       width:
                                                                           0.5.w,
                                                                       color: dark
-                                                                          ? AppColors.backgroundLight.withOpacity(
-                                                                              0.5)
+                                                                          ? AppColors.backgroundLight.withValues(
+                                                                              alpha: 0.5)
                                                                           : AppColors
                                                                               .backgroundDark
-                                                                              .withOpacity(0.5))),
+                                                                              .withValues(alpha: 0.5))),
                                                               child: InkWell(
                                                                 borderRadius:
                                                                     BorderRadius
@@ -494,11 +494,11 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                                                       width:
                                                                           0.5.w,
                                                                       color: dark
-                                                                          ? AppColors.backgroundLight.withOpacity(
-                                                                              0.5)
+                                                                          ? AppColors.backgroundLight.withValues(
+                                                                              alpha: 0.5)
                                                                           : AppColors
                                                                               .backgroundDark
-                                                                              .withOpacity(0.5))),
+                                                                              .withValues(alpha: 0.5))),
                                                               child: InkWell(
                                                                 borderRadius:
                                                                     BorderRadius
@@ -557,7 +557,7 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                         height: 40.h,
                                         decoration: BoxDecoration(
                                             color: widget.groupColor
-                                                .withOpacity(0.4),
+                                                .withValues(alpha: 0.4),
                                             shape: BoxShape.circle),
                                         child: Center(
                                           child: Icon(
@@ -588,7 +588,7 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                         height: 100.h,
                                         decoration: BoxDecoration(
                                           color: widget.groupColor
-                                              .withOpacity(0.2),
+                                              .withValues(alpha: 0.2),
                                           shape: BoxShape.circle,
                                         ),
                                         child: Center(
@@ -641,9 +641,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                     border: Border.all(
                                         color: dark
                                             ? AppColors.backgroundLight
-                                                .withOpacity(0.3)
+                                                .withValues(alpha: 0.3)
                                             : AppColors.backgroundDark
-                                                .withOpacity(0.3)),
+                                                .withValues(alpha: 0.3)),
                                     borderRadius: BorderRadius.only(
                                       topLeft: Radius.circular(30.r),
                                       topRight: Radius.circular(30.r),
@@ -665,21 +665,21 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                       left: BorderSide(
                                           color: dark
                                               ? AppColors.backgroundLight
-                                                  .withOpacity(0.3)
+                                                  .withValues(alpha: 0.3)
                                               : AppColors.backgroundDark
-                                                  .withOpacity(0.3)),
+                                                  .withValues(alpha: 0.3)),
                                       right: BorderSide(
                                           color: dark
                                               ? AppColors.backgroundLight
-                                                  .withOpacity(0.3)
+                                                  .withValues(alpha: 0.3)
                                               : AppColors.backgroundDark
-                                                  .withOpacity(0.3)),
+                                                  .withValues(alpha: 0.3)),
                                       bottom: BorderSide(
                                           color: dark
                                               ? AppColors.backgroundLight
-                                                  .withOpacity(0.3)
+                                                  .withValues(alpha: 0.3)
                                               : AppColors.backgroundDark
-                                                  .withOpacity(0.3))),
+                                                  .withValues(alpha: 0.3))),
                                   borderRadius: BorderRadius.only(
                                     bottomLeft: Radius.circular(30.r),
                                     bottomRight: Radius.circular(30.r),
@@ -695,9 +695,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                               BorderRadius.circular(20.r),
                                           color: dark
                                               ? AppColors.taskBlueDark
-                                                  .withOpacity(0.1)
+                                                  .withValues(alpha: 0.1)
                                               : AppColors.taskBlueLight
-                                                  .withOpacity(0.1)),
+                                                  .withValues(alpha: 0.1)),
                                       child: Center(
                                         child: Icon(LucideIcons.shield,
                                             size: 28.sp,
@@ -728,9 +728,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                               BorderRadius.circular(20.r),
                                           color: dark
                                               ? AppColors.taskBlueDark
-                                                  .withOpacity(0.1)
+                                                  .withValues(alpha: 0.1)
                                               : AppColors.taskBlueLight
-                                                  .withOpacity(0.1)),
+                                                  .withValues(alpha: 0.1)),
                                       child: Center(
                                         child: Text(
                                             role == GroupRole.admin
@@ -753,9 +753,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                     height: 1.h,
                                     color: dark
                                         ? AppColors.backgroundLight
-                                            .withOpacity(0.3)
+                                            .withValues(alpha: 0.3)
                                         : AppColors.backgroundDark
-                                            .withOpacity(0.3),
+                                            .withValues(alpha: 0.3),
                                   ),
                                   SizedBox(height: 5.h),
                                   GestureDetector(
@@ -773,9 +773,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                                 BorderRadius.circular(20.r),
                                             color: dark
                                                 ? AppColors.taskPurpleDark
-                                                    .withOpacity(0.1)
+                                                    .withValues(alpha: 0.1)
                                                 : AppColors.taskPurpleLight
-                                                    .withOpacity(0.1)),
+                                                    .withValues(alpha: 0.1)),
                                         child: Center(
                                           child: Icon(
                                               LucideIcons.users,
@@ -812,9 +812,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                     height: 1.h,
                                     color: dark
                                         ? AppColors.backgroundLight
-                                            .withOpacity(0.3)
+                                            .withValues(alpha: 0.3)
                                         : AppColors.backgroundDark
-                                            .withOpacity(0.3),
+                                            .withValues(alpha: 0.3),
                                   ),
                                   SizedBox(height: 5.h),
                                   ListTile(
@@ -826,9 +826,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                               BorderRadius.circular(20.r),
                                           color: dark
                                               ? AppColors.taskGreenDark
-                                                  .withOpacity(0.1)
+                                                  .withValues(alpha: 0.1)
                                               : AppColors.taskGreenLight
-                                                  .withOpacity(0.1)),
+                                                  .withValues(alpha: 0.1)),
                                       child: Center(
                                         child: Icon(LucideIcons.copy,
                                             size: 28.sp,
@@ -859,9 +859,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                               BorderRadius.circular(10.r),
                                           color: dark
                                               ? AppColors.backgroundLight
-                                                  .withOpacity(0.1)
+                                                  .withValues(alpha: 0.1)
                                               : AppColors.backgroundDark
-                                                  .withOpacity(0.1)),
+                                                  .withValues(alpha: 0.1)),
                                       child: Center(
                                           child: IconButton(
                                         onPressed: () {
@@ -890,15 +890,15 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                 height: 50.h,
                                 decoration: BoxDecoration(
                                     color: dark
-                                        ? AppColors.taskRedDark.withOpacity(0.1)
+                                        ? AppColors.taskRedDark.withValues(alpha: 0.1)
                                         : AppColors.taskRedLight
-                                            .withOpacity(0.1),
+                                            .withValues(alpha: 0.1),
                                     border: Border.all(
                                         color: dark
                                             ? AppColors.backgroundLight
-                                                .withOpacity(0.3)
+                                                .withValues(alpha: 0.3)
                                             : AppColors.backgroundDark
-                                                .withOpacity(0.3)),
+                                                .withValues(alpha: 0.3)),
                                     borderRadius: BorderRadius.only(
                                       topLeft: Radius.circular(30.r),
                                       topRight: Radius.circular(30.r),
@@ -926,21 +926,21 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                       left: BorderSide(
                                           color: dark
                                               ? AppColors.backgroundLight
-                                                  .withOpacity(0.3)
+                                                  .withValues(alpha: 0.3)
                                               : AppColors.backgroundDark
-                                                  .withOpacity(0.3)),
+                                                  .withValues(alpha: 0.3)),
                                       right: BorderSide(
                                           color: dark
                                               ? AppColors.backgroundLight
-                                                  .withOpacity(0.3)
+                                                  .withValues(alpha: 0.3)
                                               : AppColors.backgroundDark
-                                                  .withOpacity(0.3)),
+                                                  .withValues(alpha: 0.3)),
                                       bottom: BorderSide(
                                           color: dark
                                               ? AppColors.backgroundLight
-                                                  .withOpacity(0.3)
+                                                  .withValues(alpha: 0.3)
                                               : AppColors.backgroundDark
-                                                  .withOpacity(0.3))),
+                                                  .withValues(alpha: 0.3))),
                                   borderRadius: BorderRadius.only(
                                     bottomLeft: Radius.circular(30.r),
                                     bottomRight: Radius.circular(30.r),
@@ -980,12 +980,12 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                                         color: dark
                                                             ? AppColors
                                                                 .taskRedDark
-                                                                .withOpacity(
-                                                                    0.1)
+                                                                .withValues(
+                                                                    alpha: 0.1)
                                                             : AppColors
                                                                 .taskRedLight
-                                                                .withOpacity(
-                                                                    0.1)),
+                                                                .withValues(
+                                                                    alpha: 0.1)),
                                                     child: Center(
                                                       child: Icon(
                                                           LucideIcons
@@ -1021,9 +1021,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                               height: 1.h,
                                               color: dark
                                                   ? AppColors.backgroundLight
-                                                      .withOpacity(0.3)
+                                                      .withValues(alpha: 0.3)
                                                   : AppColors.backgroundDark
-                                                      .withOpacity(0.3),
+                                                      .withValues(alpha: 0.3),
                                             ),
                                             SizedBox(height: 5.h),
                                           ],
@@ -1058,9 +1058,9 @@ class _GroupSettingsPageState extends ConsumerState<GroupSettingsPage> {
                                                 BorderRadius.circular(20.r),
                                             color: dark
                                                 ? AppColors.taskRedDark
-                                                    .withOpacity(0.1)
+                                                    .withValues(alpha: 0.1)
                                                 : AppColors.taskRedLight
-                                                    .withOpacity(0.1)),
+                                                    .withValues(alpha: 0.1)),
                                         child: Center(
                                           child: Icon(
                                               role == GroupRole.admin

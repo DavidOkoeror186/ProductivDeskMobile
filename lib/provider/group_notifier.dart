@@ -46,7 +46,7 @@ class GroupNotifier extends Notifier<AsyncValue<List<GroupModel>>> {
     state = AsyncValue.data(updatedColor);
 
     try {
-      await _repository.updateGroupField(groupId, {"color": newColor.value});
+      await _repository.updateGroupField(groupId, {"color": newColor.toARGB32()});
     } catch (e, st) {
       print("Error updating group color: $e");
       AsyncValue.error(e, st);

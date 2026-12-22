@@ -47,8 +47,8 @@ class _DeadlineContainerState extends State<DeadlineContainer> {
                       borderRadius: BorderRadius.circular(30.r),
                       border: Border.all(
                           color: dark
-                              ? AppColors.backgroundLight.withOpacity(0.3)
-                              : AppColors.backgroundDark.withOpacity(0.3))
+                              ? AppColors.backgroundLight.withValues(alpha: 0.3)
+                              : AppColors.backgroundDark.withValues(alpha: 0.3))
                       // color: isSelected
                       //     ? dark
                       //         ? AppColors.primaryDark.withOpacity(0.2)
@@ -107,9 +107,9 @@ class _DeadlineContainerState extends State<DeadlineContainer> {
                                 shape: BoxShape.circle,
                                 color: dark
                                     ? AppColors.backgroundLight
-                                        .withOpacity(0.05)
+                                        .withValues(alpha: 0.05)
                                     : AppColors.backgroundDark
-                                        .withOpacity(0.05)),
+                                        .withValues(alpha: 0.05)),
                             child: Center(
                               child: Text('2',
                                   style: Theme.of(context)

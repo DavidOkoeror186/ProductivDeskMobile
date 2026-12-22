@@ -36,8 +36,8 @@ class NotificationPage extends StatelessWidget {
                           child: InkWell(
                             radius: 60.r,
                             splashColor: dark
-                                ? AppColors.greyDark.withOpacity(0.5)
-                                : AppColors.greyLight.withOpacity(0.5),
+                                ? AppColors.greyDark.withValues(alpha: 0.5)
+                                : AppColors.greyLight.withValues(alpha: 0.5),
                             splashFactory: InkSparkle.splashFactory,
                             borderRadius: BorderRadius.circular(50.r),
                             onTap: () {
@@ -81,8 +81,8 @@ class NotificationPage extends StatelessWidget {
                     height: 50.h,
                     decoration: BoxDecoration(
                         color: dark
-                            ? AppColors.greyDark.withOpacity(0.1)
-                            : AppColors.greyLight.withOpacity(0.1),
+                            ? AppColors.greyDark.withValues(alpha: 0.1)
+                            : AppColors.greyLight.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10.r)),
                     child: TabBar(
                         splashFactory: NoSplash.splashFactory,
@@ -95,8 +95,8 @@ class NotificationPage extends StatelessWidget {
                             boxShadow: [
                               BoxShadow(
                                 color: dark
-                                    ? AppColors.black.withOpacity(0.3)
-                                    : AppColors.greyLight.withOpacity(0.3),
+                                    ? AppColors.black.withValues(alpha: 0.3)
+                                    : AppColors.greyLight.withValues(alpha: 0.3),
                                 blurRadius: 10.r,
                                 offset: Offset(0, 4.h),
                               ),

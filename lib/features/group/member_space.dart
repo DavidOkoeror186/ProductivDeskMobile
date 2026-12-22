@@ -166,8 +166,8 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                     boxShadow: [
                       BoxShadow(
                         color: dark
-                            ? AppColors.black.withOpacity(0.3)
-                            : AppColors.greyLight.withOpacity(0.3),
+                            ? AppColors.black.withValues(alpha: 0.3)
+                            : AppColors.greyLight.withValues(alpha: 0.3),
                         blurRadius: 10.r,
                         offset: Offset(0, 4.h),
                       ),
@@ -245,8 +245,8 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(20.r),
                                   color: dark
-                                      ? AppColors.greyDark.withOpacity(0.1)
-                                      : AppColors.greyLight.withOpacity(0.1),
+                                      ? AppColors.greyDark.withValues(alpha: 0.1)
+                                      : AppColors.greyLight.withValues(alpha: 0.1),
                                 ),
                                 child: Center(
                                   child: Text(
@@ -297,8 +297,8 @@ class _MemberPageState extends ConsumerState<MemberPage> {
                   },
                   child: InkWell(
                     splashColor: dark
-                        ? AppColors.greyDark.withOpacity(0.2)
-                        : AppColors.greyLight.withOpacity(0.2),
+                        ? AppColors.greyDark.withValues(alpha: 0.2)
+                        : AppColors.greyLight.withValues(alpha: 0.2),
                     splashFactory: InkSparkle.splashFactory,
                     borderRadius: BorderRadius.circular(20.r),
                     child: Icon(

@@ -23,7 +23,7 @@ class _ContributorTileState extends State<ContributorTile> {
         decoration: BoxDecoration(
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(30.r),
-          border: Border.all(color: widget.color.withOpacity(0.2)),
+          border: Border.all(color: widget.color.withValues(alpha: 0.2)),
         ),
         child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),

@@ -3,49 +3,52 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:productiv_mobile/enums/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class ThemeNotifier extends StateNotifier<ThemeMode> {
-  ThemeNotifier() : super(ThemeMode.system);
+/// Loaded once in main() and injected with an override, so reads are sync.
+final sharedPreferencesProvider = Provider<SharedPreferences>(
+    (_) => throw UnimplementedError('Override sharedPreferencesProvider in main()'));
 
-  Future<void> loadTheme() async {
-    final prefs = await SharedPreferences.getInstance();
-    final value = prefs.getString('thememode');
-    if (value != null) {
-      switch (value) {
-        case 'light':
-          state = ThemeMode.light;
-          break;
-        case 'dark':
-          state = ThemeMode.dark;
-          break;
-        case 'system':
-        default:
-          state = ThemeMode.system;
-          break;
-      }
+class ThemeNotifier extends StateNotifier<ThemeMode> {
+  ThemeNotifier(this._prefs) : super(_read(_prefs));
+
+  final SharedPreferences _prefs;
+  static const _key = 'thememode';
+
+  static ThemeMode _read(SharedPreferences prefs) {
+    switch (prefs.getString(_key)) {
+      case 'light':
+        return ThemeMode.light;
+      case 'dark':
+        return ThemeMode.dark;
+      default:
+        return ThemeMode.system;
     }
   }
 
   Future<void> setTheme(AppThemeMode mode) async {
-    // final prefs = await SharedPreferences.getInstance();
-    switch (mode) {
-      case AppThemeMode.light:
-        state = ThemeMode.light;
-        // prefs.setString('thememode', 'light');
-
-        break;
-      case AppThemeMode.dark:
-        state = ThemeMode.dark;
-        // prefs.setString('thememode', 'dark');
-        break;
-      case AppThemeMode.system:
-        state = ThemeMode.system;
-        // prefs.setString('thememode', 'system');
-        break;
-    }
+    state = switch (mode) {
+      AppThemeMode.light => ThemeMode.light,
+      AppThemeMode.dark => ThemeMode.dark,
+      AppThemeMode.system => ThemeMode.system,
+    };
+    await _prefs.setString(_key, mode.name);
   }
 }
 
-final themeModeProvider =
-    StateNotifierProvider<ThemeNotifier, ThemeMode>((ref) {
-  return ThemeNotifier();
-});
+final themeModeProvider = StateNotifierProvider<ThemeNotifier, ThemeMode>(
+    (ref) => ThemeNotifier(ref.watch(sharedPreferencesProvider)));
+
+/// Whether the onboarding carousel has been completed or skipped.
+class OnboardingSeenNotifier extends StateNotifier<bool> {
+  OnboardingSeenNotifier(this._prefs) : super(_prefs.getBool(_key) ?? false);
+
+  final SharedPreferences _prefs;
+  static const _key = 'onboardingSeen';
+
+  Future<void> markSeen() async {
+    state = true;
+    await _prefs.setBool(_key, true);
+  }
+}
+
+final onboardingSeenProvider = StateNotifierProvider<OnboardingSeenNotifier, bool>(
+    (ref) => OnboardingSeenNotifier(ref.watch(sharedPreferencesProvider)));

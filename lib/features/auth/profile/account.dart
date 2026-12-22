@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:productiv_mobile/router/get.router.dart';
-import 'package:productiv_mobile/services/auth_services.dart';
+import 'package:productiv_mobile/features/auth/widgets/logout_dialog.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 import 'package:productiv_mobile/utils/constants.dart';
 import 'package:productiv_mobile/utils/helpers.dart';
@@ -18,109 +18,7 @@ class AccountPage extends StatefulWidget {
 }
 
 class _AccountPageState extends State<AccountPage> {
-  OverlayEntry? _logoutOverlay;
-  final AuthServices _authServies = AuthServices();
-
-  void showLogoutOverlay(BuildContext context) {
-    final dark = HelperFunctions.isDarkMode(context);
-    _logoutOverlay = OverlayEntry(builder: (context) {
-      return Stack(
-        children: [
-          GestureDetector(
-            onTap: () {
-              _removeOverlay();
-            },
-            child: AnimatedOpacity(
-              opacity: 0.5,
-              duration: const Duration(seconds: 2),
-              child: Container(
-                height: double.infinity,
-                width: double.infinity,
-                color: Colors.black,
-              ),
-            ),
-          ),
-          Center(
-              child: Container(
-            width: 300.w,
-            height: 180.h,
-            decoration: BoxDecoration(
-                color:
-                    dark ? AppColors.backgroundDark : AppColors.backgroundLight,
-                borderRadius: BorderRadius.circular(30.r)),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 15.h),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Are you sure you want to logout?',
-                    style: Theme.of(context)
-                        .primaryTextTheme
-                        .titleLarge
-                        ?.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: dark
-                                ? AppColors.backgroundLight
-                                : AppColors.backgroundDark),
-                    textAlign: TextAlign.center,
-                  ),
-                  Text(
-                    'You can always sign back in later.',
-                    style: Theme.of(context)
-                        .primaryTextTheme
-                        .titleMedium
-                        ?.copyWith(
-                            color: dark
-                                ? AppColors.backgroundLight.withOpacity(0.5)
-                                : AppColors.backgroundDark.withOpacity(0.5)),
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(height: 10.h),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      SizedBox(
-                        width: 100.w,
-                        height: 40.h,
-                        child: ActionButton(
-                          onTap: () => _removeOverlay(),
-                          title: 'Cancel',
-                          color: dark
-                              ? AppColors.greyDark.withOpacity(0.5)
-                              : AppColors.greyLight.withOpacity(0.5),
-                        ),
-                      ),
-                      SizedBox(
-                        width: 100.w,
-                        height: 40.h,
-                        child: ActionButton(
-                          onTap: () async {
-                            _removeOverlay();
-                            await _authServies.signOut();
-                            Get.toNamed(AppRouter.login);
-                          },
-                          title: 'Logout',
-                          color: dark ? AppColors.warmRed : AppColors.warmRed
-                            ..withOpacity(0.5),
-                        ),
-                      ),
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ))
-        ],
-      );
-    });
-    Overlay.of(context, rootOverlay: true).insert(_logoutOverlay!);
-  }
-
-  void _removeOverlay() {
-    _logoutOverlay?.remove();
-    _logoutOverlay = null;
-  }
+  void showLogoutOverlay(BuildContext context) => showLogoutDialog(context);
 
   @override
   Widget build(BuildContext context) {
@@ -243,7 +141,7 @@ class _AccountPageState extends State<AccountPage> {
                             iconPresent: true,
                             color: dark
                                 ? AppColors.warmRed
-                                : AppColors.warmRed.withOpacity(0.9),
+                                : AppColors.warmRed.withValues(alpha: 0.9),
                           ),
                           SizedBox(height: 10.h)
                         ],
@@ -287,8 +185,8 @@ class ProfileCard extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                 color: dark
-                    ? AppColors.black.withOpacity(0.3)
-                    : AppColors.greyLight.withOpacity(0.3),
+                    ? AppColors.black.withValues(alpha: 0.3)
+                    : AppColors.greyLight.withValues(alpha: 0.3),
                 blurRadius: 10.r,
                 offset: Offset(0, 4.h),
               ),
@@ -386,8 +284,8 @@ class ProfileContent extends StatelessWidget {
               height: 20.h,
               width: 1.w,
               color: dark
-                  ? AppColors.primaryDark.withOpacity(0.8)
-                  : AppColors.primary.withOpacity(0.8),
+                  ? AppColors.primaryDark.withValues(alpha: 0.8)
+                  : AppColors.primary.withValues(alpha: 0.8),
             ),
             Column(
               children: [
@@ -447,7 +345,7 @@ class MePageContent extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(10.r),
           splashFactory: InkRipple.splashFactory,
-          splashColor: AppColors.greyDark.withOpacity(0.5),
+          splashColor: AppColors.greyDark.withValues(alpha: 0.5),
           onTap: onPressed,
           child: Row(
             children: [

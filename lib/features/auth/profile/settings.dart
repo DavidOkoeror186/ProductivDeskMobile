@@ -130,7 +130,7 @@ class _SettingsPageState extends State<SettingsPage> {
                                 thumbColor: dark
                                     ? WidgetStateProperty.all(AppColors.black)
                                     : WidgetStateProperty.all(AppColors.white),
-                                activeColor: dark
+                                activeThumbColor: dark
                                     ? AppColors.primaryDark
                                     : AppColors.primary,
                               ),

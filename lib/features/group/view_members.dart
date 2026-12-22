@@ -46,8 +46,8 @@ class ViewMembers extends StatelessWidget {
                     child: InkWell(
                       radius: 40.r,
                       splashColor: dark
-                          ? AppColors.greyDark.withOpacity(0.5)
-                          : AppColors.greyLight.withOpacity(0.5),
+                          ? AppColors.greyDark.withValues(alpha: 0.5)
+                          : AppColors.greyLight.withValues(alpha: 0.5),
                       splashFactory: InkSparkle.splashFactory,
                       borderRadius: BorderRadius.circular(50.r),
                       onTap: () {

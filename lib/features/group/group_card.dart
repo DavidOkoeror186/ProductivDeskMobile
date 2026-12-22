@@ -141,8 +141,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                       boxShadow: [
                         BoxShadow(
                           color: dark
-                              ? AppColors.greyDark.withOpacity(0.2)
-                              : AppColors.greyLight.withOpacity(0.4),
+                              ? AppColors.greyDark.withValues(alpha: 0.2)
+                              : AppColors.greyLight.withValues(alpha: 0.4),
                           blurRadius: 10.r,
                           spreadRadius: 2.r,
                           offset: Offset(0.w, 4.h),
@@ -225,9 +225,9 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(30.r),
                                       color: dark
-                                          ? AppColors.greyDark.withOpacity(0.1)
+                                          ? AppColors.greyDark.withValues(alpha: 0.1)
                                           : AppColors.greyLight
-                                              .withOpacity(0.1),
+                                              .withValues(alpha: 0.1),
                                     ),
                                     child: Center(
                                       child: Text(
@@ -308,8 +308,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
               boxShadow: [
                 BoxShadow(
                   color: dark
-                      ? AppColors.greyDark.withOpacity(0.2)
-                      : AppColors.greyLight.withOpacity(0.4),
+                      ? AppColors.greyDark.withValues(alpha: 0.2)
+                      : AppColors.greyLight.withValues(alpha: 0.4),
                   blurRadius: 10.r,
                   spreadRadius: 2.r,
                   offset: Offset(0.w, 4.h),
@@ -342,8 +342,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30.r),
                             color: dark
-                                ? AppColors.greyDark.withOpacity(0.1)
-                                : AppColors.greyLight.withOpacity(0.1),
+                                ? AppColors.greyDark.withValues(alpha: 0.1)
+                                : AppColors.greyLight.withValues(alpha: 0.1),
                           ),
                           child: Center(
                             child: Text(
@@ -369,7 +369,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                       child: ActionButton(
                         color: dark
                             ? AppColors.warmRed
-                            : AppColors.warmRed.withOpacity(0.7),
+                            : AppColors.warmRed.withValues(alpha: 0.7),
                         title: action2,
                         onTap: () => {
                           if (action2 == 'Delete')
@@ -421,8 +421,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                   boxShadow: [
                     BoxShadow(
                       color: dark
-                          ? AppColors.greyDark.withOpacity(0.2)
-                          : AppColors.greyLight.withOpacity(0.4),
+                          ? AppColors.greyDark.withValues(alpha: 0.2)
+                          : AppColors.greyLight.withValues(alpha: 0.4),
                       blurRadius: 10.r,
                       spreadRadius: 2.r,
                       offset: Offset(0.w, 4.h),
@@ -555,9 +555,9 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                   borderRadius: BorderRadius.circular(30.r),
                                   splashColor: dark
                                       ? AppColors.backgroundDark
-                                          .withOpacity(0.5)
+                                          .withValues(alpha: 0.5)
                                       : AppColors.backgroundLight
-                                          .withOpacity(0.5),
+                                          .withValues(alpha: 0.5),
                                   splashFactory: InkRipple.splashFactory,
                                   onTap: () {
                                     if (role == GroupRole.admin) {
@@ -588,7 +588,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                 icon: Icon(LucideIcons.trash,
                                     color: dark
                                         ? AppColors.warmRed
-                                        : AppColors.warmRed.withOpacity(0.5))),
+                                        : AppColors.warmRed.withValues(alpha: 0.5))),
                             IconButton(
                                 onPressed: () {
                                   _removeOverlay();
@@ -640,7 +640,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
             height: double.infinity,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(30.r),
-              color: widget.color.withOpacity(0.1),
+              color: widget.color.withValues(alpha: 0.1),
               border: Border(
                 left: BorderSide(
                   color: widget.color,
@@ -709,8 +709,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                         ?.copyWith(
                             fontWeight: FontWeight.w400,
                             color: dark
-                                ? AppColors.backgroundLight.withOpacity(0.7)
-                                : AppColors.backgroundDark.withOpacity(0.7)),
+                                ? AppColors.backgroundLight.withValues(alpha: 0.7)
+                                : AppColors.backgroundDark.withValues(alpha: 0.7)),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -735,8 +735,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                             .bodyMedium
                             ?.copyWith(
                                 color: dark
-                                    ? AppColors.greyDark.withOpacity(0.7)
-                                    : AppColors.greyLight.withOpacity(0.7)),
+                                    ? AppColors.greyDark.withValues(alpha: 0.7)
+                                    : AppColors.greyLight.withValues(alpha: 0.7)),
                       )
                     ],
                   ),
@@ -747,8 +747,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30.r),
                       color: dark
-                          ? AppColors.greyDark.withOpacity(0.1)
-                          : AppColors.greyLight.withOpacity(0.1),
+                          ? AppColors.greyDark.withValues(alpha: 0.1)
+                          : AppColors.greyLight.withValues(alpha: 0.1),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -756,8 +756,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                         Icon(LucideIcons.calendar,
                             size: 18.sp,
                             color: dark
-                                ? AppColors.greyDark.withOpacity(0.7)
-                                : AppColors.greyLight.withOpacity(0.7)),
+                                ? AppColors.greyDark.withValues(alpha: 0.7)
+                                : AppColors.greyLight.withValues(alpha: 0.7)),
                         SizedBox(width: 10.w),
                         Text('Created on ${widget.createdAt}',
                             style: Theme.of(context)
@@ -765,9 +765,9 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                 .bodyMedium
                                 ?.copyWith(
                                     color: dark
-                                        ? AppColors.greyDark.withOpacity(0.7)
+                                        ? AppColors.greyDark.withValues(alpha: 0.7)
                                         : AppColors.greyLight
-                                            .withOpacity(0.7))),
+                                            .withValues(alpha: 0.7))),
                       ],
                     ),
                   ),
@@ -775,8 +775,8 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                   ActionButton(
                     color: widget.isMember!
                         ? (dark
-                            ? AppColors.greyDark.withOpacity(0.3)
-                            : AppColors.greyLight.withOpacity(0.3))
+                            ? AppColors.greyDark.withValues(alpha: 0.3)
+                            : AppColors.greyLight.withValues(alpha: 0.3))
                         : (dark ? AppColors.primaryDark : AppColors.primary),
                     title: widget.isMember! ? 'Already a member' : 'Join Group',
                     onTap: widget.isMember!
@@ -834,7 +834,7 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                     height: 250.h,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(30.r),
-                      color: widget.color.withOpacity(0.1),
+                      color: widget.color.withValues(alpha: 0.1),
                       border: Border(
                         left: BorderSide(
                           color: widget.color,
@@ -916,11 +916,11 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                                       color: dark
                                                           ? AppColors
                                                               .backgroundLight
-                                                              .withOpacity(0.7)
+                                                              .withValues(alpha: 0.7)
                                                           : AppColors
                                                               .backgroundDark
-                                                              .withOpacity(
-                                                                  0.7)),
+                                                              .withValues(
+                                                                  alpha: 0.7)),
                                             ),
                                           ],
                                         ),
@@ -963,9 +963,9 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                       ?.copyWith(
                                           color: dark
                                               ? AppColors.backgroundLight
-                                                  .withOpacity(0.7)
+                                                  .withValues(alpha: 0.7)
                                               : AppColors.backgroundDark
-                                                  .withOpacity(0.7)),
+                                                  .withValues(alpha: 0.7)),
                                 ),
                               )
                             ],
@@ -995,13 +995,13 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                 },
                 child: Material(
                     borderRadius: BorderRadius.circular(30.r),
-                    color: widget.color.withOpacity(0.05),
+                    color: widget.color.withValues(alpha: 0.05),
                     child: Ink(
                         width: double.infinity,
                         height: 400.h,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(30.r),
-                          color: widget.color.withOpacity(0.1),
+                          color: widget.color.withValues(alpha: 0.1),
                           border: Border(
                             left: BorderSide(
                               color: widget.color,
@@ -1065,9 +1065,9 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                             fontWeight: FontWeight.w400,
                                             color: dark
                                                 ? AppColors.backgroundLight
-                                                    .withOpacity(0.7)
+                                                    .withValues(alpha: 0.7)
                                                 : AppColors.backgroundDark
-                                                    .withOpacity(0.7)),
+                                                    .withValues(alpha: 0.7)),
                                   ),
                                   SizedBox(height: 5.h),
                                   Row(
@@ -1107,9 +1107,9 @@ class _GroupCardState extends ConsumerState<GroupCard> {
                                           ?.copyWith(
                                               color: dark
                                                   ? AppColors.backgroundLight
-                                                      .withOpacity(0.7)
+                                                      .withValues(alpha: 0.7)
                                                   : AppColors.backgroundDark
-                                                      .withOpacity(0.7)),
+                                                      .withValues(alpha: 0.7)),
                                     ),
                                   )
                                 ],

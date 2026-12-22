@@ -52,8 +52,8 @@ class Textformfield extends StatelessWidget {
                 border: Border.all(
                     width: 2.w,
                     color: dark
-                        ? AppColors.greyDark.withOpacity(0.4)
-                        : AppColors.greyLight.withOpacity(0.4)),
+                        ? AppColors.greyDark.withValues(alpha: 0.4)
+                        : AppColors.greyLight.withValues(alpha: 0.4)),
                 borderRadius: BorderRadius.all(
                   Radius.circular(20.r),
                 )),
@@ -76,8 +76,8 @@ class Textformfield extends StatelessWidget {
                               onTap: onIconPressed,
                               borderRadius: BorderRadius.circular(20.r),
                               splashColor: dark
-                                  ? AppColors.greyDark.withOpacity(0.5)
-                                  : AppColors.greyLight.withOpacity(0.5),
+                                  ? AppColors.greyDark.withValues(alpha: 0.5)
+                                  : AppColors.greyLight.withValues(alpha: 0.5),
                               splashFactory: InkRipple.splashFactory,
                               child: sIcon),
                         ),
@@ -95,8 +95,8 @@ class Textformfield extends StatelessWidget {
                     ?.copyWith(
                         fontWeight: FontWeight.w400,
                         color: dark
-                            ? AppColors.greyDark.withOpacity(0.9)
-                            : AppColors.greyLight.withOpacity(0.9)),
+                            ? AppColors.greyDark.withValues(alpha: 0.9)
+                            : AppColors.greyLight.withValues(alpha: 0.9)),
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
@@ -156,8 +156,8 @@ class CustomTextField extends StatelessWidget {
             border: Border.all(
                 color: borderColor ??
                     (dark
-                        ? AppColors.backgroundLight.withOpacity(0.3)
-                        : AppColors.backgroundDark.withOpacity(0.3))),
+                        ? AppColors.backgroundLight.withValues(alpha: 0.3)
+                        : AppColors.backgroundDark.withValues(alpha: 0.3))),
             borderRadius: borderRadius ?? BorderRadius.circular(30.r)),
         child: TextField(
           inputFormatters: inputFormatters,
@@ -186,8 +186,8 @@ class CustomTextField extends StatelessWidget {
                           radius: 20.r,
                           onTap: iconPressed ?? () {},
                           splashColor: dark
-                              ? AppColors.greyDark.withOpacity(0.5)
-                              : AppColors.greyLight.withOpacity(0.5),
+                              ? AppColors.greyDark.withValues(alpha: 0.5)
+                              : AppColors.greyLight.withValues(alpha: 0.5),
                           splashFactory: InkRipple.splashFactory,
                           child: prefixIcon,
                         ),
@@ -202,8 +202,8 @@ class CustomTextField extends StatelessWidget {
                   .titleMedium
                   ?.copyWith(
                       color: dark
-                          ? AppColors.backgroundLight.withOpacity(0.5)
-                          : AppColors.backgroundDark.withOpacity(0.5)),
+                          ? AppColors.backgroundLight.withValues(alpha: 0.5)
+                          : AppColors.backgroundDark.withValues(alpha: 0.5)),
               border: InputBorder.none),
         ));
   }

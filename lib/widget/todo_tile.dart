@@ -39,7 +39,7 @@ class _TodoTileState extends State<TodoTile> {
                 decoration: BoxDecoration(
                   color: Colors.transparent,
                   borderRadius: BorderRadius.circular(30.r),
-                  border: Border.all(color: widget.todoColor!.withOpacity(0.2)),
+                  border: Border.all(color: widget.todoColor!.withValues(alpha: 0.2)),
                 ),
                 child: Padding(
                     padding:
@@ -69,8 +69,8 @@ class _TodoTileState extends State<TodoTile> {
               borderRadius: BorderRadius.circular(30.r),
               border: Border.all(
                   color: dark
-                      ? AppColors.primaryDark.withOpacity(0.2)
-                      : AppColors.primary.withOpacity(0.2)),
+                      ? AppColors.primaryDark.withValues(alpha: 0.2)
+                      : AppColors.primary.withValues(alpha: 0.2)),
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),

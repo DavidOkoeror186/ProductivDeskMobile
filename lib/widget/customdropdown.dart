@@ -53,8 +53,8 @@ class _CustomDropdownState extends State<CustomDropdown> {
           border: Border.all(
             width: widget.borderWidth ?? 1.w,
             color: dark
-                ? AppColors.greyDark.withOpacity(0.4)
-                : AppColors.greyLight.withOpacity(0.4),
+                ? AppColors.greyDark.withValues(alpha: 0.4)
+                : AppColors.greyLight.withValues(alpha: 0.4),
           ),
         ),
         child: Center(
@@ -75,8 +75,8 @@ class _CustomDropdownState extends State<CustomDropdown> {
         border: Border.all(
             width: widget.borderWidth ?? 1.w,
             color: dark
-                ? AppColors.greyDark.withOpacity(0.4)
-                : AppColors.greyLight.withOpacity(0.4),
+                ? AppColors.greyDark.withValues(alpha: 0.4)
+                : AppColors.greyLight.withValues(alpha: 0.4),
           ),
       ),
       child: Column(
@@ -116,8 +116,8 @@ class _CustomDropdownState extends State<CustomDropdown> {
                   icon: Icon(
                     Icons.arrow_drop_down,
                     color: dark
-                        ? AppColors.greyDark.withOpacity(0.4)
-                        : AppColors.greyLight.withOpacity(0.4),
+                        ? AppColors.greyDark.withValues(alpha: 0.4)
+                        : AppColors.greyLight.withValues(alpha: 0.4),
                   ),
                 ),
                 value: selectedValue,

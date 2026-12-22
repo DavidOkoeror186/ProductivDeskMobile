@@ -93,7 +93,7 @@ class _MemberActionTileState extends State<MemberActionTile> {
                           ?.copyWith(
                               color: dark
                                   ? AppColors.warmRed
-                                  : AppColors.warmRed.withOpacity(0.5)),
+                                  : AppColors.warmRed.withValues(alpha: 0.5)),
                     ),
                   ),
                 ];

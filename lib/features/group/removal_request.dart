@@ -72,8 +72,8 @@ class _RemovalRequestsPageState extends ConsumerState<RemovalRequestsPage> {
                           child: InkWell(
                             radius: 60.r,
                             splashColor: dark
-                                ? AppColors.greyDark.withOpacity(0.5)
-                                : AppColors.greyLight.withOpacity(0.5),
+                                ? AppColors.greyDark.withValues(alpha: 0.5)
+                                : AppColors.greyLight.withValues(alpha: 0.5),
                             splashFactory: InkSparkle.splashFactory,
                             borderRadius: BorderRadius.circular(50.r),
                             onTap: () {
@@ -168,9 +168,9 @@ class _RemovalRequestsPageState extends ConsumerState<RemovalRequestsPage> {
                                             BoxShadow(
                                               color: dark
                                                   ? AppColors.greyDark
-                                                      .withOpacity(0.5)
+                                                      .withValues(alpha: 0.5)
                                                   : AppColors.greyLight
-                                                      .withOpacity(0.5),
+                                                      .withValues(alpha: 0.5),
                                               blurRadius: 4.r,
                                               offset: Offset(0, 2.h),
                                             )
@@ -312,9 +312,9 @@ class _RemovalRequestsPageState extends ConsumerState<RemovalRequestsPage> {
                                                   title: 'Cancel',
                                                   lightColor: AppColors
                                                       .greyLight
-                                                      .withOpacity(0.3),
+                                                      .withValues(alpha: 0.3),
                                                   darkColor: AppColors.greyDark
-                                                      .withOpacity(0.3),
+                                                      .withValues(alpha: 0.3),
                                                 )
                                               ],
                                             ),

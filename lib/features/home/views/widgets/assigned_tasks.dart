@@ -47,12 +47,12 @@ class _AssignedTasksState extends State<AssignedTasks> {
                   // ],
                   border: Border.all(
                       color: dark
-                          ? AppColors.backgroundLight.withOpacity(0.1)
-                          : AppColors.backgroundDark.withOpacity(0.1)),
+                          ? AppColors.backgroundLight.withValues(alpha: 0.1)
+                          : AppColors.backgroundDark.withValues(alpha: 0.1)),
                   borderRadius: BorderRadius.circular(30.r),
                   color: dark
-                      ? AppColors.backgroundLight.withOpacity(0.05)
-                      : AppColors.backgroundDark.withOpacity(0.05)),
+                      ? AppColors.backgroundLight.withValues(alpha: 0.05)
+                      : AppColors.backgroundDark.withValues(alpha: 0.05)),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
                 child: Column(
@@ -102,9 +102,9 @@ class _AssignedTasksState extends State<AssignedTasks> {
                                   value: 0.63,
                                   backgroundColor: dark
                                       ? AppColors.backgroundLight
-                                          .withOpacity(0.4)
+                                          .withValues(alpha: 0.4)
                                       : AppColors.backgroundDark
-                                          .withOpacity(0.4),
+                                          .withValues(alpha: 0.4),
                                   valueColor:
                                       AlwaysStoppedAnimation(widget.color)),
                             ),
@@ -132,9 +132,9 @@ class _AssignedTasksState extends State<AssignedTasks> {
                               height: 1.h,
                               decoration: BoxDecoration(
                                   color: dark
-                                      ? AppColors.backgroundLight.withOpacity(0.1)
+                                      ? AppColors.backgroundLight.withValues(alpha: 0.1)
                                       : AppColors.backgroundDark
-                                          .withOpacity(0.1)),
+                                          .withValues(alpha: 0.1)),
                             ),
                             SizedBox(height: 10.h),
                             MembersList(
@@ -192,12 +192,12 @@ class _AssignedTasksState extends State<AssignedTasks> {
                   // ],
                   border: Border.all(
                       color: dark
-                          ? AppColors.backgroundLight.withOpacity(0.1)
-                          : AppColors.backgroundDark.withOpacity(0.1)),
+                          ? AppColors.backgroundLight.withValues(alpha: 0.1)
+                          : AppColors.backgroundDark.withValues(alpha: 0.1)),
                   borderRadius: BorderRadius.circular(30.r),
                   color: dark
-                      ? AppColors.backgroundLight.withOpacity(0.05)
-                      : AppColors.backgroundDark.withOpacity(0.05)),
+                      ? AppColors.backgroundLight.withValues(alpha: 0.05)
+                      : AppColors.backgroundDark.withValues(alpha: 0.05)),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
                 child: Column(
@@ -259,9 +259,9 @@ class _AssignedTasksState extends State<AssignedTasks> {
                                       value: 0.63,
                                       backgroundColor: dark
                                           ? AppColors.backgroundLight
-                                              .withOpacity(0.4)
+                                              .withValues(alpha: 0.4)
                                           : AppColors.backgroundDark
-                                              .withOpacity(0.4),
+                                              .withValues(alpha: 0.4),
                                       valueColor:
                                           AlwaysStoppedAnimation(widget.color)),
                                 ),
@@ -289,9 +289,9 @@ class _AssignedTasksState extends State<AssignedTasks> {
                             height: 1.h,
                             decoration: BoxDecoration(
                                 color: dark
-                                    ? AppColors.backgroundLight.withOpacity(0.1)
+                                    ? AppColors.backgroundLight.withValues(alpha: 0.1)
                                     : AppColors.backgroundDark
-                                        .withOpacity(0.1)),
+                                        .withValues(alpha: 0.1)),
                           ),
                           SizedBox(height: 10.h),
                           Row(

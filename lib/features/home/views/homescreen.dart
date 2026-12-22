@@ -145,8 +145,8 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                     child: InkWell(
                       radius: 40.r,
                       splashColor: dark
-                          ? AppColors.greyDark.withOpacity(0.5)
-                          : AppColors.greyLight.withOpacity(0.5),
+                          ? AppColors.greyDark.withValues(alpha: 0.5)
+                          : AppColors.greyLight.withValues(alpha: 0.5),
                       splashFactory: InkSparkle.splashFactory,
                       borderRadius: BorderRadius.circular(50.r),
                       onTap: () {
@@ -181,10 +181,10 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                           colors: dark
                               ? [
                                   AppColors.primaryDark,
-                                  AppColors.primaryDark.withOpacity(0.3),
+                                  AppColors.primaryDark.withValues(alpha: 0.3),
                                 ]
                               : [
-                                  AppColors.primary.withOpacity(0.7),
+                                  AppColors.primary.withValues(alpha: 0.7),
                                   AppColors.primary,
                                 ],
                           begin: Alignment.topLeft,
@@ -192,7 +192,7 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                              color: AppColors.primary.withOpacity(0.2),
+                              color: AppColors.primary.withValues(alpha: 0.2),
                               blurRadius: 25.r,
                               spreadRadius: 5.r,
                               offset: const Offset(0, 0))
@@ -239,8 +239,8 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                                       : AppColors.primaryDark,
                                   width: 2.w),
                               color: dark
-                                  ? AppColors.primary.withOpacity(0.5)
-                                  : AppColors.primaryDark.withOpacity(0.5),
+                                  ? AppColors.primary.withValues(alpha: 0.5)
+                                  : AppColors.primaryDark.withValues(alpha: 0.5),
                               shape: BoxShape.circle),
                           child: Center(
                             child: Icon(
@@ -258,8 +258,8 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                   SizedBox(height: 15.h),
                   CustomTextField(
                     color: dark
-                        ? AppColors.greyDark.withOpacity(0.1)
-                        : AppColors.greyLight.withOpacity(0.1),
+                        ? AppColors.greyDark.withValues(alpha: 0.1)
+                        : AppColors.greyLight.withValues(alpha: 0.1),
                     iconPresent: true,
                     borderRadius: BorderRadius.circular(70.r),
                     hint: "Search Tasks",

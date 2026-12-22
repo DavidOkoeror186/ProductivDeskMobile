@@ -39,10 +39,10 @@
               "client_type": 3
             },
             {
-              "client_id": "485937017747-rp7edusg8qhs2phj26hfcduspdgh0nc3.apps.googleusercontent.com",
+              "client_id": "485937017747-oet32s0shhg9vd3lfildkn41dm3g1dmg.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.productivMobile"
+                "bundle_id": "dev.davidokoeror.productivdesk"
               }
             }
           ]

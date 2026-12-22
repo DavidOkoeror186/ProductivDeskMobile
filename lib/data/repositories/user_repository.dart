@@ -14,6 +14,11 @@ class UserRepository {
   Future<void> updateDisplayName(String uid, String displayName) =>
       _users.doc(uid).update({'displayName': displayName, 'updatedAt': FieldValue.serverTimestamp()});
 
+  Future<void> setPhotoUrl(String uid, String? url) => _users.doc(uid).update({
+        'photoUrl': url ?? FieldValue.delete(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+
   Stream<AppUser?> watchUser(String uid) =>
       _users.doc(uid).snapshots().map((s) => s.exists ? AppUser.fromMap(s.id, s.data()!) : null);
 

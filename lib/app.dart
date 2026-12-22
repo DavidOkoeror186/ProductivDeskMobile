@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:productiv_mobile/data/providers.dart';
 import 'package:productiv_mobile/features/auth/login/login.dart';
 import 'package:productiv_mobile/features/auth/onboarding/onboarding.dart';
+import 'package:productiv_mobile/features/account/photo_upload_screen.dart';
 import 'package:productiv_mobile/features/shell/app_shell.dart';
 import 'package:productiv_mobile/provider/theme_notifier.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
@@ -49,7 +50,9 @@ class AuthGate extends ConsumerWidget {
       loading: () => const _Splash(),
       error: (_, __) => const LoginPage(),
       data: (user) {
-        if (user != null) return const AppShell();
+        if (user != null) {
+          return ref.watch(photoStepPendingProvider) ? const PhotoUploadScreen() : const AppShell();
+        }
         return ref.watch(onboardingSeenProvider) ? const LoginPage() : const Onboarding();
       },
     );

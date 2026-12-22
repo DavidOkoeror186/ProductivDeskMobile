@@ -167,7 +167,7 @@ class _Content extends ConsumerWidget {
                 child: Row(
                   children: [
                     AvatarStack(
-                      people: [for (final m in members) (name: m.displayName, seed: m.uid)],
+                      people: members,
                       ring: Theme.of(context).scaffoldBackgroundColor,
                     ),
                     const SizedBox(width: 8),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:productiv_mobile/data/models/app_user.dart';
 import 'package:productiv_mobile/data/models/task.dart';
 import 'package:productiv_mobile/theme/appcolors.dart';
 
@@ -214,6 +215,7 @@ class AppCard extends StatelessWidget {
     return Material(
       color: cardColor(context),
       borderRadius: BorderRadius.circular(radius),
+      clipBehavior: Clip.antiAlias,
       shadowColor: AppColors.ink.withValues(alpha: 0.12),
       elevation: isDark(context) ? 0 : 0.6,
       child:
@@ -240,30 +242,46 @@ TagStyle brandTag(BuildContext context, String label) => TagStyle(
     label, linkColor(context), isDark(context) ? AppColors.primary.withValues(alpha: 0.2) : AppColors.tintLight);
 
 class Avatar extends StatelessWidget {
-  const Avatar({super.key, required this.name, required this.seed, this.size = 40, this.ring});
+  const Avatar({super.key, required this.name, required this.seed, this.photoUrl, this.size = 40, this.ring});
   final String name;
   final String seed;
+  final String? photoUrl;
   final double size;
   final Color? ring;
 
   @override
-  Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: avatarColor(seed),
-          shape: BoxShape.circle,
-          border: ring == null ? null : Border.all(color: ring!, width: 2),
-        ),
-        child: Text(initialsOf(name),
-            style: TextStyle(fontSize: size * 0.34, fontWeight: FontWeight.w600, color: Colors.white)),
-      );
+  Widget build(BuildContext context) {
+    final initials = Center(
+      child: Text(initialsOf(name),
+          style: TextStyle(fontSize: size * 0.34, fontWeight: FontWeight.w600, color: Colors.white)),
+    );
+    return Container(
+      width: size,
+      height: size,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: avatarColor(seed),
+        shape: BoxShape.circle,
+        border: ring == null ? null : Border.all(color: ring!, width: 2),
+      ),
+      child: photoUrl == null
+          ? initials
+          : Image.network(
+              photoUrl!,
+              fit: BoxFit.cover,
+              width: size,
+              height: size,
+              cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
+              errorBuilder: (_, __, ___) => initials,
+              loadingBuilder: (_, child, progress) => progress == null ? child : initials,
+            ),
+    );
+  }
 }
 
 class AvatarStack extends StatelessWidget {
   const AvatarStack({super.key, required this.people, this.size = 28, this.max = 3, this.ring});
-  final List<({String name, String seed})> people;
+  final List<AppUser> people;
   final double size;
   final int max;
   final Color? ring;
@@ -283,7 +301,12 @@ class AvatarStack extends StatelessWidget {
             for (var i = 0; i < shown.length; i++)
               Positioned(
                 left: i * step,
-                child: Avatar(name: shown[i].name, seed: shown[i].seed, size: size, ring: ring ?? cardColor(context)),
+                child: Avatar(
+                    name: shown[i].displayName,
+                    seed: shown[i].uid,
+                    photoUrl: shown[i].photoUrl,
+                    size: size,
+                    ring: ring ?? cardColor(context)),
               ),
           ]),
         ),
